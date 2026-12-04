@@ -78,7 +78,7 @@ small{color:#6b6490}
 </section>
 <section>
   <h2>شاهدي الفيديو</h2>
-  <video id="vid" controls playsinline preload="metadata" poster="11-poster.jpg" style="width:100%;border-radius:18px;background:#000;border:3px solid #2b2350"><source src="10-lesson2.mp4" type="video/mp4"></video>
+  <video id="vid" controls playsinline preload="metadata" poster="11-poster.jpg" style="width:100%;border-radius:18px;background:#000;border:3px solid #2b2350"><source src="3-new2.mp4" type="video/mp4"></video>
   <p><small>شوفي الفيديو الأول، وبعدها راجعي الملخص، وبعدين جاوبي على الأسئلة.</small></p>
 </section>
 <section>
@@ -120,6 +120,7 @@ small{color:#6b6490}
   <p><small>الأعداد الأولية الصغيرة: ٢، ٣، ٥، ٧، ١١، ١٣، ١٧، ١٩، ٢٣، ٢٩ ...</small></p>
 </section>
 
+<p class="center"><small>خدي وقتك، ومتحلّيش كل الأسئلة مرة واحدة. لو غلطتي في سؤال، ده مش مشكلة: الشرح اللي بعده هو اللي بيعلمك. كل محاولة بتخليكي أقوى.</small></p>
 <section id="quiz">
   <h2>٦ · وقت التمرين</h2>
   <div id="qbox"></div>
@@ -176,12 +177,12 @@ function isPrime(n){if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i==0)return 
 function factorize(n){const f=[];let m=n;for(let p=2;p*p<=m;p++){while(m%p==0){f.push(p);m=m/p;}}if(m>1)f.push(m);return f;}
 const sup='⁰¹²³⁴⁵⁶⁷⁸⁹';const supn=k=>String(k).split('').map(d=>sup[d]).join('');
 function expForm(f){const c={};f.forEach(p=>c[p]=(c[p]||0)+1);return Object.keys(c).map(p=>ar(p)+(c[p]>1?supn(c[p]):'')).join(' × ');}
-say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنفك الأعداد زي لعبة الليجو.');
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنفك الأعداد زي لعبة الليجو. لو حسيتي إنها صعبة في الأول، ده طبيعي، ومع كل محاولة هتبقي أسهل.');
 say('s1','happy','الأعداد الأولية زي قطع الليجو الصغيرة اللي مبتتفكش.');
 say('s2','think','اكتبي أي عدد وأنا أقولك هو أولي ولا لأ.');
 say('s3','happy','ابدئي بالعدد وفكيه لعاملين، وكملي لحد ما كله يبقى أولي (الدواير الخضرا).');
 say('s4','cheer','اكتبي عدد كبير وشوفي القسمة المتكررة.');
-say('s5','think','كل عدد ليه تحليل واحد بس، زي البصمة.');
+say('s5','think','كل عدد ليه تحليل واحد بس، زي البصمة. إنتي بجد شاطرة إنك وصلتي للفكرة دي.');
 document.getElementById('primes').innerHTML=[2,3,5,7,11,13,17,19].map(n=>`<span class="chip p">${ar(n)}</span>`).join('');
 const num=document.getElementById('num'),chk=document.getElementById('chk');
 num.addEventListener('input',()=>{const v=en(num.value);if(!v){chk.innerHTML='';return;}const n=+v.slice(0,6);
