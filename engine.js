@@ -50,9 +50,10 @@ const sup='⁰¹²³⁴⁵⁶⁷⁸⁹';const supn=k=>String(k).split('').map(d=
 function expForm(f){const c={};f.forEach(p=>c[p]=(c[p]||0)+1);return Object.keys(c).map(p=>ar(p)+(c[p]>1?supn(c[p]):'')).join(' × ');}
 function facs(n){const r=[];for(let i=1;i<=n;i++)if(n%i==0)r.push(i);return r;}
 function gcd(a,b){while(b){[a,b]=[b,a%b];}return a;}
+const tx=e=>e.textContent.replace(/[\u2066\u2069]/g,'');
 function lcm(a,b){return a/gcd(a,b)*b;}
 function mults(n,k){const r=[];for(let i=1;i<=k;i++)r.push(n*i);return r;}
-const norm=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/٫/g,'.').replace(/[\s،,]/g,'').replace(/[×x]/g,'*');
+const norm=s=>String(s).replace(/[\u2066\u2069]/g,'').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/٫/g,'.').replace(/[\s،,]/g,'').replace(/[×x]/g,'*');
 (function(){const st=document.createElement('style');st.textContent=`
 .tfb{display:flex;gap:10px}.tfb button{flex:1;background:#f2eeff;color:#2b2350;box-shadow:0 4px 0 #cfc3f7}
 .tfb button.right{background:#bff0d8;box-shadow:0 4px 0 #1fa971}.tfb button.wrong{background:#ffc9c9;box-shadow:0 4px 0 #e5484d}
@@ -94,7 +95,7 @@ function quiz(boxId,Q,opt){
   if(t=='mc'){
    const opts=shuffle([q.a,...q.w]);
    box.innerHTML=head+`<div class="opts">${opts.map(o=>`<button>${o}</button>`).join('')}</div><div id="fb"></div>`;
-   box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(done)return;const ok=b.textContent===q.a;box.querySelectorAll('.opts button').forEach(x=>{if(x.textContent===q.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');result(ok,q);});
+   box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(done)return;const ok=tx(b)===q.a;box.querySelectorAll('.opts button').forEach(x=>{if(tx(x)===q.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');result(ok,q);});
   }else if(t=='tf'){
    box.innerHTML=head+`<div class="tfb"><button data-v="1">صح</button><button data-v="0">خطأ</button></div><div id="fb"></div>`;
    box.querySelectorAll('.tfb button').forEach(b=>b.onclick=()=>{if(done)return;const v=b.dataset.v=='1';const ok=v===q.a;box.querySelectorAll('.tfb button').forEach(x=>{if((x.dataset.v=='1')===q.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');result(ok,q);});
@@ -114,3 +115,8 @@ function quiz(boxId,Q,opt){
  }
  show();
 }
+
+(function(){const RX=/[+−][٠-٩]+(?:[\/.][٠-٩]+)?/g;
+function fixNode(n){if(n.nodeType==3){const v=n.nodeValue;if(RX.test(v)){RX.lastIndex=0;const nv=v.replace(/\u2066|\u2069/g,'').replace(RX,m=>'\u2066'+m+'\u2069');if(nv!==v)n.nodeValue=nv;}RX.lastIndex=0;}else if(n.nodeType==1&&!/^(SCRIPT|STYLE|INPUT)$/.test(n.tagName)){n.childNodes.forEach(fixNode);}}
+function start(){fixNode(document.body);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(fixNode))).observe(document.body,{childList:true,subtree:true});}
+if(document.readyState!='loading')start();else document.addEventListener('DOMContentLoaded',start);})();
