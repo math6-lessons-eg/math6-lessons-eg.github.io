@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · مراجعة الوحدة ٣</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.ok{background:#dcf7ea;border:3px solid var(--g);border-radius:18px;padding:12px 14px;margin:10px 0}
+.no{background:#ffe3e3;border:3px solid var(--r);border-radius:18px;padding:12px 14px;margin:10px 0}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.center{text-align:center}
+small{color:#6b6490}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350}
+.hero .bub{color:#2b2350}
+.top .st{display:inline-flex;align-items:center;gap:4px}
+.top .st svg{width:22px;height:22px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:19px}
+td,th{border:2px solid #e3ddf7;padding:6px 8px;text-align:center}
+th{background:#f2eeff}
+.av{font-family:Arial,sans-serif;direction:ltr;unicode-bidi:isolate;display:inline-block}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say" id="s0"></div>
+  <span class="tag">مراجعة الوحدة ٣</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">مراجعة المقادير الجبرية</h1>
+  <p>أربع دروس في صفحة واحدة: نفتكر القواعد، وبعدين نجرّب ٢٠ سؤال و٦ أسئلة على نمط الوزارة.</p>
+</section>
+
+<section>
+  <h2>١ · خريطة الوحدة</h2>
+  <div class="say" id="s1"></div>
+  <table>
+    <tr><th>الدرس</th><th>الفكرة في سطر</th></tr>
+    <tr><td>تكوين المقادير وتحليلها</td><td>حدود ومعاملات وثوابت، والمتغير حرف</td></tr>
+    <tr><td>كتابة مقادير جبرية</td><td>نحوّل الكلام لرموز، والأقواس بتغير المعنى</td></tr>
+    <tr><td>ترتيب العمليات والأسس</td><td>أقواس ثم أسس ثم ضرب وقسمة ثم جمع وطرح</td></tr>
+    <tr><td>إيجاد قيمة المقدار</td><td>نعوّض بالعدد مكان الحرف ونحسب</td></tr>
+    <tr><td>المقادير المتكافئة</td><td>نفس القيمة لأي قيمة للمتغير</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>٢ · القواعد اللي محتاجينها</h2>
+  <div class="say" id="s2"></div>
+  <div class="ok"><b>المقدار الجبري:</b> أعداد وعمليات ومتغير، زي <span class="av">5x + 3x − 1</span>. المقدار مفيهوش علامة يساوي؛ لو فيه يساوي يبقى معادلة.</div>
+  <div class="ok"><b>الحدود:</b> الأجزاء اللي بين الجمع والطرح. <b>الحدود المتشابهة</b> ليها نفس المتغير. <b>الثابت</b> مفيهوش متغير. <b>المعامل</b> هو العدد المضروب في المتغير، ولو المتغير لوحده فمعامله ١.</div>
+  <div class="ok"><b>من الكلام للرموز:</b> مجموع ← جمع، حاصل ضرب ← ضرب، الفرق ← طرح، خارج قسمة ← قسمة. و<b>الأقواس</b> لما الجمع يحصل الأول: <span class="av">4(x + 7)</span> مش زي <span class="av">4x + 7</span>.</div>
+  <div class="ok"><b>الأس:</b> الأساس يتكرر في الضرب. <span class="av">10³ = 1000</span> و <span class="av">9² = 81</span>. وترتيب العمليات: أقواس، أسس، ضرب وقسمة، جمع وطرح.</div>
+  <div class="ok"><b>قيمة المقدار:</b> نعوّض بالعدد مكان الحرف ونحسب. <span class="av">100x − 40</span> عند <span class="av">x = 4</span> تساوي ٣٦٠.</div>
+  <div class="ok"><b>المتكافئان:</b> نفس القيمة لأي قيمة للمتغير. نتأكد بقيمتين مختلفتين على الأقل، وقيمة واحدة مختلفة تكفي نقول مش متكافئين. وخاصية التوزيع: <span class="av">a(x + b) = ax + ab</span>.</div>
+</section>
+
+<section>
+  <h2>٣ · جرّبي بنفسك</h2>
+  <div class="say" id="s3"></div>
+  <p>اكتبي مقدار بالشكل <span class="av">3x + 4</span> وقيمة لـ <span class="av">x</span> وأنا أحسب:</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <input type="text" id="vin" inputmode="text" placeholder="مثال: 3x + 4" autocomplete="off" style="flex:1.4;direction:ltr">
+    <input type="text" id="vx" inputmode="decimal" placeholder="قيمة x" autocomplete="off" style="flex:1">
+  </div>
+  <p class="center"><button id="vgo">احسبي</button></p>
+  <div id="vres"></div>
+</section>
+
+<section id="quiz">
+  <h2>٤ · وقت التمرين (٢٠ سؤال)</h2>
+  <div id="qbox"></div>
+</section>
+
+<section id="quiz2" class="minis">
+  <h2>٥ · أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+</main>
+<script src="../engine.js"></script>
+<script>
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده مراجعة الوحدة ٣ كلها: المقادير الجبرية. خدي نفس عميق، وهنفتكر كل حاجة مع بعض.');
+say('s1','happy','دي الدروس اللي هنراجعها. اقرأي السطر بتاع كل درس بسرعة.');
+say('s2','think','القواعد دي هي الزتونة. لو حفظتيها، الأسئلة كلها هتبقى سهلة.');
+say('s3','happy','جرّبي بنفسك الأول، وبعدين نبدأ التمارين.');
+document.getElementById('vgo').onclick=function(){
+ const raw=(document.getElementById('vin').value||'').replace(/[\u2066\u2069\s]/g,'').replace(/−/g,'-');
+ const num=s=>+String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.');
+ const box=document.getElementById('vres');
+ const m=raw.match(/^(\d*)x(?:([+-])(\d+))?$/i);
+ const xv=num(document.getElementById('vx').value||'');
+ if(!m||isNaN(xv)){box.innerHTML='<div class="no"><b>اكتبي المقدار والقيمة.</b> مثال: <span class="av">3x + 4</span> وقيمة x = ٢.</div>';return;}
+ const coef=m[1]===''?1:+m[1];
+ const cons=m[3]?(m[2]==='-'?-1:+m[3]):0;
+ const val=coef*xv+cons;
+ box.innerHTML='<div class="ok"><b>المقدار:</b> المعامل '+ar(coef)+(m[3]?' والثابت '+ar(cons):' ومفيش ثابت')+'.<br><b>القيمة عند x = '+ar(xv)+':</b> '+ar(coef)+' × '+ar(xv)+(cons?(cons<0?' − '+ar(-cons):' + '+ar(cons)):'')+' = <b>'+ar(Math.round(val*100)/100)+'</b></div>';
+};
+const Q=[
+ {lv:'سهل',q:'المقدار الجبري لازم يحتوي على ......',a:'متغير',w:['علامة يساوي','كسر','أس'],e:'المقدار الجبري فيه متغير (حرف) بيمثل عدد.'},
+ {lv:'سهل',t:'tf',q:'المقدار فيه علامة يساوي.',a:false,e:'لو فيه علامة يساوي يبقى معادلة مش مقدار.'},
+ {lv:'سهل',t:'num',q:'عدد حدود المقدار 4x + 7 هو ......',a:['2','٢'],e:'الحدود: 4x و 7 ، يعني حدان.'},
+ {lv:'سهل',q:'المعامل في الحد 9x هو ......',a:'٩',w:['x','١','٠'],e:'المعامل هو العدد المضروب في المتغير: ٩.'},
+ {lv:'سهل',t:'num',q:'معامل الحد x هو ......',a:['1','١'],e:'x لوحدها معناها 1 × x ، فمعاملها ١.'},
+ {lv:'سهل',t:'tf',q:'الحدود المتشابهة لها نفس المتغير.',a:true,e:'زي 5x و 3x : نفس المتغير.'},
+ {lv:'سهل',q:'مجموع عدد و٨ يُكتب ......',a:'x + 8',w:['8x','x − 8','x ÷ 8'],e:'مجموع يعني جمع.'},
+ {lv:'متوسط',q:'حاصل ضرب عدد في ٧ يُكتب ......',a:'7x',w:['x + 7','7 ÷ x','x − 7'],e:'حاصل ضرب يعني ضرب: ٧ في العدد.'},
+ {lv:'متوسط',q:'٤ أمثال مجموع عدد و٣ تُكتب ......',a:'4(x + 3)',w:['4x + 3','x + 12','4x − 3'],e:'أمثال المجموع: الجمع الأول بين قوسين.'},
+ {lv:'متوسط',t:'tf',q:'4(x + 3) و 4x + 3 متكافئان.',a:false,e:'الأول: نجمع وبعدين نضرب. التاني: نضرب وبعدين نجمع. الأقواس بتغير المعنى.'},
+ {lv:'متوسط',t:'num',q:'3² = ......',a:['9','٩'],e:'3² يعني ٣ × ٣ = ٩.'},
+ {lv:'متوسط',t:'num',q:'5 + 2 × 3 = ......',a:['11','١١'],e:'الضرب الأول: ٢ × ٣ = ٦ ، وبعدين ٥ + ٦ = ١١.'},
+ {lv:'متوسط',q:'3 + 2 × 4² = ......',a:'٣٥',w:['٨٠','١٩','٤٠٠'],e:'الأس: 4² = ١٦ ، الضرب: ٣٢ ، الجمع: ٣٥.'},
+ {lv:'متوسط',q:'قيمة 100x − 40 عند x = 4 هي ......',a:'٣٦٠',w:['٤٠٠','٤٠','٣٦'],e:'١٠٠ × ٤ − ٤٠ = ٤٠٠ − ٤٠ = ٣٦٠.'},
+ {lv:'صعب',q:'قيمة 6 + (8x − 3) عند x = 0.5 هي ......',a:'٧',w:['٤','١٠','٦٫٥'],e:'8 × 0.5 = ٤ ، يبقى 6 + (4 − 3) = ٧.'},
+ {lv:'صعب',t:'num',q:'قيمة 7 + 6(t² − 3) عند t = 4 هي ......',a:['85','٨٥'],e:'t² = ١٦ ، ١٦ − ٣ = ١٣ ، ٦ × ١٣ = ٧٨ ، ٧ + ٧٨ = ٨٥.'},
+ {lv:'صعب',q:'بالتوزيع: 5(x + 2) = ......',a:'5x + 10',w:['5x + 2','x + 10','7x'],e:'٥ × x + ٥ × ٢ = 5x + 10.'},
+ {lv:'صعب',t:'tf',q:'x + x و 2x متكافئان.',a:true,e:'x + x = 2x لأي قيمة: جمع الحدود المتشابهة.'},
+ {lv:'صعب',t:'tf',q:'عشان نتأكد إن مقدارين متكافئين يكفي نجرب قيمة واحدة.',a:false,e:'لازم قيمتين مختلفتين على الأقل، لأن قيمة واحدة ممكن تتساوى بالصدفة.'},
+ {lv:'صعب',q:'x + x و x² :',a:'مش متكافئين، عند x = 3 الأول ٦ والتاني ٩',w:['متكافئان دايمًا','متكافئان عند x = 0 بس','مش ممكن نحسبهم'],e:'قيمة واحدة مختلفة تكفي: عند x = 3 الناتجان ٦ و ٩.'}
+];
+const QM=[
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'أي المقادير الآتية مقدار جبري؟',a:'6x − 1',w:['12 + 5','20 ÷ 4','9 − 3'],e:'المقدار الجبري فيه متغير، والباقي أرقام وعمليات بس.'},
+ {t:'tf',h:'ضعي علامة (صح) أو (خطأ):',q:'في المقدار 8y + 5 ، الثابت هو ٥.',a:true,e:'الثابت هو الحد اللي مفيهوش متغير: ٥. و٨ معامل.'},
+ {t:'num',h:'أكملي:',q:'قيمة 30 − 4 × 5 = ....... (اكتبي الرقم)',a:['10','١٠'],e:'الضرب الأول: ٤ × ٥ = ٢٠ ، وبعدين ٣٠ − ٢٠ = ١٠.'},
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'عند x = 3 ، قيمة 5x تساوي ......',a:'15',w:['8','53','35'],e:'٥ × ٣ = ١٥.'},
+ {t:'tf',h:'ضعي علامة (صح) أو (خطأ):',q:'المقداران 2(x + 4) و 2x + 8 متكافئان.',a:true,e:'بالتوزيع: 2x + 8. متكافئان.'},
+ {t:'mc',h:'مسألة:',q:'دفتر سعره ٧ جنيهات وقلم سعره ٣ جنيهات. ثمن ٢ دفتر وقلم يساوي ......',a:'17 جنيهًا',w:['20 جنيهًا','13 جنيهًا','10 جنيهات'],e:'٢ × ٧ + ٣ = ١٤ + ٣ = ١٧ جنيهًا.'}
+];
+quiz('qbox',Q,{key:'m6_bestr3',label:'م٣',main:true});
+quiz('qbox2',QM,{key:'m6_bestm3r',label:'م٣م'});
+</script>
+</body>
+</html>
