@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · استخدام خط الأعداد</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.hero .em{font-size:70px}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.eq{display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.box{border-radius:18px;padding:12px 14px;flex:1;min-width:130px;text-align:center}
+.ok{background:#dcf7ea;border:3px solid var(--g)}
+.no{background:#ffe3e3;border:3px solid var(--r)}
+.dots{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.grp{background:#fff;border-radius:12px;padding:4px 6px;display:flex;flex-wrap:wrap;width:64px;justify-content:center;gap:2px;font-size:16px}
+.rules{display:grid;gap:12px}
+.rule{border-radius:20px;padding:12px 14px;color:#2b2350;border:3px solid #0000001a}
+.rule .n{display:inline-flex;width:46px;height:46px;border-radius:50%;background:#fff;align-items:center;justify-content:center;font-weight:800;font-size:26px;margin-inline-end:8px;vertical-align:middle}
+.rule .x{background:#ffffffb0;border-radius:12px;padding:4px 10px;margin-top:6px;font-size:18px}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+.chk{display:grid;gap:8px;margin-top:10px}
+.chk div{padding:8px 12px;border-radius:14px;font-size:18px}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+button.alt{background:#ffd23f;color:#2b2350;box-shadow:0 5px 0 #c9a227}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.ap{display:inline-block;width:12px;height:12px;border-radius:50%;background:#e5484d;margin:1px}.ap.g{background:#1fa971}.bt,.bf{display:inline-block;border-radius:10px;padding:0 8px;font-size:15px;color:#fff;background:#1fa971}.bf{background:#e5484d}.hero .em{width:100px;height:100px;border-radius:50%;background:#ffd23f;color:#6c4bd8;font-weight:800;line-height:96px;margin:0 auto 6px}.stars{color:#f5b301;font-size:48px;text-align:center}
+.center{text-align:center}
+small{color:#6b6490}
+
+.lvl{border-radius:10px;padding:1px 10px;color:#fff;font-size:16px}.l1{background:#1fa971}.l2{background:#f59f00}.l3{background:#e5484d}
+.fac{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.chip{display:inline-flex;width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;font-weight:800;font-size:24px;border:3px solid #2b2350}.chip.p{background:#bff0d8}.lad{font-size:30px;font-weight:800;direction:ltr;text-align:center;line-height:1.4}.lad span{display:inline-block;min-width:60px;text-align:center}.lad .l{border-right:4px solid #2b2350;padding-right:12px;margin-right:6px;color:#e5484d}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350;transform:rotate(0)}
+.hero .bub{color:#2b2350}
+.mon{display:flex;gap:10px;align-items:center}
+.mon svg{flex:0 0 74px;width:74px;height:84px}
+.sv{display:block;margin:6px auto;max-width:100%}
+.starsvg{display:flex;justify-content:center;gap:6px}
+.starsvg svg{width:54px;height:54px}
+.top .st{display:inline-flex;align-items:center;gap:4px}
+.top .st svg{width:22px;height:22px}
+.fbrow{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
+.fbrow svg{flex:0 0 84px;width:84px;height:84px}
+.fbrow .fb{flex:1;margin:0}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say" id="s0"></div>
+  <span class="tag">الوحدة ٢ · الدرسان ١ و٢</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">استخدام خط الأعداد لوصف البيانات ومقارنة الأعداد</h1>
+  <p>هنستخدم الأعداد الموجبة والسالبة عشان نوصف مواقف من حياتنا ونقارن بينها.</p>
+</section>
+<section>
+  <h2>شاهدي الفيديو</h2>
+  <video id="vid" controls playsinline preload="metadata" poster="2-poster.jpg" style="width:100%;border-radius:18px;background:#000;border:3px solid #2b2350"><source src="1-lesson6.mp4" type="video/mp4"></video>
+  <p><small>شوفي الفيديو الأول، وبعدها راجعي الملخص، وبعدين جاوبي على الأسئلة.</small></p>
+</section>
+<section>
+  <h2>ملخص: ١ · نوصف بيانات بالأعداد</h2>
+  <div class="say" id="s1"></div>
+  <div class="chk">
+   <div class="ok">درجة الحرارة: ٥ فوق الصفر = <b>+٥</b> ، و٣ تحت الصفر = <b>−٣</b></div>
+   <div class="ok">الارتفاع عن سطح البحر: جبل ٢٠٠ متر = <b>+٢٠٠</b> ، وغواصة ٥٠ متر تحت السطح = <b>−٥٠</b></div>
+   <div class="ok">الفلوس: معاكي ١٠ جنيه = <b>+١٠</b> ، وعليكي دين ٥ جنيه = <b>−٥</b></div>
+  </div>
+</section>
+<section>
+  <h2>٢ · جرّبي بنفسك: قارني عددين</h2>
+  <div class="say" id="s2"></div>
+  <p>اكتبي عددين (ممكن سالبين) وأنا أوريكي مكانهم وأقولك مين الأكبر:</p>
+  <div style="display:flex;gap:10px"><input type="text" id="ga" inputmode="text" placeholder="العدد الأول" autocomplete="off"><input type="text" id="gb" inputmode="text" placeholder="العدد التاني" autocomplete="off"></div>
+  <div id="gres"></div>
+</section>
+<section>
+  <h2>٣ · المقارنة على خط الأعداد</h2>
+  <div class="say" id="s3"></div>
+  <p>العدد اللي على <b>اليمين</b> دايمًا <b>أكبر</b> من العدد اللي على <b>الشمال</b>.</p>
+  <p>مثلاً: ٣ أكبر من ٢ ، و٠ أكبر من −٢ ، و−٣ أصغر من −١.</p>
+</section>
+<section>
+  <h2>٤ · افتكري</h2>
+  <div class="say" id="s4"></div>
+  <p>في الأعداد السالبة: كل ما العدد يبعد أكتر عن الصفر، بيبقى <b>أصغر</b>. يعني −١٠ أصغر من −٥.</p>
+  <p>أي عدد موجب أكبر من أي عدد سالب.</p>
+</section>
+<section id="quiz">
+  <h2>٥ · وقت التمرين</h2>
+  <div id="qbox"></div>
+</section>
+<section id="quiz2" class="minis">
+  <h2>٦ · أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان: اختاري، أكملي، صح وخطأ، ومسألة. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+</main>
+<script src="../engine.js"></script>
+<script>
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنوصف مواقف بالأعداد ونقارن بينها.');
+say('s1','happy','الموجب معناه فوق أو معاكي، والسالب معناه تحت أو عليكي.');
+say('s2','think','جربي أعداد سالبة كمان وشوفي مين الأكبر.');
+say('s3','happy','اليمين أكبر، دايمًا.');
+say('s4','cheer','خلي بالك من السالب، هو بيلغبط كتير!');
+const ga=document.getElementById('ga'),gb=document.getElementById('gb'),gres=document.getElementById('gres');
+const sg=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[−–—]/g,'-').replace(/٫/g,'.');
+function gupd(){const a=parseFloat(sg(ga.value)),b=parseFloat(sg(gb.value));
+ if(isNaN(a)||isNaN(b)){gres.innerHTML='';return;}
+ const R=Math.max(3,Math.ceil(Math.max(Math.abs(a),Math.abs(b))));if(R>20){gres.innerHTML='<p><small>جربي أعداد أصغر من ٢٠ عشان نقدر نرسمها.</small></p>';return;}
+ const X=x=>200+x/R*170;const st=R>10?5:1;
+ let s=`<svg viewBox="0 0 400 120" class="sv" style="width:100%"><path d="M15 60 H385" stroke="#2b2350" stroke-width="4"/>`;
+ for(let i=-R;i<=R;i+=st){s+=`<path d="M${X(i)} 50 V70" stroke="#2b2350" stroke-width="3"/><text x="${X(i)}" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2350" font-family="Arial">${i==0?'0':(i<0?'−':'')+ar(Math.abs(i))}</text>`;}
+ s+=`<circle cx="${X(a)}" cy="60" r="9" fill="#e5484d" stroke="#2b2350" stroke-width="3"/><circle cx="${X(b)}" cy="60" r="9" fill="#1fa971" stroke="#2b2350" stroke-width="3"/></svg>`;
+ const f=v=>(v<0?'−':'')+ar(Math.abs(v));
+ const t=a>b?`${f(a)} <b>أكبر من</b> ${f(b)}`:a<b?`${f(a)} <b>أصغر من</b> ${f(b)}`:`${f(a)} <b>يساوي</b> ${f(b)}`;
+ gres.innerHTML=s+`<p class="center big">${t}</p><p class="center"><small>الأحمر: العدد الأول · الأخضر: العدد التاني</small></p>`;}
+ga.addEventListener('input',gupd);gb.addEventListener('input',gupd);
+
+const Q=[
+ {lv:'سهل',t:'mc',q:'درجة حرارة ٤ تحت الصفر بتتكتب:',a:'−٤',w:['٤','٠٫٤','٤٠'],e:'تحت الصفر يعني سالب، يبقى −٤.'},
+ {lv:'سهل',t:'tf',q:'غواصة على عمق ٥٠ مترًا تحت سطح البحر بيمثلها العدد −٥٠.',a:true,e:'تحت سطح البحر يعني سالب، يبقى −٥٠.'},
+ {lv:'سهل',t:'mc',q:'أي عدد من دول هو الأكبر؟',a:'٣',w:['−٣','−٢','٠'],e:'الموجب أكبر من الصفر وأكبر من أي سالب.'},
+ {lv:'متوسط',t:'order',q:'رتبي الأعداد من الأصغر للأكبر:',items:['−٧','−٢','٠','٣','٥'],e:'من الشمال لليمين على الخط: −٧ ثم −٢ ثم ٠ ثم ٣ ثم ٥.'},
+ {lv:'متوسط',t:'mc',q:'أي عدد من دول أصغر من −٣؟',a:'−٥',w:['−١','٠','٢'],e:'−٥ على شمال −٣ على الخط، يبقى أصغر منه.'},
+ {lv:'متوسط',t:'tf',q:'العدد −٨ أكبر من −٣.',a:false,e:'−٨ على شمال −٣، يبقى أصغر منه.'},
+ {lv:'متوسط',t:'num',q:'درجة الحرارة كانت −٢ وبعدين زادت ٤ درجات. كام بقت؟',a:'2',e:'من −٢ نمشي ٤ خطوات يمين: −١، ٠، ١، ٢. يبقى ٢.'},
+ {lv:'صعب',t:'mc',q:'أي مجموعة مترتبة من الأصغر للأكبر؟',a:'−٤ ، −١ ، ٢ ، ٥',w:['−١ ، −٤ ، ٢ ، ٥','٢ ، −١ ، −٤ ، ٥','−٤ ، ٢ ، −١ ، ٥'],e:'نرتب من الشمال لليمين: −٤ ثم −١ ثم ٢ ثم ٥.'},
+ {lv:'صعب',t:'num',q:'مسألة: أقل درجة حرارة في الأسبوع كانت −٦ وأعلى درجة كانت ٧. كام الفرق بينهم؟',a:'13',e:'من −٦ لحد ٠ فيه ٦ خطوات، ومن ٠ لحد ٧ فيه ٧ خطوات. ٦ + ٧ = ١٣.'},
+ {lv:'صعب',t:'mc',q:'مسألة: رصيد أحمد −٢٠ جنيه ورصيد منى −٥ جنيه. مين رصيده أكبر؟',a:'منى',w:['أحمد','متساويين','مش ممكن نعرف'],e:'−٥ على يمين −٢٠ على الخط، يبقى رصيد منى أكبر (دينها أقل).'}
+];
+const QM=[
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'أكبر عدد في الأعداد −٩ ، −٢ ، ٠ ، −٦ هو ......',a:'٠',w:['−٩','−٢','−٦'],e:'الصفر على يمين كل الأعداد السالبة.'},
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'درجة حرارة ٧ تحت الصفر تكتب ......',a:'−٧',w:['٧','٠٫٧','٧٠'],e:'تحت الصفر يعني سالب.'},
+ {t:'tf',h:'ضعي علامة (صح) أو (خطأ):',q:'العدد −٤ أصغر من −٧.',a:false,e:'−٤ على يمين −٧، يبقى −٤ هو الأكبر.'},
+ {t:'num',h:'أكملي:',q:'العدد الصحيح الذي يقع بين −٢ و ٠ هو ......',a:['-1','−1'],e:'بين −٢ و٠ فيه عدد صحيح واحد وهو −١.'},
+ {t:'order',h:'رتبي تصاعديًا (من الأصغر للأكبر):',q:'٤ ، −٥ ، ٠ ، −٣',items:['−٥','−٣','٠','٤'],hint:'دوسي على الأعداد من الأصغر للأكبر',e:'من الشمال لليمين: −٥ ثم −٣ ثم ٠ ثم ٤.'},
+ {t:'num',h:'مسألة:',q:'غواصة على عمق ٨ أمتار تحت سطح البحر، وطائرة على ارتفاع ٨ أمتار فوق سطح البحر. كم المسافة بينهما بالمتر؟',a:'16',e:'المسافة من −٨ لحد ٠ هي ٨، ومن ٠ لحد ٨ هي ٨. المجموع ١٦.'}
+];
+quiz('qbox',Q,{key:'m6_best6',label:'6',main:true});
+quiz('qbox2',QM,{key:'m6_bestm6',label:'6م'});
+</script>
+</body>
+</html>
