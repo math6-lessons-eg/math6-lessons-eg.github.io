@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · القيمة المطلقة</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.ok{background:#dcf7ea;border:3px solid var(--g);border-radius:18px;padding:12px 14px;margin:10px 0}
+.no{background:#ffe3e3;border:3px solid var(--r);border-radius:18px;padding:12px 14px;margin:10px 0}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.center{text-align:center}
+small{color:#6b6490}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350}
+.hero .bub{color:#2b2350}
+.top .st{display:inline-flex;align-items:center;gap:4px}
+.top .st svg{width:22px;height:22px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:19px}
+td,th{border:2px solid #e3ddf7;padding:6px 8px;text-align:center}
+th{background:#f2eeff}
+.av{font-family:Arial,sans-serif;direction:ltr;unicode-bidi:isolate;display:inline-block}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say" id="s0"></div>
+  <span class="tag">الوحدة ٢ · الدرس ٥ و٦</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">القيمة المطلقة</h1>
+  <p>يعني إيه القيمة المطلقة، وإزاي نقارن بيها.</p>
+</section>
+<section>
+  <h2>شاهدي الفيديو</h2>
+  <video id="vid" controls playsinline preload="metadata" poster="2-poster.jpg" style="width:100%;border-radius:18px;background:#000;border:3px solid #2b2350"><source src="1-lesson9.mp4" type="video/mp4"></video>
+  <p><small>شوفي الفيديو الأول، وبعدها راجعي الملخص، وبعدين جاوبي على الأسئلة.</small></p>
+</section>
+<section>
+  <h2>ملخص: ١ · البُعد عن الصفر</h2>
+  <div class="say" id="s1"></div>
+  <p><b>القيمة المطلقة</b> لأي عدد هي <b>بعده عن الصفر</b> على خط الأعداد، من غير ما نبص على ناحية يمين ولا شمال.</p>
+  <p>العدد ٥ بعيد عن الصفر ٥ خطوات، والعدد −٥ بعيد عن الصفر ٥ خطوات كمان. يبقى الاتنين قيمتهم المطلقة ٥.</p>
+  <div class="ok">البُعد دايمًا موجب، أو صفر لو العدد نفسه صفر. القيمة المطلقة عمرها ما تبقى سالبة.</div>
+</section>
+<section>
+  <h2>٢ · بنكتبها إزاي؟</h2>
+  <div class="say" id="s2"></div>
+  <p>بنحط العدد بين خطين رأسيين، واللي بينهم بناخد بعده عن الصفر:</p>
+  <p class="center big"><span class="av">|−7| = 7</span> &nbsp; و &nbsp; <span class="av">|7| = 7</span> &nbsp; و &nbsp; <span class="av">|0| = 0</span></p>
+  <p>يعني القيمة المطلقة = العدد من غير إشارته.</p>
+  <div class="ok">عددان متقابلان (زي ٥ و−٥) قيمتهما المطلقة متساوية، لأن الاتنين بنفس البعد عن الصفر.</div>
+</section>
+<section>
+  <h2>٣ · جرّبي بنفسك</h2>
+  <div class="say" id="s3"></div>
+  <p>اكتبي أي عدد (موجب أو سالب، أو كسر عشري) وأنا أقولك بعده عن الصفر:</p>
+  <input type="text" id="vin" inputmode="text" placeholder="مثال: −٤" autocomplete="off">
+  <div id="vres"></div>
+</section>
+<section>
+  <h2>٤ · نقارن بالقيمة المطلقة</h2>
+  <div class="say" id="s4"></div>
+  <p>لما نقارن قيمتين مطلقتين، بنقارن البُعد عن الصفر: كل ما العدد يبعد أكتر عن الصفر، قيمته المطلقة تبقى أكبر.</p>
+  <p class="center big"><span class="av">|−8| = 8</span> &nbsp; و &nbsp; <span class="av">|3| = 3</span></p>
+  <p class="center">فالقيمة المطلقة لـ −٨ أكبر من القيمة المطلقة لـ ٣.</p>
+  <p class="center big"><span class="av">|−4| = 4</span> &nbsp; و &nbsp; <span class="av">|−3| = 3</span></p>
+  <p class="center">فـ |−٤| أكبر من |−٣|.</p>
+  <div class="no">خدي بالك: <b>المكان على الخط</b> حاجة، و<b>البُعد عن الصفر</b> حاجة تانية. العدد −٨ أصغر من العدد ٣، لكن قيمته المطلقة أكبر من القيمة المطلقة للعدد ٣.</div>
+</section>
+<section>
+  <h2>٥ · من الكتاب: أمثلة من حياتنا</h2>
+  <div class="say" id="s5"></div>
+  <p><b>الدَّين:</b> مريم عليها ٦٫٥٠ جنيه لنجلاء و٣٫٢٥ جنيه لروان. الدَّين بنكتبه بالسالب: <span class="av">−6.50</span> و <span class="av">−3.25</span>.</p>
+  <p>على خط الأعداد <span class="av">−3.25</span> أكبر من <span class="av">−6.50</span>، لكن <b>مقدار الدَّين</b> بنقارنه بالقيمة المطلقة: <span class="av">|−6.50| = 6.50</span> و <span class="av">|−3.25| = 3.25</span>. يبقى هي مدينة لنجلاء بمبلغ أكبر.</p>
+  <p><b>درجة الحرارة:</b> الجو في مكان <span class="av">−33</span> درجة، وفي مكان تاني <span class="av">−17</span> درجة. اللي في −33 أبرد، لكن <span class="av">−17</span> هو العدد الأكبر، و<span class="av">|−33| &gt; |−17|</span> يعني −33 أبعد عن الصفر.</p>
+  <table>
+    <tr><th>الحالة</th><th>الأعداد</th><th>الأكبر</th><th>الأبعد عن الصفر</th></tr>
+    <tr><td>الدَّين</td><td class="av">−6.50 ، −3.25</td><td class="av">−3.25</td><td class="av">−6.50</td></tr>
+    <tr><td>الحرارة</td><td class="av">−33 ، −17</td><td class="av">−17</td><td class="av">−33</td></tr>
+  </table>
+  <div class="ok">القاعدة: على خط الأعداد الأكبر هو اللي على اليمين. أما القيمة المطلقة فبتقيس البُعد، واللي بعيد أكتر قيمته المطلقة أكبر.</div>
+</section>
+<section id="quiz">
+  <h2>٦ · وقت التمرين</h2>
+  <div id="qbox"></div>
+</section>
+<section id="quiz2" class="minis">
+  <h2>٧ · أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان: اختاري، أكملي، صح وخطأ، ومسألة. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+</main>
+<script src="../engine.js"></script>
+<script>
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنعرف يعني إيه القيمة المطلقة.');
+say('s1','happy','القيمة المطلقة = البُعد عن الصفر.');
+say('s2','happy','بنكتب العدد بين خطين.');
+say('s3','think','اكتبي أي عدد وجربي.');
+say('s4','think','قارني البُعد، مش المكان.');
+say('s5','cheer','شوفي الدين والحرارة.');
+const vin=document.getElementById('vin'),vres=document.getElementById('vres');
+const vsg=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[٫.,]/g,'.').replace(/−/g,'-').replace(/\s/g,'');
+function vupd(){
+  const raw=vsg(vin.value);
+  if(!/^-?\d+(\.\d+)?$/.test(raw)||raw===''){vres.innerHTML='<p><small>اكتبي عدد زي ٤ أو −٤.</small></p>';return;}
+  const n=parseFloat(raw),a=Math.abs(n);
+  const vdig=x=>String(x).replace(/[0-9]/g,d=>AR[+d]);
+  const shown=vdig(raw.replace(/\./g,'٫').replace(/-/g,'−'));
+  const ash=vdig(String(a).replace('.', '٫'));
+  vres.innerHTML='<p class="center big">|'+shown+'| = '+ash+'</p><p class="center">'+shown+' بعيد عن الصفر '+ash+' خطوة'+(n<0?' (ناحية الشمال)':' (ناحية اليمين)')+'.</p>';
+}
+vin.addEventListener('input',vupd);
+
+const Q=[
+ {lv:'سهل',t:'mc',q:'|−٦| = ؟',a:'٦',w:['−٦','٠','١٢'],e:'البُعد عن الصفر ٦ خطوات، والإشارة السالبة مش بتأثر.'},
+ {lv:'سهل',t:'tf',q:'|٥| = ٥',a:true,e:'٥ بعيد عن الصفر ٥ خطوات.'},
+ {lv:'سهل',t:'mc',q:'القيمة المطلقة لأي عدد تكون ......',a:'موجبة أو صفرًا',w:['سالبة دائمًا','أكبر من العدد','سالبة أو صفرًا'],e:'البُعد عن الصفر ما ينفعش يكون بالسالب.'},
+ {lv:'متوسط',t:'num',q:'|−٩| = ؟',a:'9',e:'−٩ بعيد عن الصفر ٩ خطوات.'},
+ {lv:'متوسط',t:'mc',q:'أي القيمتين أكبر: |−٤| أم |−٣|؟',a:'|−٤|',w:['|−٣|','متساويتان','مش ممكن نعرف'],e:'٤ أكبر من ٣، يبقى |−٤| أكبر.'},
+ {lv:'متوسط',t:'tf',q:'|−٧| = |٧|',a:true,e:'العددان متقابلان، وبُعدهم عن الصفر واحد: ٧.'},
+ {lv:'متوسط',t:'mc',q:'أي الأعداد دي قيمته المطلقة ٦؟',a:'٦ و −٦',w:['٦ بس','−٦ بس','١٢'],e:'العددان اللي بعدهم عن الصفر ٦ هم ٦ و−٦.'},
+ {lv:'صعب',t:'num',q:'|−٣| + |٤| = ؟',a:'7',e:'|−٣| = ٣ و|٤| = ٤، والمجموع ٧.'},
+ {lv:'صعب',t:'tf',q:'|−١٢| أصغر من |−١٥|',a:true,e:'١٢ أصغر من ١٥، يبقى القيمة المطلقة بتاعة −١٢ أصغر.'},
+ {lv:'صعب',t:'mc',q:'مسألة: في مدينة الحرارة −٣٣ وفي مدينة تانية −١٧. أي مدينة أقرب للصفر؟',a:'مدينة −١٧',w:['مدينة −٣٣','الاتنين زي بعض','مش ممكن نعرف'],e:'|−١٧| = ١٧ و|−٣٣| = ٣٣، و١٧ أقرب للصفر.'}
+];
+const QM=[
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'|−٢٥| = ......',a:'٢٥',w:['−٢٥','٠','٥٠'],e:'البُعد عن الصفر ٢٥.'},
+ {t:'tf',h:'ضعي علامة (صح) أو (خطأ):',q:'|٠| = ٠',a:true,e:'الصفر بعيد عن الصفر صفر خطوات.'},
+ {t:'num',h:'أكملي:',q:'|−٨| − |٣| = ......',a:'5',e:'|−٨| = ٨ و|٣| = ٣، و٨ − ٣ = ٥.'},
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'العددان اللي قيمتهما المطلقة ٧ هما ......',a:'٧ و −٧',w:['٧ بس','−٧ بس','٧ و ٧'],e:'العددان المتقابلان لهما نفس القيمة المطلقة.'},
+ {t:'num',h:'مسألة:',q:'خسر تاجر ٤٥ جنيهًا. اكتبي القيمة المطلقة للخسارة.',a:'45',e:'الخسارة −٤٥، وقيمتها المطلقة ٤٥.'},
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'|−١٠| ...... |−٧|',a:'أكبر من',w:['أصغر من','يساوي','مش ممكن نعرف'],e:'١٠ أكبر من ٧، يبقى |−١٠| أكبر.'}
+];
+quiz('qbox',Q,{key:'m6_best9',label:'9',main:true});
+quiz('qbox2',QM,{key:'m6_bestm9',label:'9م'});
+</script>
+</body></html>
