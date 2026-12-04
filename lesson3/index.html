@@ -286,6 +286,7 @@ function show(){
   const ok=b.textContent===q.a;
   box.querySelectorAll('.opts button').forEach(x=>{if(x.textContent===q.a)x.classList.add('right');});
   if(!ok){b.classList.add('wrong');MISS.push(qi+1);}else score++;
+  if(qi<Q.length-1){try{evSend({event:'quiz',score:score,total:Q.length,missed:MISS.join(',')});}catch(e){}}
   document.getElementById('fb').innerHTML=`<div class="fbrow">${guide(ok?'cheer':'sad')}<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح! برافو!':'قربتي، حاولي تاني في اللي جاي.'}</b><br>${q.e}</div></div><p class="center"><button class="alt" id="nx">${qi==Q.length-1?'شوفي نتيجتك':'السؤال اللي بعده'}</button></p>`;
   document.getElementById('nx').onclick=()=>{qi++;done=0;show();};
  });
@@ -298,6 +299,7 @@ function mz(id,Q){
  const box=document.getElementById(id);if(!box)return;
  let qi=0,score=0,missed=[],t0=Date.now(),done=0;
  function res(ok,q){done=1;if(ok)score++;else missed.push(qi+1);
+  if(qi<Q.length-1){try{evSend({event:'quiz',score:score,total:Q.length,missed:missed.join(',')});}catch(e){}}
   document.getElementById('fbm').innerHTML=`<div class="fbrow">${guide(ok?'cheer':'sad')}<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح! برافو! كمّلي بنفس الحماس.':'مش مشكلة خالص، المحاولة نفسها خطوة. بصي على الشرح، والسؤال اللي بعده ليكي.'}</b><br>${q.e}</div></div><p class="center"><button class="alt" id="nxm">${qi==Q.length-1?'شوفي نتيجتك':'السؤال اللي بعده'}</button></p>`;
   document.getElementById('nxm').onclick=()=>{qi++;done=0;render();};
  }
