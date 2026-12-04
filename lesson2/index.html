@@ -135,6 +135,9 @@ small{color:#6b6490}
 <script>
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=s=>String(s).replace(/\d/g,d=>AR[d]);
+const tx=e=>e.textContent.replace(/[\u2066\u2069]/g,'');
+function isoMath(v){return String(v).replace(/[0-9\u0660-\u0669xXyYtTpP\u00b2\u00b3()+\-\u2212\u00d7\u00f7=\/,.\u060c\u061f\s]+/g,m=>/[0-9\u0660-\u0669]/.test(m)?'\u2066'+m+'\u2069':m);}
+
 const en=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[^\d]/g,'');
 
 /* ---------- tracking (self-contained) ---------- */
@@ -254,14 +257,14 @@ function show(){
   box.innerHTML=`<div class="say">${guide(score>=6?'cheer':'happy')}<div class="bub">${score>=8?'برافو! شاطرة جدًا!':score>=6?'حلو أوي! كرري مرة كمان وهتبقي ممتازة.':'مفيش مشكلة، ارجعي للحيل فوق وجربي تاني، هتتحسني.'}</div></div><div class="starsvg">${[1,2,3].map(i=>star(i<=n)).join('')}</div><p class="center big">جبتي ${ar(score)} من ${ar(Q.length)}</p><p class="center"><button onclick="qi=0;score=0;MISS=[];show()">ابدئي من جديد</button></p>`;
   return;}
  const q=Q[qi];const opts=shuffle([q.a,...q.w]);
- box.innerHTML=`<small>سؤال ${ar(qi+1)} من ${ar(Q.length)} · المستوى: <b class="lvl l${Q[qi].lv=='سهل'?1:Q[qi].lv=='متوسط'?2:3}">${Q[qi].lv}</b></small><div class="say">${guide('think')}<div class="bub big" style="font-size:21px">${q.q}</div></div><div class="opts">${opts.map(o=>`<button>${o}</button>`).join('')}</div><div id="fb"></div>`;
+ box.innerHTML=`<small>سؤال ${ar(qi+1)} من ${ar(Q.length)} · المستوى: <b class="lvl l${Q[qi].lv=='سهل'?1:Q[qi].lv=='متوسط'?2:3}">${Q[qi].lv}</b></small><div class="say">${guide('think')}<div class="bub big" style="font-size:21px">${isoMath(q.q)}</div></div><div class="opts">${opts.map(o=>`<button>${isoMath(o)}</button>`).join('')}</div><div id="fb"></div>`;
  box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
   if(done)return;done=1;
-  const ok=b.textContent===q.a;
-  box.querySelectorAll('.opts button').forEach(x=>{if(x.textContent===q.a)x.classList.add('right');});
+  const ok=tx(b)===q.a;
+  box.querySelectorAll('.opts button').forEach(x=>{if(tx(x)===q.a)x.classList.add('right');});
   if(!ok){b.classList.add('wrong');MISS.push(qi+1);}else score++;
   if(qi<Q.length-1){try{evSend({event:'quiz',score:score,total:Q.length,missed:MISS.join(',')});}catch(e){}}
-  document.getElementById('fb').innerHTML=`<div class="fbrow">${guide(ok?'cheer':'sad')}<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح! برافو!':'قربتي، حاولي تاني في اللي جاي.'}</b><br>${q.e}</div></div><p class="center"><button class="alt" id="nx">${qi==Q.length-1?'شوفي نتيجتك':'السؤال اللي بعده'}</button></p>`;
+  document.getElementById('fb').innerHTML=`<div class="fbrow">${guide(ok?'cheer':'sad')}<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح! برافو!':'قربتي، حاولي تاني في اللي جاي.'}</b><br>${isoMath(q.e)}</div></div><p class="center"><button class="alt" id="nx">${qi==Q.length-1?'شوفي نتيجتك':'السؤال اللي بعده'}</button></p>`;
   document.getElementById('nx').onclick=()=>{qi++;done=0;show();};
  });
 }
@@ -274,7 +277,7 @@ function mz(id,Q){
  let qi=0,score=0,missed=[],t0=Date.now(),done=0;
  function res(ok,q){done=1;if(ok)score++;else missed.push(qi+1);
   if(qi<Q.length-1){try{evSend({event:'quiz',score:score,total:Q.length,missed:missed.join(',')});}catch(e){}}
-  document.getElementById('fbm').innerHTML=`<div class="fbrow">${guide(ok?'cheer':'sad')}<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح! برافو! كمّلي بنفس الحماس.':'مش مشكلة خالص، المحاولة نفسها خطوة. بصي على الشرح، والسؤال اللي بعده ليكي.'}</b><br>${q.e}</div></div><p class="center"><button class="alt" id="nxm">${qi==Q.length-1?'شوفي نتيجتك':'السؤال اللي بعده'}</button></p>`;
+  document.getElementById('fbm').innerHTML=`<div class="fbrow">${guide(ok?'cheer':'sad')}<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح! برافو! كمّلي بنفس الحماس.':'مش مشكلة خالص، المحاولة نفسها خطوة. بصي على الشرح، والسؤال اللي بعده ليكي.'}</b><br>${isoMath(q.e)}</div></div><p class="center"><button class="alt" id="nxm">${qi==Q.length-1?'شوفي نتيجتك':'السؤال اللي بعده'}</button></p>`;
   document.getElementById('nxm').onclick=()=>{qi++;done=0;render();};
  }
  function finish(){const n=score>=Q.length*0.8?3:score>=Q.length*0.6?2:1,hi=score>=Q.length*0.8;
@@ -285,10 +288,10 @@ function mz(id,Q){
  function render(){
   if(qi>=Q.length){finish();return;}
   const q=Q[qi],t=q.t||'mc';
-  const head=`<small>سؤال ${ar(qi+1)} من ${ar(Q.length)}</small>${q.h?`<div class="hq">${q.h}</div>`:''}<div class="say">${guide('think')}<div class="bub big" style="font-size:21px">${q.q}</div></div>`;
+  const head=`<small>سؤال ${ar(qi+1)} من ${ar(Q.length)}</small>${q.h?`<div class="hq">${q.h}</div>`:''}<div class="say">${guide('think')}<div class="bub big" style="font-size:21px">${isoMath(q.q)}</div></div>`;
   if(t=='mc'){const opts=shuffle([q.a,...q.w]);
-   box.innerHTML=head+`<div class="opts">${opts.map(o=>`<button>${o}</button>`).join('')}</div><div id="fbm"></div>`;
-   box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(done)return;const ok=b.textContent===q.a;box.querySelectorAll('.opts button').forEach(x=>{if(x.textContent===q.a)x.classList.add('right')});if(!ok)b.classList.add('wrong');res(ok,q);});
+   box.innerHTML=head+`<div class="opts">${opts.map(o=>`<button>${isoMath(o)}</button>`).join('')}</div><div id="fbm"></div>`;
+   box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(done)return;const ok=tx(b)===q.a;box.querySelectorAll('.opts button').forEach(x=>{if(tx(x)===q.a)x.classList.add('right')});if(!ok)b.classList.add('wrong');res(ok,q);});
   } else if(t=='tf'){
    box.innerHTML=head+`<div class="tfb"><button data-v="1">صح</button><button data-v="0">خطأ</button></div><div id="fbm"></div>`;
    box.querySelectorAll('.tfb button').forEach(b=>b.onclick=()=>{if(done)return;const ok=(b.dataset.v=='1')===q.a;b.classList.add(ok?'right':'wrong');res(ok,q);});
