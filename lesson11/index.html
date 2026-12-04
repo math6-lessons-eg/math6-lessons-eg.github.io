@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · كتابة مقادير جبرية</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.eq{display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.box{border-radius:18px;padding:12px 14px;flex:1;min-width:130px;text-align:center}
+.ok{background:#dcf7ea;border:3px solid var(--g)}
+.no{background:#ffe3e3;border:3px solid var(--r)}
+.rules{display:grid;gap:12px}
+.rule{border-radius:20px;padding:12px 14px;color:#2b2350;border:3px solid #0000001a}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+button.alt{background:#ffd23f;color:#2b2350;box-shadow:0 5px 0 #c9a227}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.hero .em{width:100px;height:100px;border-radius:50%;background:#ffd23f;color:#6c4bd8;font-weight:800;line-height:96px;margin:0 auto 6px}
+.center{text-align:center}
+small{color:#6b6490}
+.lvl{border-radius:10px;padding:1px 10px;color:#fff;font-size:16px}.l1{background:#1fa971}.l2{background:#f59f00}.l3{background:#e5484d}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350;transform:rotate(0)}
+.hero .bub{color:#2b2350}
+.sv{display:block;margin:6px auto;max-width:100%}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700}
+.term{border-radius:16px;border:3px solid #2b2350;padding:6px 14px;margin:4px;font-size:24px;font-weight:800;background:#f2eeff;display:inline-block}
+.term .hot{border-bottom:4px solid var(--r)}
+.chip{display:inline-flex;min-width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;font-weight:800;font-size:24px;border:3px solid #2b2350;padding:0 10px;margin:3px}
+.chip.p{background:#bff0d8}
+.chip.c{cursor:pointer;background:#f2eeff}
+.chip.sel{background:#ffd23f}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say" id="s0"></div>
+  <span class="tag">الوحدة ٣ · الدرس ٣</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">كتابة مقادير جبرية</h1>
+  <p>هنتعلم نحول الكلام العادي لمقدار جبري خطوة بخطوة.</p>
+</section>
+<section>
+  <h2>شاهدي الفيديو</h2>
+  <video id="vid" controls playsinline preload="metadata" style="width:100%;border-radius:18px;background:#000;border:3px solid #2b2350"><source src="1-11-new11.mp4" type="video/mp4"></video>
+  <p><small>شوفي الفيديو الأول، وبعدها راجعي الملخص، وبعدين جاوبي على الأسئلة.</small></p>
+</section>
+<section>
+  <h2>ملخص: ١ · من الكلام للرموز</h2>
+  <div class="say" id="s1"></div>
+  <p>لو فيه <b>عدد مجهول</b>، نحط له حرف، زي <span class="ltr">x</span>. وبعد كده نترجم الكلمات لعمليات:</p>
+  <div class="eq">
+    <div class="box ok"><b>مجموع</b> يعني جمع +</div>
+    <div class="box ok"><b>حاصل ضرب</b> يعني ضرب ×</div>
+    <div class="box ok"><b>الفرق بين</b> يعني طرح −</div>
+    <div class="box ok"><b>خارج قسمة</b> يعني قسمة ÷</div>
+  </div>
+</section>
+<section>
+  <h2>٢ · أمثلة</h2>
+  <div class="say" id="s2"></div>
+  <p>مجموع عدد و٧:</p>
+  <p class="center big"><span class="ltr">x + 7</span></p>
+  <p>حاصل ضرب عدد في ٤:</p>
+  <p class="center big"><span class="ltr">4x</span></p>
+  <p>الفرق بين عدد و٣:</p>
+  <p class="center big"><span class="ltr">x − 3</span></p>
+</section>
+<section>
+  <h2>٣ · الأقواس بتغير المعنى</h2>
+  <div class="say" id="s3"></div>
+  <p><b>٤ أمثال مجموع عدد و٧</b>: نجمع الأول، وبعدين نضرب في ٤. فنحط الجمع بين قوسين:</p>
+  <p class="center big"><span class="ltr">4(x + 7)</span></p>
+  <p><b>مجموع ٤ أمثال عدد و٧</b>: نضرب الأول، وبعدين نزود ٧. من غير أقواس:</p>
+  <p class="center big"><span class="ltr">4x + 7</span></p>
+  <p><b>خدي بالك</b>: <span class="ltr">4(x + 7)</span> مش هي <span class="ltr">4x + 7</span>!</p>
+</section>
+<section>
+  <h2>٤ · من الكتاب</h2>
+  <div class="say" id="s4"></div>
+  <p>رائد فضاء بينام ٨ ساعات كل يوم. عدد ساعات نومه في <span class="ltr">d</span> يوم:</p>
+  <p class="center big"><span class="ltr">8d</span></p>
+  <p>عربية بتقطع ١٥ كيلومتر في اللتر الواحد، وبيت الجدة على بعد <span class="ltr">d</span> كيلومتر. المسافة رايح جاي <span class="ltr">2 × d</span>، وعدد اللترات:</p>
+  <p class="center big"><span class="ltr">(2 × d) ÷ 15</span></p>
+</section>
+<section>
+  <h2>٥ · جرّبي بنفسك: احسبي القيم</h2>
+  <div class="say" id="s5"></div>
+  <p>لو رائد الفضاء نام <span class="ltr">d</span> يوم، كام ساعة نام؟ اكتبي عدد الأيام:</p>
+  <div style="display:flex;gap:10px"><input type="text" id="ga" inputmode="numeric" placeholder="عدد الأيام" autocomplete="off"><input type="text" id="gb" inputmode="numeric" placeholder="بعد بيت الجدة كم" autocomplete="off"></div>
+  <div id="gres"></div>
+</section>
+<section>
+  <h2>٦ · لعبة: اختاري المقدار الصح</h2>
+  <div class="say" id="s6"></div>
+  <p id="mph"></p>
+  <p class="center" id="mrow"></p>
+  <div id="mres"></div>
+</section>
+
+<p class="center"><small>خدي وقتك، ومتحلّيش كل الأسئلة مرة واحدة. لو غلطتي في سؤال، ده مش مشكلة: الشرح اللي بعده هو اللي بيعلمك. كل محاولة بتخليكي أقوى.</small></p>
+<section id="quiz">
+  <h2>٧ · وقت التمرين</h2>
+  <div id="qbox"></div>
+</section>
+<section id="quiz2" class="minis">
+  <h2>٨ · أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان: اختاري، أكملي، صح وخطأ، ومسألة. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+</main>
+<script src="../engine.js"></script>
+<script>
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنتعلم نكتب الكلام العادي على شكل مقادير جبرية. سهلة وجميلة، يلا بينا.');
+say('s1','happy','المجهول ياخد حرف، والكلمات تتترجم لعمليات.');
+say('s2','happy','ترجمي كلمة كلمة وهيطلع المقدار.');
+say('s3','think','القوسين بيغيروا المعنى: الجمع الأول ولا الضرب الأول؟');
+say('s4','happy','أمثلة حقيقية من الكتاب.');
+say('s5','happy','جربي بأرقام من عندك.');
+say('s6','cheer','قريّبي الجملة من المقدار. إنتي تقدري!');
+
+const sg=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d));
+const ga=document.getElementById('ga'),gb=document.getElementById('gb'),gres=document.getElementById('gres');
+function gupd(){
+ const d=parseInt(sg(ga.value)),k=parseInt(sg(gb.value));let h='';
+ if(d>0&&d<=30)h+=`<p>ساعات النوم في ${ar(d)} يوم: <b>${ar(8*d)} ساعة</b> <small>(<span class="ltr">8d</span> = ٨ × ${ar(d)})</small></p>`;
+ if(k>0&&k<=2000){const l=Math.round(2*k/15*100)/100;h+=`<p>لترات الذهاب والعودة لمسافة ${ar(k)} كم: <b>${ar(l)} لتر</b> <small>(<span class="ltr">(2 × d) ÷ 15</span>)</small></p>`;}
+ gres.innerHTML=h||'<p><small>اكتبي عدد الأيام وبعد بيت الجدة بالكيلومتر.</small></p>';
+}
+ga.addEventListener('input',gupd);gb.addEventListener('input',gupd);
+
+const RND=[
+ {ph:'٥ أمثال مجموع عدد و٣',a:'5(x + 3)',w:['5x + 3','x + 15']},
+ {ph:'مجموع ٥ أمثال عدد و٣',a:'5x + 3',w:['5(x + 3)','5x − 3']},
+ {ph:'حاصل ضرب ٧ في عدد',a:'7x',w:['x + 7','7 ÷ x']}
+];
+let ri=0;
+const mph=document.getElementById('mph'),mrow=document.getElementById('mrow'),mres=document.getElementById('mres');
+function drawR(){
+ const r=RND[ri];
+ mph.innerHTML='الجملة: <b>'+r.ph+'</b>';
+ mres.innerHTML='';mrow.innerHTML='';
+ [r.a,...r.w].sort(()=>Math.random()-.5).forEach(o=>{
+  const b=document.createElement('button');b.className='chip c';b.style.minWidth='120px';b.innerHTML=`<span class="ltr">${o}</span>`;
+  b.onclick=()=>{if(o===r.a){mres.innerHTML='<p class="fb ok"><b>برافو يا ساره!</b> ده فعلاً المقدار الصح.</p>';
+    if(ri<RND.length-1){ri++;setTimeout(drawR,1200);}else mrow.innerHTML='<p class="center big">خلصتي اللعبة! شاطرة جدًا.</p>';}
+   else mres.innerHTML='<p class="fb no">مش دي. فكري: إيه اللي بيحصل الأول؟ جربي تاني.</p>';};
+  mrow.appendChild(b);});
+}
+drawR();
+
+const Q=[
+ {lv:'سهل',t:'mc',q:'مجموع عدد و٩ يُكتب:',a:'x + 9',w:['9x','x − 9','x × 9'],e:'مجموع يعني جمع: العدد المجهول x زائد ٩.'},
+ {lv:'سهل',t:'mc',q:'حاصل ضرب عدد في ٦ يُكتب:',a:'6x',w:['x + 6','x ÷ 6','6 − x'],e:'حاصل ضرب يعني ضرب: ٦ في العدد، يعني 6x.'},
+ {lv:'سهل',t:'tf',q:'في المقدار 7x ، العدد ٧ اسمه المعامل.',a:true,e:'المعامل هو العدد المضروب في المتغير، زي ما اتعلمنا في الدرس اللي فات.'},
+ {lv:'سهل',t:'mc',q:'الفرق بين عدد و٣ يُكتب:',a:'x − 3',w:['3 − x','x + 3','3x'],e:'الفرق بين عدد و٣: العدد ناقص ٣.'},
+ {lv:'متوسط',t:'mc',q:'٥ أمثال مجموع عدد و٢ تُكتب:',a:'5(x + 2)',w:['5x + 2','x + 10','5x − 2'],e:'أمثال المجموع: نجمع الأول بين قوسين وبعدين نضرب في ٥.'},
+ {lv:'متوسط',t:'mc',q:'مجموع ٥ أمثال عدد و٢ يُكتب:',a:'5x + 2',w:['5(x + 2)','2x + 5','7x'],e:'هنا نضرب العدد في ٥ الأول، وبعدين نزود ٢. من غير أقواس.'},
+ {lv:'متوسط',t:'tf',q:'المقداران 4(x + 7) و 4x + 7 مثل بعض.',a:false,e:'الأول: نجمع وبعدين نضرب. التاني: نضرب وبعدين نجمع. الأقواس بتغير المعنى.'},
+ {lv:'متوسط',t:'num',q:'رائد فضاء بينام ٨ ساعات كل يوم. كام ساعة بينامها في ٥ أيام؟ (اكتبي الرقم)',a:'40',e:'المقدار 8d ، وعند d = ٥: ٨ × ٥ = ٤٠ ساعة.'},
+ {lv:'صعب',t:'mc',q:'عربية بتقطع ١٥ كم في اللتر، وبيت الجدة على بعد d كم. عدد اللترات للذهاب والعودة:',a:'(2 × d) ÷ 15',w:['15 × d','d ÷ 15','(2 × d) × 15'],e:'المسافة رايح جاي ٢ × d ، ونقسمها على ١٥ كم لكل لتر.'},
+ {lv:'صعب',t:'mc',q:'قلم سعره p جنيه وكشكول سعره ٢ جنيه. ثمن ٣ أقلام وكشكول:',a:'3p + 2',w:['3(p + 2)','3p − 2','5p'],e:'ثمن الأقلام 3p ونزود ثمن الكشكول ٢.'}
+];
+const QM=[
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'مجموع عدد و٥ يُكتب ......',a:'x + 5',w:['5x','x − 5','x ÷ 5'],e:'مجموع يعني جمع.'},
+ {t:'tf',h:'ضعي علامة (صح) أو (خطأ):',q:'حاصل ضرب ٧ في عدد يُكتب 7x.',a:true,e:'حاصل ضرب يعني ضرب: ٧ في العدد.'},
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'٦ أمثال مجموع عدد و٤ يساوي ......',a:'6(x + 4)',w:['6x + 4','4x + 6','6x − 4'],e:'أمثال المجموع: الجمع بين قوسين وبعدين الضرب في ٦.'},
+ {t:'num',h:'أكملي:',q:'عدد ساعات نوم رائد الفضاء في ٣ أيام هو ....... ساعة (اكتبي الرقم)',a:'24',e:'٨ × ٣ = ٢٤ ساعة.'},
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'خارج قسمة عدد على ٢ يُكتب ......',a:'x ÷ 2',w:['2 ÷ x','x × 2','x − 2'],e:'خارج قسمة يعني نقسم: العدد ÷ ٢.'},
+ {t:'mc',h:'مسألة:',q:'تذكرة اللعبة بـ ١٢ جنيهًا. ثمن x تذكرة يساوي ......',a:'12x',w:['12 + x','x ÷ 12','12 − x'],e:'كل تذكرة ١٢، فثمن x تذكرة هو ١٢ × x يعني 12x.'}
+];
+quiz('qbox',Q,{key:'m6_best11',label:'11',main:true});
+quiz('qbox2',QM,{key:'m6_bestm11',label:'11م'});
+</script>
+</body></html>
