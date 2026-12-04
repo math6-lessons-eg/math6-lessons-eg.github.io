@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · استخدام خط الأعداد</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.hero .em{font-size:70px}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.eq{display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.box{border-radius:18px;padding:12px 14px;flex:1;min-width:130px;text-align:center}
+.ok{background:#dcf7ea;border:3px solid var(--g)}
+.no{background:#ffe3e3;border:3px solid var(--r)}
+.dots{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.grp{background:#fff;border-radius:12px;padding:4px 6px;display:flex;flex-wrap:wrap;width:64px;justify-content:center;gap:2px;font-size:16px}
+.rules{display:grid;gap:12px}
+.rule{border-radius:20px;padding:12px 14px;color:#2b2350;border:3px solid #0000001a}
+.rule .n{display:inline-flex;width:46px;height:46px;border-radius:50%;background:#fff;align-items:center;justify-content:center;font-weight:800;font-size:26px;margin-inline-end:8px;vertical-align:middle}
+.rule .x{background:#ffffffb0;border-radius:12px;padding:4px 10px;margin-top:6px;font-size:18px}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+.chk{display:grid;gap:8px;margin-top:10px}
+.chk div{padding:8px 12px;border-radius:14px;font-size:18px}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+button.alt{background:#ffd23f;color:#2b2350;box-shadow:0 5px 0 #c9a227}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.ap{display:inline-block;width:12px;height:12px;border-radius:50%;background:#e5484d;margin:1px}.ap.g{background:#1fa971}.bt,.bf{display:inline-block;border-radius:10px;padding:0 8px;font-size:15px;color:#fff;background:#1fa971}.bf{background:#e5484d}.hero .em{width:100px;height:100px;border-radius:50%;background:#ffd23f;color:#6c4bd8;font-weight:800;line-height:96px;margin:0 auto 6px}.stars{color:#f5b301;font-size:48px;text-align:center}
+.center{text-align:center}
+small{color:#6b6490}
+
+.lvl{border-radius:10px;padding:1px 10px;color:#fff;font-size:16px}.l1{background:#1fa971}.l2{background:#f59f00}.l3{background:#e5484d}
+.fac{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.chip{display:inline-flex;width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;font-weight:800;font-size:24px;border:3px solid #2b2350}.chip.p{background:#bff0d8}.lad{font-size:30px;font-weight:800;direction:ltr;text-align:center;line-height:1.4}.lad span{display:inline-block;min-width:60px;text-align:center}.lad .l{border-right:4px solid #2b2350;padding-right:12px;margin-right:6px;color:#e5484d}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350;transform:rotate(0)}
+.hero .bub{color:#2b2350}
+.mon{display:flex;gap:10px;align-items:center}
+.mon svg{flex:0 0 74px;width:74px;height:84px}
+.sv{display:block;margin:6px auto;max-width:100%}
+.starsvg{display:flex;justify-content:center;gap:6px}
+.starsvg svg{width:54px;height:54px}
+.top .st{display:inline-flex;align-items:center;gap:4px}
+.top .st svg{width:22px;height:22px}
+.fbrow{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
+.fbrow svg{flex:0 0 84px;width:84px;height:84px}
+.fbrow .fb{flex:1;margin:0}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say" id="s0"></div>
+  <span class="tag">الوحدة ٢ · الدرس ٤</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">مقارنة الأعداد النسبية وترتيبها</h1>
+  <p>هنعرف مين الأكبر ومين الأصغر، ونرتب أعداد كتير.</p>
+</section>
+<section>
+  <h2>شاهدي الفيديو</h2>
+  <video id="vid" controls playsinline preload="metadata" poster="2-poster.jpg" style="width:100%;border-radius:18px;background:#000;border:3px solid #2b2350"><source src="1-lesson8.mp4" type="video/mp4"></video>
+  <p><small>شوفي الفيديو الأول، وبعدها راجعي الملخص، وبعدين جاوبي على الأسئلة.</small></p>
+</section>
+<section>
+  <h2>ملخص: ١ · نفس المقام</h2>
+  <div class="say" id="s1"></div>
+  <p>لو المقامات زي بعض، نقارن <b>البسط</b> بس. الأكبر بسطًا هو الأكبر.</p>
+  <p class="center big">٥/٨ أكبر من ٣/٨</p>
+</section>
+<section>
+  <h2>٢ · مقامات مختلفة</h2>
+  <div class="say" id="s2"></div>
+  <p>نوحّد المقامات الأول، وبعدين نقارن البسط:</p>
+  <p class="center big">١/٢ = ٢/٤</p>
+  <p class="center big">٣/٤ أكبر من ٢/٤ ، يبقى ٣/٤ أكبر من ١/٢</p>
+  <p>ولو فيه سالب: العدد الأبعد عن الصفر هو الأصغر. يعني −٣/٤ أصغر من −١/٢.</p>
+</section>
+<section>
+  <h2>٣ · جرّبي بنفسك: قارني كسرين</h2>
+  <div class="say" id="s3"></div>
+  <p>اكتبي كسرين موجبين زي ٣/٤ و٢/٣ (مقام من ١ لـ ٢٠) وأنا أوحّد المقام وأقارن:</p>
+  <div style="display:flex;gap:10px"><input type="text" id="ga" inputmode="text" placeholder="الكسر الأول" autocomplete="off"><input type="text" id="gb" inputmode="text" placeholder="الكسر التاني" autocomplete="off"></div>
+  <div id="gres"></div>
+</section>
+<section>
+  <h2>٤ · نرتب أعداد كتير</h2>
+  <div class="say" id="s4"></div>
+  <p>نوحّد المقامات كلها، ونرتب البسوط. مثال: ١/٢ ، ٣/٤ ، ١/٨</p>
+  <p class="center big">٤/٨ ، ٦/٨ ، ١/٨</p>
+  <p>الترتيب من الأصغر للأكبر: <b>١/٨ ثم ١/٢ ثم ٣/٤</b></p>
+</section>
+<section id="quiz">
+  <h2>٥ · وقت التمرين</h2>
+  <div id="qbox"></div>
+</section>
+<section id="quiz2" class="minis">
+  <h2>٦ · أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان: اختاري، أكملي، صح وخطأ، ومسألة. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+</main>
+<script src="../engine.js"></script>
+<script>
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنقارن الكسور ونرتبها.');
+say('s1','happy','نفس المقام؟ قارني البسط.');
+say('s2','think','مقامات مختلفة؟ وحّديها الأول.');
+say('s3','happy','جربي أي كسرين.');
+say('s4','cheer','وحّدي المقامات ورتبي البسوط.');
+const ga=document.getElementById('ga'),gb=document.getElementById('gb'),gres=document.getElementById('gres');
+const sg=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d));
+const pf=v=>{const m=sg(v).replace(/\s/g,'').match(/^(\d+)\/(\d+)$/);return m?[+m[1],+m[2]]:null;};
+
+function gupd(){const A=pf(ga.value),B=pf(gb.value);
+ if(!A||!B||A[1]<1||B[1]<1||A[1]>20||B[1]>20){gres.innerHTML='<p><small>اكتبي الكسر بالشكل ٣/٤ ، والمقام من ١ لـ ٢٠.</small></p>';return;}
+ const L=A[1]*B[1]/gcd(A[1],B[1]);const a=A[0]*L/A[1],b=B[0]*L/B[1];
+ const t=a>b?`${ar(A[0])}/${ar(A[1])} <b>أكبر من</b> ${ar(B[0])}/${ar(B[1])}`:a<b?`${ar(A[0])}/${ar(A[1])} <b>أصغر من</b> ${ar(B[0])}/${ar(B[1])}`:`${ar(A[0])}/${ar(A[1])} <b>يساوي</b> ${ar(B[0])}/${ar(B[1])}`;
+ gres.innerHTML=`<p class="center">المقام المشترك: ${ar(L)}</p><p class="center big">${ar(a)}/${ar(L)} و ${ar(b)}/${ar(L)}</p><p class="center big">${t}</p>`;}
+ga.addEventListener('input',gupd);gb.addEventListener('input',gupd);
+
+const Q=[
+ {lv:'سهل',t:'mc',q:'أي الكسرين أكبر: ٣/٧ أم ٥/٧؟',a:'٥/٧',w:['٣/٧','متساويان','مش ممكن نعرف'],e:'المقامات زي بعض، نقارن البسط: ٥ أكبر من ٣.'},
+ {lv:'سهل',t:'tf',q:'٢/٩ أصغر من ٤/٩.',a:true,e:'نفس المقام، والبسط ٢ أصغر من ٤.'},
+ {lv:'سهل',t:'mc',q:'١/٢ = ؟/٤',a:'٢',w:['١','٣','٤'],e:'نضرب البسط والمقام في ٢: ١/٢ = ٢/٤.'},
+ {lv:'متوسط',t:'mc',q:'أي الكسرين أكبر: ١/٢ أم ٣/٤؟',a:'٣/٤',w:['١/٢','متساويان','مش ممكن نعرف'],e:'١/٢ = ٢/٤، و٣/٤ أكبر من ٢/٤.'},
+ {lv:'متوسط',t:'mc',q:'أي الكسور الآتية أصغر؟',a:'١/٥',w:['٢/٥','٣/٥','٤/٥'],e:'نفس المقام، الأصغر هو الأصغر بسطًا: ١.'},
+ {lv:'متوسط',t:'tf',q:'٢/٣ أكبر من ٥/٦.',a:false,e:'٢/٣ = ٤/٦، و٤ أصغر من ٥. يبقى ٢/٣ أصغر.'},
+ {lv:'متوسط',t:'order',q:'رتبي الكسور من الأصغر للأكبر:',items:['١/٦','٢/٦','٤/٦','٥/٦'],e:'نفس المقام، فنرتب حسب البسط: ١ ثم ٢ ثم ٤ ثم ٥.'},
+ {lv:'صعب',t:'order',q:'رتبي من الأصغر للأكبر:',items:['١/٤','١/٢','٣/٤','١'],e:'نحوّل لأرباع: ١/٤ ، ٢/٤ ، ٣/٤ ، ٤/٤.'},
+ {lv:'صعب',t:'mc',q:'أي الأعداد الآتية هو الأصغر؟',a:'−٣/٤',w:['−١/٢','−١/٤','٠'],e:'−٣/٤ هو الأبعد عن الصفر ناحية الشمال، يبقى الأصغر.'},
+ {lv:'صعب',t:'mc',q:'مسألة: أكلت ليلى ٣/٨ من كيكة وأكلت منى ١/٢ من نفس الكيكة. مين أكلت أكتر؟',a:'منى',w:['ليلى','أكلوا نفس الكمية','مش ممكن نعرف'],e:'١/٢ = ٤/٨ وده أكبر من ٣/٨، يبقى منى أكلت أكتر.'}
+];
+const QM=[
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'أكبر الكسور الآتية هو ......',a:'٧/٨',w:['٣/٨','٥/٨','١/٨'],e:'المقامات متساوية، فالأكبر بسطًا هو الأكبر.'},
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'أي العلاقات الآتية صحيحة؟',a:'١/٣ أصغر من ١/٢',w:['١/٣ أكبر من ١/٢','١/٣ يساوي ١/٢','١/٣ أكبر من ٢/٣'],e:'١/٣ = ٢/٦ و١/٢ = ٣/٦، و٢ أصغر من ٣.'},
+ {t:'tf',h:'ضعي علامة (صح) أو (خطأ):',q:'−١/٢ أكبر من −٣/٤.',a:true,e:'−٣/٤ أبعد عن الصفر، يبقى أصغر. و−١/٢ هو الأكبر.'},
+ {t:'num',h:'أكملي:',q:'٣/٥ = ؟/١٠  (اكتبي الرقم الناقص)',a:'6',e:'المقام × ٢، فالبسط ٣ × ٢ = ٦.'},
+ {t:'order',h:'رتبي تنازليًا (من الأكبر للأصغر):',q:'١/٢ ، ٣/٨ ، ٣/٤',items:['٣/٤','١/٢','٣/٨'],hint:'دوسي على الأعداد من الأكبر للأصغر',e:'نحوّل لتمانيات: ٦/٨ ثم ٤/٨ ثم ٣/٨.'},
+ {t:'num',h:'مسألة:',q:'قطعت سلمى ٣/٥ متر من شريط وقطعت هدى ٤/١٠ متر. اكتبي عدد أعشار المتر اللي قطعته سلمى (المقام ١٠).',a:'6',e:'٣/٥ = ٦/١٠، فسلمى قطعت ٦ أعشار.'}
+];
+quiz('qbox',Q,{key:'m6_best8',label:'8',main:true});
+quiz('qbox2',QM,{key:'m6_bestm8',label:'8م'});
+</script>
+</body></html>
