@@ -1,3 +1,19 @@
+const SB_URL='https://vcsbvmatfwladerlmqoe.supabase.co/rest/v1/quiz_results',SB_KEY='sb_publishable_ZWbTlSNWe2DoVcG0Ib4BMg_92JCssch';
+function sendResult(lesson,score,tot0,missed,secs){
+ let sc=score,tot=tot0;if(tot>10){sc=Math.round(score*10/tot);tot=10;}
+ const row={student:'ساره',lesson:lesson,score:sc,total:tot,missed:missed.slice(0,50),seconds:secs};
+ let qu=[];try{qu=JSON.parse(localStorage.getItem('m6_q')||'[]')}catch(e){}
+ qu.push(row);try{localStorage.setItem('m6_q',JSON.stringify(qu.slice(-20)))}catch(e){}
+ flushQ();
+}
+function flushQ(){
+ let qu=[];try{qu=JSON.parse(localStorage.getItem('m6_q')||'[]')}catch(e){return}
+ if(!qu.length)return;
+ fetch(SB_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,Prefer:'return=minimal'},body:JSON.stringify(qu)}).then(r=>{if(r.ok||r.status==400||r.status==409||r.status==422){try{localStorage.removeItem('m6_q')}catch(e){}}}).catch(()=>{});
+}
+window.addEventListener('online',flushQ);
+if(!window.onQuizDone)window.onQuizDone=function(label,score,total,missed,secs){const n=parseInt(String(label).replace(/[^0-9]/g,''),10);if(n>=1)sendResult(n,score,total,missed,secs);};
+flushQ();
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=s=>String(s).replace(/\d/g,d=>AR[d]);
 const en=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[^\d]/g,'');
