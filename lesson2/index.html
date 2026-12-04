@@ -143,11 +143,10 @@ const LESSON=(function(){var m=location.pathname.match(/lesson(\d+)/);return m?p
 const LK='m6_best'+LESSON;
 function evSend(o){if(!LESSON)return;o.student='ساره';o.lesson=LESSON;var q=[];try{q=JSON.parse(localStorage.getItem('m6_e')||'[]')}catch(e){}q.push(o);try{localStorage.setItem('m6_e',JSON.stringify(q.slice(-30)))}catch(e){}evFlush();}
 function evFlush(){var q=[];try{q=JSON.parse(localStorage.getItem('m6_e')||'[]')}catch(e){return}
- if(!q.length)return;
- fetch(EV_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,Prefer:'return=minimal'},body:JSON.stringify(q)}).then(function(r){if(r.ok||r.status==400||r.status==409||r.status==422){try{localStorage.removeItem('m6_e')}catch(e){}}}).catch(function(){});}
+ if(!q.length)return;var batch=q.slice();
+ fetch(EV_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,Prefer:'return=minimal'},body:JSON.stringify(batch)}).then(function(r){if(r.ok||r.status==400||r.status==409||r.status==422){try{var cur=JSON.parse(localStorage.getItem('m6_e')||'[]');cur=cur.slice(batch.length);if(cur.length)localStorage.setItem('m6_e',JSON.stringify(cur));else localStorage.removeItem('m6_e');}catch(e){}}}).catch(function(){});}
 window.addEventListener('online',evFlush);
 if(LESSON)evSend({event:'opened'});
-evFlush();
 (function(){var v=document.getElementById('vid');if(!v)return;var best=0,sent=0;
  v.addEventListener('timeupdate',function(){if(v.duration>0){var p=Math.min(100,Math.round(v.currentTime/v.duration*100));if(p>best)best=p;}});
  function flush(){if(best>=sent+10){sent=best;evSend({event:'video',percent:best});}}
