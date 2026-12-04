@@ -131,13 +131,14 @@ function star(on){return `<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-
 say('s0','cheer','أهلاً يا ساره! اختاري الدرس اللي عايزة تبدئي بيه.');
 const L=[
  {n:1,t:'قابلية القسمة',d:'قواعد القسمة على ٢ و٣ و٤ و٥ و٦ و٩ و١٠',u:'lesson1/index.html',k:'m6_best',c:'#ffd9a8'},
- {n:2,t:'التحليل إلى العوامل الأولية',d:'الأعداد الأولية وشجرة العوامل',u:'lesson2/index.html',k:'m6_best2',c:'#c9f0ff'}
+ {n:2,t:'التحليل إلى العوامل الأولية',d:'الأعداد الأولية وشجرة العوامل',u:'lesson2/index.html',k:'m6_best2',c:'#c9f0ff'},
+ {n:3,t:'العامل المشترك الأكبر',d:'العوامل المشتركة وطريقة التحليل و ع.م.أ',u:'lesson3/index.html',k:'m6_best3',c:'#d4f5d0'}
 ];
-const soon=['درس جديد','درس جديد'];
+const soon=['درس جديد'];
 const get=k=>{try{return +(localStorage.getItem(k)||0)}catch(e){return 0}};
 document.getElementById('list').innerHTML=L.map(l=>{const b=get(l.k);const n=b>=8?3:b>=6?2:b>0?1:0;
  return `<a class="card" href="${l.u}"><div class="num" style="background:${l.c}">${ar(l.n)}</div><div class="t"><b>${l.t}</b><small>${l.d}</small><div class="st2">${[1,2,3].map(i=>star(i<=n)).join('')}</div></div></a>`;}).join('')+
- soon.map((t,i)=>`<div class="card soon"><div class="num" style="background:#eee">${ar(i+3)}</div><div class="t"><b>${t}</b><small>قريبًا</small></div></div>`).join('');
+ soon.map((t,i)=>`<div class="card soon"><div class="num" style="background:#eee">${ar(i+4)}</div><div class="t"><b>${t}</b><small>قريبًا</small></div></div>`).join('');
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 </script>
 </body>
