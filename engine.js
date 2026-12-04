@@ -104,7 +104,7 @@ function quiz(boxId,Q,opt){
   document.getElementById('fb').innerHTML=`<div class="fbrow">${guide(ok?'cheer':'sad')}<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح! برافو! كمّلي بنفس الحماس.':'مش مشكلة خالص، المحاولة نفسها خطوة. بصي على الشرح، والسؤال اللي بعده ليكي.'}</b><br>${q.e}</div></div><p class="center"><button class="alt" id="nx">${qi==Q.length-1?'شوفي نتيجتك':'السؤال اللي بعده'}</button></p>`;
   document.getElementById('nx').onclick=()=>{qi++;done=0;show();};
  }
- function result(ok,q){if(done)return false;done=1;if(ok)score++;else missed.push(qi+1);feedback(ok,q);return true;}
+ function result(ok,q){if(done)return false;done=1;if(ok)score++;else missed.push(qi+1);try{if(qi<Q.length-1)evSend({event:'quiz',score:score,total:Q.length,missed:missed.join(','),seconds:Math.round((Date.now()-t0)/1000)});}catch(e){}feedback(ok,q);return true;}
  function show(){
   setBar();
   if(qi>=Q.length){finish();return;}
