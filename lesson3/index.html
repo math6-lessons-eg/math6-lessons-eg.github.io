@@ -155,11 +155,36 @@ small{color:#6b6490}
   <h2>٧ · وقت التمرين</h2>
   <div id="qbox"></div>
 </section>
+<section id="quiz2" class="minis">
+  <h2>٨ · أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان: اختاري، أكملي، صح وخطأ، ومسألة. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+
 </main>
 <script>
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=s=>String(s).replace(/\d/g,d=>AR[d]);
 const en=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[^\d]/g,'');
+
+/* ---------- tracking (self-contained) ---------- */
+const EV_URL='https://vcsbvmatfwladerlmqoe.supabase.co/rest/v1/lesson_events',SB_KEY='sb_publishable_ZWbTlSNWe2DoVcG0Ib4BMg_92JCssch';
+const LESSON=(function(){var m=location.pathname.match(/lesson(\d+)/);return m?parseInt(m[1],10):0;})();
+const LK='m6_best'+LESSON;
+function evSend(o){if(!LESSON)return;o.student='ساره';o.lesson=LESSON;var q=[];try{q=JSON.parse(localStorage.getItem('m6_e')||'[]')}catch(e){}q.push(o);try{localStorage.setItem('m6_e',JSON.stringify(q.slice(-30)))}catch(e){}evFlush();}
+function evFlush(){var q=[];try{q=JSON.parse(localStorage.getItem('m6_e')||'[]')}catch(e){return}
+ if(!q.length)return;
+ fetch(EV_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,Prefer:'return=minimal'},body:JSON.stringify(q)}).then(function(r){if(r.ok||r.status==400||r.status==409||r.status==422){try{localStorage.removeItem('m6_e')}catch(e){}}}).catch(function(){});}
+window.addEventListener('online',evFlush);
+if(LESSON)evSend({event:'opened'});
+evFlush();
+(function(){var v=document.getElementById('vid');if(!v)return;var best=0,sent=0;
+ v.addEventListener('timeupdate',function(){if(v.duration>0){var p=Math.min(100,Math.round(v.currentTime/v.duration*100));if(p>best)best=p;}});
+ function flush(){if(best>=sent+10){sent=best;evSend({event:'video',percent:best});}}
+ v.addEventListener('pause',flush);v.addEventListener('ended',function(){best=100;flush();});
+ document.addEventListener('visibilitychange',function(){if(document.hidden)flush();});
+ window.addEventListener('pagehide',flush);})();
+
 function guide(mood){
  const O='#2b2350',skin='#ffd9b3',hair='#4a2c1a';
  const arms=mood==='cheer'
@@ -241,18 +266,19 @@ const Q=[
  {lv:'صعب',q:'ما قيمة ٢١ + ٣٥ لو كتبناها بأكبر عامل مشترك؟',a:'٧ × (٣ + ٥) = ٥٦',w:['٧ × (٣ + ٥) = ٤٨','٣ × (٧ + ١٢) = ٥٧','٧ × (٢ + ٥) = ٤٩'],e:'ع.م.أ (٢١، ٣٥) = ٧. ٢١ = ٧ × ٣ و٣٥ = ٧ × ٥. يبقى ٧ × (٣ + ٥) = ٧ × ٨ = ٥٦.'}
 ];
 
-let qi=0,score=0,done=0;
+let qi=0,score=0,done=0,MISS=[];
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-const best=()=>{try{return +(localStorage.getItem('m6_best3')||0)}catch(e){return 0}};
+const best=()=>{try{return +(localStorage.getItem(LK)||0)}catch(e){return 0}};
 function setBar(){document.getElementById('pb').style.width=(qi/Q.length*100)+'%';document.getElementById('pc').innerHTML=star(true)+ar(best());}
 function show(){
  setBar();
  const box=document.getElementById('qbox');
  if(qi>=Q.length){
   const n=score>=8?3:score>=6?2:1;
-  if(score>best()){try{localStorage.setItem('m6_best3',score)}catch(e){}}
+  if(score>best()){try{localStorage.setItem(LK,score)}catch(e){}}
+  try{evSend({event:'quiz',score:score,total:Q.length,missed:MISS.join(','),seconds:0});}catch(e){}
   setBar();
-  box.innerHTML=`<div class="say">${guide(score>=6?'cheer':'happy')}<div class="bub">${score>=8?'برافو! شاطرة جدًا!':score>=6?'حلو أوي! كرري مرة كمان وهتبقي ممتازة.':'مفيش مشكلة، ارجعي للحيل فوق وجربي تاني، هتتحسني.'}</div></div><div class="starsvg">${[1,2,3].map(i=>star(i<=n)).join('')}</div><p class="center big">جبتي ${ar(score)} من ${ar(Q.length)}</p><p class="center"><button onclick="qi=0;score=0;show()">ابدئي من جديد</button></p>`;
+  box.innerHTML=`<div class="say">${guide(score>=6?'cheer':'happy')}<div class="bub">${score>=8?'برافو! شاطرة جدًا!':score>=6?'حلو أوي! كرري مرة كمان وهتبقي ممتازة.':'مفيش مشكلة، ارجعي للحيل فوق وجربي تاني، هتتحسني.'}</div></div><div class="starsvg">${[1,2,3].map(i=>star(i<=n)).join('')}</div><p class="center big">جبتي ${ar(score)} من ${ar(Q.length)}</p><p class="center"><button onclick="qi=0;score=0;MISS=[];show()">ابدئي من جديد</button></p>`;
   return;}
  const q=Q[qi];const opts=shuffle([q.a,...q.w]);
  box.innerHTML=`<small>سؤال ${ar(qi+1)} من ${ar(Q.length)} · المستوى: <b class="lvl l${Q[qi].lv=='سهل'?1:Q[qi].lv=='متوسط'?2:3}">${Q[qi].lv}</b></small><div class="say">${guide('think')}<div class="bub big" style="font-size:21px">${q.q}</div></div><div class="opts">${opts.map(o=>`<button>${o}</button>`).join('')}</div><div id="fb"></div>`;
@@ -260,12 +286,54 @@ function show(){
   if(done)return;done=1;
   const ok=b.textContent===q.a;
   box.querySelectorAll('.opts button').forEach(x=>{if(x.textContent===q.a)x.classList.add('right');});
-  if(!ok)b.classList.add('wrong');else score++;
+  if(!ok){b.classList.add('wrong');MISS.push(qi+1);}else score++;
   document.getElementById('fb').innerHTML=`<div class="fbrow">${guide(ok?'cheer':'sad')}<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح! برافو!':'قربتي، حاولي تاني في اللي جاي.'}</b><br>${q.e}</div></div><p class="center"><button class="alt" id="nx">${qi==Q.length-1?'شوفي نتيجتك':'السؤال اللي بعده'}</button></p>`;
   document.getElementById('nx').onclick=()=>{qi++;done=0;show();};
  });
 }
 show();
+
+/* ---------- ministry-style quiz renderer ---------- */
+const mznorm=s=>String(s).replace(/[\u2066\u2069]/g,'').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[\s،,٫]/g,'');
+function mz(id,Q){
+ const box=document.getElementById(id);if(!box)return;
+ let qi=0,score=0,missed=[],t0=Date.now(),done=0;
+ function res(ok,q){done=1;if(ok)score++;else missed.push(qi+1);
+  document.getElementById('fbm').innerHTML=`<div class="fbrow">${guide(ok?'cheer':'sad')}<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح! برافو! كمّلي بنفس الحماس.':'مش مشكلة خالص، المحاولة نفسها خطوة. بصي على الشرح، والسؤال اللي بعده ليكي.'}</b><br>${q.e}</div></div><p class="center"><button class="alt" id="nxm">${qi==Q.length-1?'شوفي نتيجتك':'السؤال اللي بعده'}</button></p>`;
+  document.getElementById('nxm').onclick=()=>{qi++;done=0;render();};
+ }
+ function finish(){const n=score>=Q.length*0.8?3:score>=Q.length*0.6?2:1,hi=score>=Q.length*0.8;
+  box.innerHTML=`<div class="say">${guide(hi?'cheer':'happy')}<div class="bub">${hi?'برافو! شاطرة جدًا!':score>=Q.length*0.6?'حلو أوي! كرري مرة كمان وهتبقي ممتازة.':'مفيش مشكلة، ارجعي للملخص فوق وجربي تاني، هتتحسني.'}</div></div><div class="starsvg">${[1,2,3].map(i=>star(i<=n)).join('')}</div><p class="center big">جبتي ${ar(score)} من ${ar(Q.length)}</p>${missed.length?`<p class="center"><small>الأسئلة اللي محتاجة مراجعة: ${ar(missed.join('، '))}</small></p>`:''}<p class="center"><button id="againm">ابدئي من جديد</button></p>`;
+  document.getElementById('againm').onclick=()=>{qi=0;score=0;missed=[];t0=Date.now();render();};
+  evSend({event:'quiz',score:score,total:Q.length,missed:missed.join(',').slice(0,200),seconds:Math.round((Date.now()-t0)/1000)});
+ }
+ function render(){
+  if(qi>=Q.length){finish();return;}
+  const q=Q[qi],t=q.t||'mc';
+  const head=`<small>سؤال ${ar(qi+1)} من ${ar(Q.length)}</small>${q.h?`<div class="hq">${q.h}</div>`:''}<div class="say">${guide('think')}<div class="bub big" style="font-size:21px">${q.q}</div></div>`;
+  if(t=='mc'){const opts=shuffle([q.a,...q.w]);
+   box.innerHTML=head+`<div class="opts">${opts.map(o=>`<button>${o}</button>`).join('')}</div><div id="fbm"></div>`;
+   box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(done)return;const ok=b.textContent===q.a;box.querySelectorAll('.opts button').forEach(x=>{if(x.textContent===q.a)x.classList.add('right')});if(!ok)b.classList.add('wrong');res(ok,q);});
+  } else if(t=='tf'){
+   box.innerHTML=head+`<div class="tfb"><button data-v="1">صح</button><button data-v="0">خطأ</button></div><div id="fbm"></div>`;
+   box.querySelectorAll('.tfb button').forEach(b=>b.onclick=()=>{if(done)return;const ok=(b.dataset.v=='1')===q.a;b.classList.add(ok?'right':'wrong');res(ok,q);});
+  } else {
+   box.innerHTML=head+`<div class="numrow"><input id="ans" inputmode="numeric" placeholder="اكتبي الرقم"></div><div class="center"><button id="go">تحققي</button></div><div id="fbm"></div>`;
+   box.querySelector('#go').onclick=()=>{if(done)return;const v=mznorm(box.querySelector('#ans').value);res(v===mznorm(String(q.a)),q);};
+  }
+ }
+ render();
+}
+
+const QM=[
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'ع.م.أ (٨، ١٢) = ......',a:'٤',w:['٢','٦','٨'],e:'عوامل ٨: ١،٢،٤،٨ وعوامل ١٢: ١،٢،٣،٤،٦،١٢، وأكبر مشترك ٤.'},
+ {t:'num',h:'أكملي:',q:'ع.م.أ (١٥، ٢٥) = ......',a:'5',e:'١٥ = ٣ × ٥ و٢٥ = ٥ × ٥، المشترك ٥.'},
+ {t:'tf',h:'ضعي علامة (صح) أو (خطأ):',q:'العددان ٤ و٩ أولية فيما بينها.',a:true,e:'مفيش بينهم عامل مشترك غير ١، يبقى ع.م.أ = ١.'},
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'ع.م.أ (٧، ١٤) = ......',a:'٧',w:['١','٢','١٤'],e:'٧ بيقسم ١٤، يبقى هو ع.م.أ.'},
+ {t:'num',h:'مسألة:',q:'عند سارة ١٨ قلمًا و١٢ كراسة، عايزة توزعهم على أكبر عدد من الأكياس بالتساوي. اكتبي عدد الأكياس.',a:'6',e:'ع.م.أ (١٨، ١٢) = ٦، يبقى ٦ أكياس.'},
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'ع.م.أ (١٢، ١٨) = ......',a:'٦',w:['٣','٩','١٢'],e:'١٢ = ٢×٢×٣ و١٨ = ٢×٣×٣، المشترك ٢×٣ = ٦.'}
+];
+mz('qbox2',QM);
 </script>
 </body>
 </html>
