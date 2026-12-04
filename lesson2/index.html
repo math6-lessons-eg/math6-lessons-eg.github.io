@@ -107,8 +107,21 @@ small{color:#6b6490}
   <input type="text" id="num2" inputmode="numeric" placeholder="مثلاً ٣٦" autocomplete="off">
   <div id="fact"></div>
 </section>
+<section>
+  <h2>٥ · من الكتاب: أمثلة وملاحظات</h2>
+  <div class="say" id="s5"></div>
+  <p>بنحلل العدد لعوامله الأولية بطريقتين: <b>شجرة العوامل</b>، أو <b>القسمة المتكررة</b> على الأعداد الأولية ٢ ثم ٣ ثم ٥ ثم ٧ ...</p>
+  <div class="eq">
+    <div class="box ok"><div class="big">٣٠ = ٢ × ٣ × ٥</div>كلهم أوليين</div>
+    <div class="box ok"><div class="big">٤٢ = ٢ × ٣ × ٧</div>كلهم أوليين</div>
+  </div>
+  <p>وكل عدد أكبر من ١ له <b>تحليل واحد بس</b> لعوامله الأولية، مهما بدأتي بطريقة مختلفة، ومهما رتبتي العوامل.</p>
+  <p>ولما توصل لعامل أولي زيّ ٢ أو ٣ أو ٥، بتوقفي عنده: مفيش طريقة تفكيه أكتر من كده.</p>
+  <p><small>الأعداد الأولية الصغيرة: ٢، ٣، ٥، ٧، ١١، ١٣، ١٧، ١٩، ٢٣، ٢٩ ...</small></p>
+</section>
+
 <section id="quiz">
-  <h2>٥ · وقت التمرين</h2>
+  <h2>٦ · وقت التمرين</h2>
   <div id="qbox"></div>
 </section>
 </main>
@@ -168,6 +181,7 @@ say('s1','happy','الأعداد الأولية زي قطع الليجو الص�
 say('s2','think','اكتبي أي عدد وأنا أقولك هو أولي ولا لأ.');
 say('s3','happy','ابدئي بالعدد وفكيه لعاملين، وكملي لحد ما كله يبقى أولي (الدواير الخضرا).');
 say('s4','cheer','اكتبي عدد كبير وشوفي القسمة المتكررة.');
+say('s5','think','كل عدد ليه تحليل واحد بس، زي البصمة.');
 document.getElementById('primes').innerHTML=[2,3,5,7,11,13,17,19].map(n=>`<span class="chip p">${ar(n)}</span>`).join('');
 const num=document.getElementById('num'),chk=document.getElementById('chk');
 num.addEventListener('input',()=>{const v=en(num.value);if(!v){chk.innerHTML='';return;}const n=+v.slice(0,6);
