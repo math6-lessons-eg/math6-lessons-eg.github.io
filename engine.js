@@ -83,7 +83,7 @@ function quiz(boxId,Q,opt){
   document.getElementById('again').onclick=()=>{qi=0;score=0;missed=[];t0=Date.now();show();};
  }
  function feedback(ok,q){
-  document.getElementById('fb').innerHTML=`<div class="fbrow">${guide(ok?'cheer':'sad')}<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح! برافو!':'قربتي، حاولي تاني في اللي جاي.'}</b><br>${q.e}</div></div><p class="center"><button class="alt" id="nx">${qi==Q.length-1?'شوفي نتيجتك':'السؤال اللي بعده'}</button></p>`;
+  document.getElementById('fb').innerHTML=`<div class="fbrow">${guide(ok?'cheer':'sad')}<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح! برافو! كمّلي بنفس الحماس.':'مش مشكلة خالص، المحاولة نفسها خطوة. بصي على الشرح، والسؤال اللي بعده ليكي.'}</b><br>${q.e}</div></div><p class="center"><button class="alt" id="nx">${qi==Q.length-1?'شوفي نتيجتك':'السؤال اللي بعده'}</button></p>`;
   document.getElementById('nx').onclick=()=>{qi++;done=0;show();};
  }
  function result(ok,q){if(done)return false;done=1;if(ok)score++;else missed.push(qi+1);feedback(ok,q);return true;}
