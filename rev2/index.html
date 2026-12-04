@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · مراجعة الوحدة ٢</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.ok{background:#dcf7ea;border:3px solid var(--g);border-radius:18px;padding:12px 14px;margin:10px 0}
+.no{background:#ffe3e3;border:3px solid var(--r);border-radius:18px;padding:12px 14px;margin:10px 0}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.center{text-align:center}
+small{color:#6b6490}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350}
+.hero .bub{color:#2b2350}
+.top .st{display:inline-flex;align-items:center;gap:4px}
+.top .st svg{width:22px;height:22px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:19px}
+td,th{border:2px solid #e3ddf7;padding:6px 8px;text-align:center}
+th{background:#f2eeff}
+.av{font-family:Arial,sans-serif;direction:ltr;unicode-bidi:isolate;display:inline-block}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say" id="s0"></div>
+  <span class="tag">مراجعة الوحدة ٢</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">مراجعة الأعداد النسبية</h1>
+  <p>خمسة دروس في صفحة واحدة: نفتكر القواعد، وبعدين نجرّب ٢٠ سؤال و٦ أسئلة على نمط الوزارة.</p>
+</section>
+
+<section>
+  <h2>١ · خريطة الوحدة</h2>
+  <div class="say" id="s1"></div>
+  <table>
+    <tr><th>الدرس</th><th>الفكرة في سطر</th></tr>
+    <tr><td>تمهيد: الأعداد النسبية</td><td>أي عدد يُكتب ككسر، ومكانه على خط الأعداد</td></tr>
+    <tr><td>وصف البيانات ومقارنة الأعداد</td><td>نمشي يمين فالعدد يكبر، شمال فيصغر</td></tr>
+    <tr><td>تحليل الأعداد النسبية بالنماذج</td><td>المستطيل المقسّم وخط الأعداد</td></tr>
+    <tr><td>المقارنة والترتيب</td><td>مقام مشترك أو إشارات مختلفة</td></tr>
+    <tr><td>القيمة المطلقة</td><td>البُعد عن الصفر، دايمًا موجب أو صفر</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>٢ · القواعد اللي محتاجينها</h2>
+  <div class="say" id="s2"></div>
+  <div class="ok"><b>العدد النسبي:</b> أي عدد نكتبه على صورة كسر، بسطه ومقامه عددان صحيحان، <b>والمقام لا يساوي صفرًا</b>. زي <span class="av">٣/٤</span> و <span class="av">−٢/٥</span> و <span class="av">٧</span> و <span class="av">٠</span>.</div>
+  <div class="ok"><b>خط الأعداد:</b> الموجب على يمين الصفر، والسالب على شماله. كل ما نمشي يمين العدد يكبر، وكل ما نمشي شمال العدد يصغر.</div>
+  <div class="ok"><b>النموذج:</b> في المستطيل المقسّم، المقام = عدد الأجزاء المتساوية، والبسط = عدد الأجزاء الملوّنة.</div>
+  <div class="ok"><b>المقارنة:</b> نفس المقام ← الأكبر بسطًا هو الأكبر. نفس البسط ← المقام الأصغر هو الأكبر. إشارات مختلفة ← الموجب أكبر. سالبان ← الأقرب للصفر هو الأكبر.</div>
+  <div class="ok"><b>القيمة المطلقة:</b> البُعد عن الصفر، ومفيش بُعد بالسالب، فالقيمة المطلقة دايمًا موجبة أو صفر. <span class="av">|−٤| = ٤</span> و <span class="av">|٤| = ٤</span>، والعددان المتعاكسان لهما نفس القيمة المطلقة.</div>
+</section>
+
+<section>
+  <h2>٣ · جرّبي بنفسك</h2>
+  <div class="say" id="s3"></div>
+  <p>اكتبي عدد نسبي يقع بين <span class="av">٠</span> و <span class="av">١</span>:</p>
+  <input type="text" id="vin" inputmode="text" placeholder="مثال: ٣/٤" autocomplete="off">
+  <p class="center"><button id="vgo">تحققي</button></p>
+  <div id="vres"></div>
+</section>
+
+<section id="quiz">
+  <h2>٤ · وقت التمرين (٢٠ سؤال)</h2>
+  <div id="qbox"></div>
+</section>
+
+<section id="quiz2" class="minis">
+  <h2>٥ · أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+</main>
+<script src="../engine.js"></script>
+<script>
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده مراجعة الوحدة ٢ كلها. خدي نفس عميق، وهنفتكر كل حاجة مع بعض.');
+say('s1','happy','دي الدروس الخمسة اللي هنراجعها. اقرأي السطر بتاع كل درس بسرعة.');
+say('s2','think','القواعد دي هي الزتونة. لو حفظتيها، الأسئلة كلها هتبقى سهلة.');
+say('s3','happy','جرّبي بنفسك الأول، وبعدين نبدأ التمارين.');
+document.getElementById('vgo').onclick=function(){
+ const v=(document.getElementById('vin').value||'').replace(/[\u2066\u2069\s]/g,'');
+ const m=v.match(/^([-−]?[0-9٠-٩]+)\s*\/\s*([0-9٠-٩]+)$/);
+ const box=document.getElementById('vres');
+ const num=s=>+String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('−','-');
+ let ok=false;
+ if(m){const a=num(m[1]),b=num(m[2]);ok=b>0&&a>0&&a<b;}
+ box.innerHTML=ok?'<div class="ok"><b>صح! برافو!</b> أي كسر بسطه أصغر من مقامه بيقع بين ٠ و ١. جرّبي كسر تاني لو حبيتي.</div>':'<div class="no"><b>جرّبي تاني.</b> عايزين كسر بسطه أصغر من مقامه، زي <span class="av">١/٢</span> أو <span class="av">٣/٤</span>.</div>';
+};
+const Q=[
+ {lv:'سهل',q:'العدد النسبي هو أي عدد يُكتب على صورة ......',a:'كسر بسطه ومقامه عددان صحيحان والمقام لا يساوي صفرًا',w:['كسر مقامه صفر','عدد صحيح موجب فقط','عدد أكبر من الواحد'],e:'ده تعريف العدد النسبي بالظبط.'},
+ {lv:'سهل',t:'tf',q:'المقام في العدد النسبي يمكن أن يكون صفرًا.',a:false,e:'القسمة على صفر غير ممكنة، فالمقام لازم يكون غير صفر.'},
+ {lv:'سهل',q:'على خط الأعداد، العدد −٥ يقع ......',a:'على شمال الصفر',w:['على يمين الصفر','عند الصفر','بين ٠ و ١'],e:'كل عدد سالب يقع على شمال الصفر.'},
+ {lv:'سهل',t:'tf',q:'كل عدد موجب أكبر من أي عدد سالب.',a:true,e:'الموجب على يمين الصفر، والسالب على شماله، فالموجب دايمًا أكبر.'},
+ {lv:'سهل',q:'أي الأعداد الآتية أكبر؟',a:'−٢',w:['−٧','−٥','−٩'],e:'في الأعداد السالبة، الأقرب للصفر هو الأكبر، و−٢ أقربهم للصفر.'},
+ {lv:'سهل',t:'num',q:'|−٦| = ......',a:['6','٦'],e:'القيمة المطلقة هي البُعد عن الصفر، و−٦ يبعد ٦ وحدات.'},
+ {lv:'سهل',t:'num',q:'|٦| = ......',a:['6','٦'],e:'٦ يبعد عن الصفر ٦ وحدات، فالقيمة المطلقة ٦.'},
+ {lv:'متوسط',q:'العددان اللذان لهما نفس القيمة المطلقة هما ......',a:'−٤ و ٤',w:['−٤ و −٥','٤ و ٥','−٤ و ٠'],e:'−٤ و ٤ يبعدان عن الصفر ٤ وحدات، فهما عددان متعاكسان ولهما نفس القيمة المطلقة.'},
+ {lv:'متوسط',t:'tf',q:'القيمة المطلقة لأي عدد لا تكون سالبة.',a:true,e:'البُعد عن الصفر لا يكون سالبًا، فأصغر قيمة مطلقة هي صفر.'},
+ {lv:'متوسط',q:'مستطيل مقسم ٥ أجزاء متساوية، ولُوّن منها جزآن. العدد النسبي الممثل هو ......',a:'٢/٥',w:['٥/٢','٣/٥','٢/٣'],e:'المقام = عدد الأجزاء = ٥، والبسط = الأجزاء الملوّنة = ٢.'},
+ {lv:'متوسط',q:'العدد النسبي المكافئ للعدد ١/٢ هو ......',a:'٤/٨',w:['٢/٣','٣/٤','٥/٨'],e:'لو ضربنا البسط والمقام في ٤: ١×٤ = ٤ و ٢×٤ = ٨، يبقى ٤/٨ مكافئ لـ ١/٢.'},
+ {lv:'متوسط',q:'أبسط صورة للعدد ٦/٨ هي ......',a:'٣/٤',w:['٢/٣','٦/٨','١٢/١٦'],e:'نقسم البسط والمقام على ٢: ٦÷٢ = ٣ و ٨÷٢ = ٤.'},
+ {lv:'متوسط',q:'أي الترتيبات الآتية صحيحة من الأصغر للأكبر؟',a:'−٣ ، −١ ، ٠ ، ٢',w:['−١ ، −٣ ، ٠ ، ٢','٠ ، −١ ، −٣ ، ٢','٢ ، ٠ ، −١ ، −٣'],e:'من الشمال لليمين على خط الأعداد: −٣ ثم −١ ثم ٠ ثم ٢.'},
+ {lv:'متوسط',t:'tf',q:'العدد −٠٫٥ أصغر من −٠٫٢٥.',a:true,e:'−٠٫٥ أبعد عن الصفر على الشمال، فهو أصغر من −٠٫٢٥.'},
+ {lv:'صعب',q:'أي الأعداد الآتية أبعد عن الصفر؟',a:'−٧',w:['−٢','٣','٠'],e:'|−٧| = ٧، وهي أكبر قيمة مطلقة بين الأعداد المعروضة.'},
+ {lv:'صعب',t:'num',q:'ما العدد الذي يبعد عن الصفر ٣ وحدات ويقع على شمال الصفر؟',a:['-3','−٣'],e:'على الشمال يعني سالب، والمسافة ٣، فالعدد −٣.'},
+ {lv:'صعب',q:'العدد النسبي −٢/٣ يقع بين ......',a:'−١ و ٠',w:['٠ و ١','−٢ و −١','١ و ٢'],e:'−٢/٣ سالب وأكبر من −١، فهو بين −١ و ٠.'},
+ {lv:'صعب',t:'tf',q:'الصفر عدد نسبي.',a:true,e:'الصفر نكتبه ٠/١، فبسطه ومقامه صحيحان والمقام غير صفر، فهو عدد نسبي.'},
+ {lv:'صعب',q:'قارني بين ٣/٥ و ٣/٤:',a:'٣/٥ أصغر',w:['٣/٥ أكبر','العددان متساويان','لا يمكن المقارنة'],e:'نفس البسط: المقام الأكبر يعطي أجزاءً أصغر، فـ ٣/٥ أصغر من ٣/٤.'},
+ {lv:'صعب',q:'عدد نسبي بسطه ٢ ومقامه ٩، ومعه عدد آخر بسطه ٢ ومقامه ٣. أيهما أكبر؟',a:'٢/٣',w:['٢/٩','متساويان','لا يمكن المقارنة'],e:'نفس البسط، والمقام الأصغر يعطي أجزاءً أكبر، فـ ٢/٣ أكبر.'}
+];
+const QM=[
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'أي الأعداد الآتية ليس عددًا نسبيًا؟',a:'٥/٠',w:['٠/٥','−٣','٧'],e:'المقام لا يكون صفرًا، فـ ٥/٠ ليس عددًا نسبيًا.'},
+ {t:'tf',h:'ضعي علامة (صح) أو (خطأ):',q:'العدد −٧ أصغر من −٢.',a:true,e:'−٧ أبعد عن الصفر على الشمال، فهو أصغر.'},
+ {t:'num',h:'أكملي:',q:'|−١٢| = ......',a:'12',e:'−١٢ يبعد عن الصفر ١٢ وحدة، فالقيمة المطلقة ١٢.'},
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'أي الأعداد الآتية يقع بين −١ و ٠؟',a:'−٣/٤',w:['−٢','١/٤','٣/٤'],e:'−٣/٤ سالب وأكبر من −١، فهو بين −١ و ٠.'},
+ {t:'tf',h:'ضعي علامة (صح) أو (خطأ):',q:'العدد ٥ أكبر من −١٠.',a:true,e:'أي عدد موجب أكبر من أي عدد سالب.'},
+ {t:'num',h:'أكملي:',q:'اكتبي العدد النسبي الذي بسطه ٣ ومقامه ٧ (بصيغة أ/ب)',a:'3/7',e:'البسط ٣ والمقام ٧، فالعدد هو ٣/٧.'}
+];
+quiz('qbox',Q,{key:'m6_bestr2',label:'م٢',main:true});
+quiz('qbox2',QM,{key:'m6_bestm2r',label:'م٢م'});
+</script>
+</body>
+</html>
