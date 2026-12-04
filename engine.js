@@ -2,12 +2,11 @@ const EV_URL='https://vcsbvmatfwladerlmqoe.supabase.co/rest/v1/lesson_events',SB
 const LESSON=(function(){var m=location.pathname.match(/lesson(\d+)/);return m?parseInt(m[1],10):0;})();
 function evSend(o){if(!LESSON)return;o.student='ساره';o.lesson=LESSON;var q=[];try{q=JSON.parse(localStorage.getItem('m6_e')||'[]')}catch(e){}q.push(o);try{localStorage.setItem('m6_e',JSON.stringify(q.slice(-30)))}catch(e){}evFlush();}
 function evFlush(){var q=[];try{q=JSON.parse(localStorage.getItem('m6_e')||'[]')}catch(e){return}
- if(!q.length)return;
- fetch(EV_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,Prefer:'return=minimal'},body:JSON.stringify(q)}).then(function(r){if(r.ok||r.status==400||r.status==409||r.status==422){try{localStorage.removeItem('m6_e')}catch(e){}}}).catch(function(){});}
+ if(!q.length)return;var batch=q.slice();
+ fetch(EV_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,Prefer:'return=minimal'},body:JSON.stringify(batch)}).then(function(r){if(r.ok||r.status==400||r.status==409||r.status==422){try{var cur=JSON.parse(localStorage.getItem('m6_e')||'[]');cur=cur.slice(batch.length);if(cur.length)localStorage.setItem('m6_e',JSON.stringify(cur));else localStorage.removeItem('m6_e');}catch(e){}}}).catch(function(){});}
 window.addEventListener('online',evFlush);
 window.onQuizDone=function(label,score,total,missed,secs){evSend({event:'quiz',score:score,total:total,missed:(missed||[]).join(',').slice(0,200),seconds:secs});};
 if(LESSON)evSend({event:'opened'});
-evFlush();
 document.addEventListener('DOMContentLoaded',function(){
  var v=document.getElementById('vid');if(!v)return;
  var best=0,sent=0;
