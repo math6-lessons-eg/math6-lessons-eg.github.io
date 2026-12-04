@@ -1,5 +1,5 @@
 const EV_URL='https://vcsbvmatfwladerlmqoe.supabase.co/rest/v1/lesson_events',SB_KEY='sb_publishable_ZWbTlSNWe2DoVcG0Ib4BMg_92JCssch';
-const LESSON=(function(){var m=location.pathname.match(/lesson(\d+)/);return m?parseInt(m[1],10):0;})();
+const LESSON=(function(){var m=location.pathname.match(/lesson(\d+)/);if(m)return parseInt(m[1],10);var r=location.pathname.match(/rev(\d+)/);if(r)return 100+parseInt(r[1],10);return 0;})();
 function evSend(o){if(!LESSON)return;o.student='ساره';o.lesson=LESSON;var q=[];try{q=JSON.parse(localStorage.getItem('m6_e')||'[]')}catch(e){}q.push(o);try{localStorage.setItem('m6_e',JSON.stringify(q.slice(-30)))}catch(e){}evFlush();}
 function evFlush(){var q=[];try{q=JSON.parse(localStorage.getItem('m6_e')||'[]')}catch(e){return}
  if(!q.length)return;var batch=q.slice();
