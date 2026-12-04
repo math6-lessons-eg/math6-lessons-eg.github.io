@@ -67,7 +67,7 @@ small{color:#6b6490}
 <style>.card{display:flex;align-items:center;gap:12px;background:#fff;border:4px solid #2b2350;border-radius:24px;padding:14px;margin:14px 0;text-decoration:none;color:#2b2350;box-shadow:0 6px 0 #2b235022}
 .card:active{transform:translateY(3px)}.card .num{flex:0 0 64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;border:4px solid #2b2350;color:#2b2350}
 .card .t{flex:1}.card .t b{font-size:23px}.card .t small{display:block;margin-top:2px}.card .st2{display:flex;gap:2px}.card .st2 svg{width:26px;height:26px}
-.card.soon{opacity:.55;border-style:dashed}</style>
+.unit{font-weight:800;color:#4a2fa8;margin:20px 6px 8px;font-size:21px}.card.soon{opacity:.55;border-style:dashed}</style>
 </head>
 <body>
 <div class="top"><b>رياضيات ساره</b></div>
@@ -129,17 +129,37 @@ function monster(n,c){
 
 function star(on){return `<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="${on?'#ffc42e':'#e6e0f5'}" stroke="#2b2350" stroke-width="1.3" stroke-linejoin="round"/></svg>`;}
 say('s0','cheer','أهلاً يا ساره! اختاري الدرس اللي عايزة تبدئي بيه.');
-const L=[
- {n:1,t:'قابلية القسمة',d:'قواعد القسمة على ٢ و٣ و٤ و٥ و٦ و٩ و١٠',u:'lesson1/index.html',k:'m6_best',c:'#ffd9a8'},
- {n:2,t:'التحليل إلى العوامل الأولية',d:'الأعداد الأولية وشجرة العوامل',u:'lesson2/index.html',k:'m6_best2',c:'#c9f0ff'},
- {n:3,t:'العامل المشترك الأكبر',d:'العوامل المشتركة وطريقة التحليل و ع.م.أ',u:'lesson3/index.html',k:'m6_best3',c:'#d4f5d0'},
- {n:4,t:'المضاعف المشترك الأصغر',d:'المضاعفات المشتركة وطريقة التحليل و م.م.أ',u:'lesson4/index.html',k:'m6_best4',c:'#ffe3f0'}
+const U=[
+ {t:'الوحدة ١: قابلية القسمة والعوامل والمضاعفات',L:[
+  {t:'قابلية القسمة',d:'قواعد القسمة على ٢ و٣ و٤ و٥ و٦ و٩ و١٠',u:'lesson1/index.html',k:'m6_best',c:'#ffd9a8'},
+  {t:'تحليل العدد إلى عوامله الأولية',d:'الأعداد الأولية وشجرة العوامل',u:'lesson2/index.html',k:'m6_best2',c:'#c9f0ff'},
+  {t:'كتابة تعبيرات عددية باستخدام (ع.م.أ)',d:'العامل المشترك الأكبر وطريقة التحليل',u:'lesson3/index.html',k:'m6_best3',c:'#d4f5d0'},
+  {t:'تحليل المضاعف المشترك الأصغر',d:'المضاعفات المشتركة وطريقة التحليل و م.م.أ',u:'lesson4/index.html',k:'m6_best4',c:'#ffe3f0'},
+  {t:'مراجعة الوحدة ١',d:'اختبار شامل'}]},
+ {t:'الوحدة ٢: الأعداد النسبية',L:[
+  {t:'تمهيد: الأعداد النسبية على خط الأعداد',d:'ما هو العدد النسبي وأين مكانه',u:'lesson5/index.html',k:'m6_best5',c:'#e0d4ff'},
+  {t:'استخدام خط الأعداد لوصف البيانات ومقارنة الأعداد',d:'الدرسان ١ و٢'},
+  {t:'تحليل الأعداد النسبية باستخدام النماذج',d:'الدرس ٣'},
+  {t:'مقارنة الأعداد النسبية وترتيبها',d:'الدرس ٤'},
+  {t:'استكشاف القيمة المطلقة ومقارنتها',d:'الدرسان ٥ و٦'},
+  {t:'مراجعة الوحدة ٢',d:'اختبار شامل'}]},
+ {t:'الوحدة ٣: المقادير الجبرية',L:[
+  {t:'تكوين التعبيرات الرياضية وتحليلها',d:'الدرسان ١ و٢'},{t:'كتابة مقادير جبرية',d:'الدرس ٣'},{t:'ترتيب العمليات والأسس',d:'الدروس ٤ إلى ٦: وإيجاد قيمة المقدار الجبري'},{t:'تحديد المقادير الجبرية المتكافئة',d:'الدرس ٧'},{t:'مراجعة الوحدة ٣',d:'اختبار شامل'}]},
+ {t:'الوحدة ٤: المعادلات والمتباينات',L:[
+  {t:'حل المعادلات الجبرية',d:'الدرس ١'},{t:'استكشاف المتباينات وحلها',d:'الدرسان ٢ و٣'},{t:'مراجعة الوحدة ٤',d:'اختبار شامل'}]},
+ {t:'الوحدة ٥: المتغيرات التابعة والمستقلة',L:[
+  {t:'العلاقة بين المتغير التابع والمستقل',d:'الدرسان ١ و٢'},{t:'تحليل العلاقة بين المتغيرين',d:'الدرس ٣'},{t:'التمثيل البياني',d:'الدرس ٤'},{t:'مراجعة الوحدة ٥',d:'اختبار شامل'}]},
+ {t:'الوحدة ٦: توزيع البيانات',L:[
+  {t:'البيانات والأسئلة الإحصائية',d:'الدرس ١'},{t:'استكشاف التوزيع التكراري وتحليل البيانات به',d:'الدرسان ٢ و٣'},{t:'استكشاف المخطط الصندوقي',d:'الدرس ٤'},{t:'تطبيقات على التمثيلات البيانية',d:'الدرس ٥'},{t:'مراجعة الوحدة ٦',d:'اختبار شامل'}]},
+ {t:'الوحدة ٧: مقاييس النزعة المركزية والانتشار',L:[
+  {t:'استكشاف توازن مجموعات البيانات وتفسير الوسط الحسابي',d:'الدرسان ١ و٢'},{t:'الوسيط والمنوال والقيم المتطرفة',d:'الدرس ٣'},{t:'استكشاف المدى',d:'الدرس ٤'},{t:'مراجعة الوحدة ٧',d:'اختبار شامل'}]}
 ];
-const soon=['درس جديد'];
 const get=k=>{try{return +(localStorage.getItem(k)||0)}catch(e){return 0}};
-document.getElementById('list').innerHTML=L.map(l=>{const b=get(l.k);const n=b>=8?3:b>=6?2:b>0?1:0;
- return `<a class="card" href="${l.u}"><div class="num" style="background:${l.c}">${ar(l.n)}</div><div class="t"><b>${l.t}</b><small>${l.d}</small><div class="st2">${[1,2,3].map(i=>star(i<=n)).join('')}</div></div></a>`;}).join('')+
- soon.map((t,i)=>`<div class="card soon"><div class="num" style="background:#eee">${ar(i+5)}</div><div class="t"><b>${t}</b><small>قريبًا</small></div></div>`).join('');
+let cnt=0;
+document.getElementById('list').innerHTML=U.map(un=>`<div class="unit">${un.t}</div>`+un.L.map(l=>{cnt++;
+ if(!l.u)return `<div class="card soon"><div class="num" style="background:#eee">${ar(cnt)}</div><div class="t"><b>${l.t}</b><small>${l.d} · قريبًا</small></div></div>`;
+ const b=get(l.k);const n=b>=8?3:b>=6?2:b>0?1:0;
+ return `<a class="card" href="${l.u}"><div class="num" style="background:${l.c}">${ar(cnt)}</div><div class="t"><b>${l.t}</b><small>${l.d}</small><div class="st2">${[1,2,3].map(i=>star(i<=n)).join('')}</div></div></a>`;}).join('')).join('');
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 </script>
 </body>
