@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · المضاعف المشترك الأصغر</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.hero .em{font-size:70px}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.eq{display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.box{border-radius:18px;padding:12px 14px;flex:1;min-width:130px;text-align:center}
+.ok{background:#dcf7ea;border:3px solid var(--g)}
+.no{background:#ffe3e3;border:3px solid var(--r)}
+.dots{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.grp{background:#fff;border-radius:12px;padding:4px 6px;display:flex;flex-wrap:wrap;width:64px;justify-content:center;gap:2px;font-size:16px}
+.rules{display:grid;gap:12px}
+.rule{border-radius:20px;padding:12px 14px;color:#2b2350;border:3px solid #0000001a}
+.rule .n{display:inline-flex;width:46px;height:46px;border-radius:50%;background:#fff;align-items:center;justify-content:center;font-weight:800;font-size:26px;margin-inline-end:8px;vertical-align:middle}
+.rule .x{background:#ffffffb0;border-radius:12px;padding:4px 10px;margin-top:6px;font-size:18px}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+.chk{display:grid;gap:8px;margin-top:10px}
+.chk div{padding:8px 12px;border-radius:14px;font-size:18px}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+button.alt{background:#ffd23f;color:#2b2350;box-shadow:0 5px 0 #c9a227}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.ap{display:inline-block;width:12px;height:12px;border-radius:50%;background:#e5484d;margin:1px}.ap.g{background:#1fa971}.bt,.bf{display:inline-block;border-radius:10px;padding:0 8px;font-size:15px;color:#fff;background:#1fa971}.bf{background:#e5484d}.hero .em{width:100px;height:100px;border-radius:50%;background:#ffd23f;color:#6c4bd8;font-weight:800;line-height:96px;margin:0 auto 6px}.stars{color:#f5b301;font-size:48px;text-align:center}
+.center{text-align:center}
+small{color:#6b6490}
+
+.lvl{border-radius:10px;padding:1px 10px;color:#fff;font-size:16px}.l1{background:#1fa971}.l2{background:#f59f00}.l3{background:#e5484d}
+.fac{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.chip{display:inline-flex;width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;font-weight:800;font-size:24px;border:3px solid #2b2350}.chip.p{background:#bff0d8}.lad{font-size:30px;font-weight:800;direction:ltr;text-align:center;line-height:1.4}.lad span{display:inline-block;min-width:60px;text-align:center}.lad .l{border-right:4px solid #2b2350;padding-right:12px;margin-right:6px;color:#e5484d}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350;transform:rotate(0)}
+.hero .bub{color:#2b2350}
+.mon{display:flex;gap:10px;align-items:center}
+.mon svg{flex:0 0 74px;width:74px;height:84px}
+.sv{display:block;margin:6px auto;max-width:100%}
+.starsvg{display:flex;justify-content:center;gap:6px}
+.starsvg svg{width:54px;height:54px}
+.top .st{display:inline-flex;align-items:center;gap:4px}
+.top .st svg{width:22px;height:22px}
+.fbrow{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
+.fbrow svg{flex:0 0 84px;width:84px;height:84px}
+.fbrow .fb{flex:1;margin:0}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say" id="s0"></div>
+  <span class="tag">الدرس ٤ · الوحدة الأولى</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">المضاعف المشترك الأصغر (م.م.أ)</h1>
+  <p>هنعرف نلاقي أصغر عدد بيقبل القسمة على عددين مع بعض.</p>
+</section>
+<section>
+  <h2>شاهدي الفيديو</h2>
+  <video id="vid" controls playsinline preload="metadata" poster="2-poster.jpg" style="width:100%;border-radius:18px;background:#000;border:3px solid #2b2350"><source src="1-lesson4.mp4" type="video/mp4"></video>
+  <p><small>شوفي الفيديو الأول، وبعدها راجعي الملخص، وبعدين جاوبي على الأسئلة.</small></p>
+</section>
+<section>
+  <h2>ملخص: ١ · مضاعفات العدد</h2>
+  <div class="say" id="s1"></div>
+  <p><b>مضاعفات</b> العدد هي ناتج ضربه في ١ ثم ٢ ثم ٣ وهكذا. مثلاً مضاعفات ٤:</p>
+  <div class="fac" id="m4"></div>
+  <p>اكتبي أي عدد وأنا أطلع أول ١٠ مضاعفات ليه:</p>
+  <input type="text" id="nf" inputmode="numeric" placeholder="مثلاً ٧" autocomplete="off">
+  <div class="chk" id="nfo"></div>
+</section>
+<section>
+  <h2>٢ · جرّبي بنفسك: م.م.أ لعددين</h2>
+  <div class="say" id="s2"></div>
+  <p>اكتبي عددين وأنا أوريكي المضاعفات المشتركة (بالأخضر) وأصغرها:</p>
+  <div style="display:flex;gap:10px"><input type="text" id="ga" inputmode="numeric" placeholder="العدد الأول" autocomplete="off"><input type="text" id="gb" inputmode="numeric" placeholder="العدد التاني" autocomplete="off"></div>
+  <div id="gres"></div>
+</section>
+<section>
+  <h2>٣ · طريقة التحليل</h2>
+  <div class="say" id="s3"></div>
+  <p class="center big">٤ = ٢²</p>
+  <p class="center big">٦ = ٢ × ٣</p>
+  <p>ناخد كل العوامل الأولية، وكل واحد <b>بأكبر أُس</b> ظهر:</p>
+  <p class="center big">م.م.أ = ٢² × ٣ = ١٢</p>
+  <p><small>الفرق: في ع.م.أ بناخد المشترك بأصغر أُس. وفي م.م.أ بناخد كل العوامل بأكبر أُس.</small></p>
+</section>
+<section>
+  <h2>٤ · حيلتين سريعتين</h2>
+  <div class="say" id="s4"></div>
+  <p>١. لو العدد الصغير <b>بيقسم</b> الكبير، يبقى م.م.أ هو الكبير. مثلاً م.م.أ (٣، ٩) = ٩.</p>
+  <p>٢. لو مفيش عامل مشترك غير ١، نضرب العددين في بعض. مثلاً م.م.أ (٤، ٥) = ٢٠.</p>
+</section>
+<section id="quiz">
+  <h2>٥ · وقت التمرين</h2>
+  <div id="qbox"></div>
+</section>
+<section id="quiz2" class="minis">
+  <h2>٦ · أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان: اختاري، أكملي، صح وخطأ، ومسألة. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+</main>
+<script src="../engine.js"></script>
+<script>
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنلاقي أصغر عدد بيقبل القسمة على عددين مع بعض.');
+say('s1','happy','المضاعفات زي جدول الضرب بالظبط.');
+say('s2','think','جربي أعداد كتير وشوفي المضاعفات المشتركة.');
+say('s3','happy','التحليل بيوفر عليكي كتابة كل المضاعفات.');
+say('s4','cheer','حيلتين بيخلصوا كتير من المسائل!');
+document.getElementById('m4').innerHTML=mults(4,8).map(n=>`<span class="chip p">${ar(n)}</span>`).join('');
+const nf=document.getElementById('nf'),nfo=document.getElementById('nfo');
+nf.addEventListener('input',()=>{const v=en(nf.value);if(!v){nfo.innerHTML='';return;}const n=+v.slice(0,4);if(n<1){nfo.innerHTML='';return;}
+ nfo.innerHTML=`<div class="ok">أول ١٠ مضاعفات لـ <b>${ar(n)}</b>: ${ar(mults(n,10).join('، '))}</div>`;});
+const ga=document.getElementById('ga'),gb=document.getElementById('gb'),gres=document.getElementById('gres');
+function gupd(){const a=+en(ga.value).slice(0,3),b=+en(gb.value).slice(0,3);if(!a||!b){gres.innerHTML='';return;}
+ const l=lcm(a,b);
+ if(l/a>12||l/b>12){gres.innerHTML=`<p class="center big">م.م.أ (${ar(a)}، ${ar(b)}) = ${ar(l)}</p><p><small>المضاعفات كتير، فجربي طريقة التحليل أو اضربي العددين واقسمي على ع.م.أ.</small></p>`;return;}
+ const chips=(n)=>mults(n,l/n).map(x=>`<span class="chip ${x==l?'p':''}" style="${x==l?'':''}">${ar(x)}</span>`).join('');
+ gres.innerHTML=`<p>مضاعفات <b>${ar(a)}</b>:</p><div class="fac">${chips(a)}</div><p>مضاعفات <b>${ar(b)}</b>:</p><div class="fac">${chips(b)}</div><p class="center big">م.م.أ (${ar(a)}، ${ar(b)}) = ${ar(l)}</p>`;}
+ga.addEventListener('input',gupd);gb.addEventListener('input',gupd);
+
+const Q=[
+ {lv:'سهل',t:'mc',q:'أول ثلاثة مضاعفات للعدد ٥ هي:',a:'٥، ١٠، ١٥',w:['٥، ٦، ٧','١٠، ٢٠، ٣٠','٠، ٥، ١٠'],e:'بنضرب ٥ في ١ و٢ و٣: ٥ و١٠ و١٥.'},
+ {lv:'سهل',t:'tf',q:'العدد ١٢ من مضاعفات العدد ٣.',a:true,e:'٣ × ٤ = ١٢، يبقى ١٢ من مضاعفات ٣.'},
+ {lv:'سهل',t:'num',q:'أوجدي المضاعف الخامس للعدد ٦.',a:'30',e:'٦ × ٥ = ٣٠.'},
+ {lv:'متوسط',t:'mc',q:'ما م.م.أ للعددين ٣ و٤؟',a:'١٢',w:['٧','٢٤','١'],e:'مضاعفات ٣: ٣، ٦، ٩، ١٢. ومضاعفات ٤: ٤، ٨، ١٢. أصغر مشترك ١٢.'},
+ {lv:'متوسط',t:'num',q:'أوجدي م.م.أ للعددين ٦ و٨.',a:'24',e:'مضاعفات ٦: ٦، ١٢، ١٨، ٢٤. ومضاعفات ٨: ٨، ١٦، ٢٤. أصغر مشترك ٢٤.'},
+ {lv:'متوسط',t:'tf',q:'م.م.أ لأي عددين أصغر دايمًا من العددين.',a:false,e:'م.م.أ دايمًا أكبر من أو يساوي أكبر العددين. مثلاً م.م.أ (٤، ٦) = ١٢.'},
+ {lv:'متوسط',t:'order',q:'رتبي مضاعفات العدد ٧ من الأصغر للأكبر:',items:['٧','١٤','٢١','٢٨'],e:'٧ × ١ = ٧ ثم ١٤ ثم ٢١ ثم ٢٨.'},
+ {lv:'صعب',t:'mc',q:'ما م.م.أ للعددين ٩ و١٢؟',a:'٣٦',w:['٢٤','٤٨','١٨'],e:'٩ = ٣² و١٢ = ٢² × ٣. بناخد كل عامل بأكبر أُس: ٢² × ٣² = ٤ × ٩ = ٣٦.'},
+ {lv:'صعب',t:'num',q:'أوجدي م.م.أ للعددين ٥ و٧.',a:'35',e:'مفيش عامل مشترك غير ١، يبقى نضرب: ٥ × ٧ = ٣٥.'},
+ {lv:'صعب',t:'num',q:'مسألة: نور بتروح النادي كل ٦ أيام وهدى كل ٩ أيام. اتقابلوا النهارده. بعد كام يوم هيتقابلوا تاني؟',a:'18',e:'م.م.أ (٦، ٩) = ١٨. مضاعفات ٦: ٦، ١٢، ١٨ ومضاعفات ٩: ٩، ١٨. يبقى بعد ١٨ يوم.'}
+];
+const QM=[
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'م.م.أ للعددين ٢ و٧ هو ......',a:'١٤',w:['٢','٧','٩'],e:'٢ و٧ ملهمش عامل مشترك غير ١، فنضرب: ٢ × ٧ = ١٤.'},
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'أصغر مضاعف للعدد ٨ (غير الصفر) هو ......',a:'٨',w:['١','٤','١٦'],e:'أصغر مضاعف غير الصفر للعدد هو العدد نفسه: ٨ × ١ = ٨.'},
+ {t:'num',h:'أكملي:',q:'م.م.أ للعددين ١٠ و١٥ = ......',a:'30',e:'مضاعفات ١٠: ١٠، ٢٠، ٣٠. ومضاعفات ١٥: ١٥، ٣٠. يبقى ٣٠.'},
+ {t:'tf',h:'ضعي علامة (صح) أو (خطأ):',q:'م.م.أ للعددين ٥ و١٠ يساوي ١٠.',a:true,e:'٥ بيقسم ١٠، فالعدد الأكبر ١٠ هو م.م.أ.'},
+ {t:'num',h:'أكملي:',q:'ع.م.أ (٦، ٨) × م.م.أ (٦، ٨) = ......',a:'48',e:'ع.م.أ (٦، ٨) = ٢ وم.م.أ (٦، ٨) = ٢٤، يبقى ٢ × ٢٤ = ٤٨. وهو نفس ٦ × ٨.'},
+ {t:'num',h:'مسألة:',q:'ضوء أحمر بيلمع كل ٨ ثواني، وضوء أخضر بيلمع كل ١٢ ثانية. لمعوا مع بعض دلوقتي. بعد كام ثانية هيلمعوا مع بعض تاني؟',a:'24',e:'م.م.أ (٨، ١٢) = ٢٤. مضاعفات ٨: ٨، ١٦، ٢٤. ومضاعفات ١٢: ١٢، ٢٤. يبقى بعد ٢٤ ثانية.'}
+];
+quiz('qbox',Q,{key:'m6_best4',label:'4',main:true});
+quiz('qbox2',QM,{key:'m6_bestm4',label:'4م'});
+</script>
+</body>
+</html>
