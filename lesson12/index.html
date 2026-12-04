@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · ترتيب العمليات والأسس</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.eq{display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.box{border-radius:18px;padding:12px 14px;flex:1;min-width:130px;text-align:center}
+.ok{background:#dcf7ea;border:3px solid var(--g)}
+.no{background:#ffe3e3;border:3px solid var(--r)}
+.rules{display:grid;gap:12px}
+.rule{border-radius:20px;padding:12px 14px;color:#2b2350;border:3px solid #0000001a}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+button.alt{background:#ffd23f;color:#2b2350;box-shadow:0 5px 0 #c9a227}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.hero .em{width:100px;height:100px;border-radius:50%;background:#ffd23f;color:#6c4bd8;font-weight:800;line-height:96px;margin:0 auto 6px}
+.center{text-align:center}
+small{color:#6b6490}
+.lvl{border-radius:10px;padding:1px 10px;color:#fff;font-size:16px}.l1{background:#1fa971}.l2{background:#f59f00}.l3{background:#e5484d}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350;transform:rotate(0)}
+.hero .bub{color:#2b2350}
+.sv{display:block;margin:6px auto;max-width:100%}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700}
+.term{border-radius:16px;border:3px solid #2b2350;padding:6px 14px;margin:4px;font-size:24px;font-weight:800;background:#f2eeff;display:inline-block}
+.term .hot{border-bottom:4px solid var(--r)}
+.chip{display:inline-flex;min-width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;font-weight:800;font-size:24px;border:3px solid #2b2350;padding:0 10px;margin:3px}
+.chip.p{background:#bff0d8}
+.chip.c{cursor:pointer;background:#f2eeff}
+.chip.sel{background:#ffd23f}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say" id="s0"></div>
+  <span class="tag">الوحدة ٣ · الدروس ٤ إلى ٦</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">ترتيب العمليات والأسس</h1>
+  <p>هنتعلم الأسس وترتيب العمليات، وإزاي نحسب قيمة أي مقدار جبري.</p>
+</section>
+<section>
+  <h2>شاهدي الفيديو</h2>
+  <video id="vid" controls playsinline preload="metadata" style="width:100%;border-radius:18px;background:#000;border:3px solid #2b2350"><source src="1-12-new12.mp4" type="video/mp4"></video>
+  <p><small>شوفي الفيديو الأول، وبعدها راجعي الملخص، وبعدين جاوبي على الأسئلة.</small></p>
+</section>
+<section>
+  <h2>ملخص: ١ · الأس</h2>
+  <div class="say" id="s1"></div>
+  <p>الأس بيخبرنا نكتب <b>الأساس</b> كام مرة في الضرب:</p>
+  <p class="center big"><span class="ltr">10³ = 10 × 10 × 10 = 1,000</span></p>
+  <p class="center big"><span class="ltr">9² = 9 × 9 = 81</span></p>
+</section>
+<section>
+  <h2>٢ · ترتيب العمليات</h2>
+  <div class="say" id="s2"></div>
+  <div class="eq">
+    <div class="box" style="background:#f2eeff"><b>١ · الأقواس</b></div>
+    <div class="box" style="background:#dcf7ea"><b>٢ · الأسس</b></div>
+    <div class="box" style="background:#fff3bf"><b>٣ · الضرب والقسمة</b> من اليسار لليمين</div>
+    <div class="box" style="background:#ffe3e3"><b>٤ · الجمع والطرح</b> من اليسار لليمين</div>
+  </div>
+</section>
+<section>
+  <h2>٣ · مثال على الترتيب</h2>
+  <div class="say" id="s3"></div>
+  <p class="center big"><span class="ltr">3 + 2 × 4²</span></p>
+  <p>١ · الأس الأول: <span class="ltr">4² = 16</span></p>
+  <p>٢ · بعدين الضرب: <span class="ltr">3 + 2 × 16 = 3 + 32</span></p>
+  <p>٣ · وفي الآخر الجمع: <b><span class="ltr">3 + 32 = 35</span></b></p>
+</section>
+<section>
+  <h2>٤ · إيجاد قيمة المقدار الجبري</h2>
+  <div class="say" id="s4"></div>
+  <p>نعوّض بالعدد مكان الحرف، وبعدين نحسب بالترتيب.</p>
+  <p>مثال من الكتاب: ثمن القميص ١٠٠ جنيه، وعندنا كوبون خصم ٤٠ جنيهًا على إجمالي الشراء. ثمن <span class="ltr">x</span> قميص:</p>
+  <p class="center big"><span class="ltr">100x − 40</span></p>
+  <p>لو <span class="ltr">x = 4</span>: <span class="ltr">100 × 4 − 40 = 400 − 40</span> = <b>٣٦٠ جنيهًا</b></p>
+</section>
+<section>
+  <h2>٥ · أمثلة تانية من الكتاب</h2>
+  <div class="say" id="s5"></div>
+  <p><span class="ltr">6 + (8x − 3)</span> عندما <span class="ltr">x = 0.5</span>:</p>
+  <p><span class="ltr">8 × 0.5 = 4</span> ، يبقى <span class="ltr">6 + (4 − 3) = 6 + 1 = 7</span></p>
+  <p><span class="ltr">7 + 6(t² − 3)</span> عندما <span class="ltr">t = 4</span>:</p>
+  <p>الأقواس الأول: <span class="ltr">t² = 16</span> ، <span class="ltr">16 − 3 = 13</span> ، وبعدين الضرب <span class="ltr">6 × 13 = 78</span> ، وفي الآخر <b><span class="ltr">7 + 78 = 85</span></b></p>
+</section>
+<section>
+  <h2>٦ · جرّبي بنفسك: حاسبة المقدار</h2>
+  <div class="say" id="s6"></div>
+  <p>اكتبي قيمة <span class="ltr">x</span> وأنا أحسب <span class="ltr">100x − 40</span> ، وقيمة <span class="ltr">t</span> وأحسب <span class="ltr">7 + 6(t² − 3)</span>:</p>
+  <div style="display:flex;gap:10px"><input type="text" id="ga" inputmode="decimal" placeholder="قيمة x" autocomplete="off"><input type="text" id="gb" inputmode="decimal" placeholder="قيمة t" autocomplete="off"></div>
+  <div id="gres"></div>
+</section>
+<section>
+  <h2>٧ · لعبة: الترتيب الصح</h2>
+  <div class="say" id="s7"></div>
+  <p>دوسي على الخطوات بالترتيب الصحيح:</p>
+  <p class="center" id="mrow"></p>
+  <div id="mres"></div>
+</section>
+
+<p class="center"><small>خدي وقتك، ومتحلّيش كل الأسئلة مرة واحدة. لو غلطتي في سؤال، ده مش مشكلة: الشرح اللي بعده هو اللي بيعلمك. كل محاولة بتخليكي أقوى.</small></p>
+<section id="quiz">
+  <h2>٨ · وقت التمرين</h2>
+  <div id="qbox"></div>
+</section>
+<section id="quiz2" class="minis">
+  <h2>٩ · أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان: اختاري، أكملي، صح وخطأ، ومسألة. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+</main>
+<script src="../engine.js"></script>
+<script>
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنتعلم الأسس وترتيب العمليات، وبعدها هتحسبي قيمة أي مقدار لوحدك.');
+say('s1','happy','الأس يعني كرري الضرب.');
+say('s2','think','أقواس، أسس، ضرب وقسمة، جمع وطرح.');
+say('s3','happy','الأس الأول، وبعدين الضرب، وفي الآخر الجمع.');
+say('s4','happy','عوّضي بالعدد مكان الحرف واحسبي.');
+say('s5','think','مع الأسس والأقواس مع بعض؟ نفس الترتيب.');
+say('s6','happy','جربي أرقام من عندك.');
+say('s7','cheer','افتكري الترتيب ودوسي بالترتيب. إنتي شاطرة!');
+
+const sg=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/٫/g,'.');
+const ga=document.getElementById('ga'),gb=document.getElementById('gb'),gres=document.getElementById('gres');
+function gupd(){
+ const x=parseFloat(sg(ga.value)),t=parseFloat(sg(gb.value));let h='';
+ if(!isNaN(x)&&Math.abs(x)<1000){const v=Math.round((100*x-40)*100)/100;h+=`<p>عندما <span class="ltr">x = ${sg(ga.value)}</span>: <span class="ltr">100x − 40</span> = <b>${ar(v)}</b></p>`;}
+ if(!isNaN(t)&&Math.abs(t)<100){const v=Math.round((7+6*(t*t-3))*100)/100;h+=`<p>عندما <span class="ltr">t = ${sg(gb.value)}</span>: <span class="ltr">7 + 6(t² − 3)</span> = <b>${ar(v)}</b></p>`;}
+ gres.innerHTML=h||'<p><small>اكتبي قيمة x وقيمة t (ممكن كسر عشري زي ٠٫٥).</small></p>';
+}
+ga.addEventListener('input',gupd);gb.addEventListener('input',gupd);
+
+const ORD=['الأقواس','الأسس','الضرب والقسمة','الجمع والطرح'];
+let picked=[];
+const mrow=document.getElementById('mrow'),mres=document.getElementById('mres');
+const pool=ORD.map((w,i)=>({w,i})).sort(()=>Math.random()-.5);
+pool.forEach(p=>{
+ const b=document.createElement('button');b.className='chip c';b.style.minWidth='130px';b.style.height='64px';b.style.fontSize='20px';b.textContent=p.w;
+ b.onclick=()=>{
+  if(b.classList.contains('sel'))return;
+  b.classList.add('sel');picked.push(p.i);
+  if(picked.length===4){
+   const ok=picked.every((v,k)=>v===k);
+   if(ok)mres.innerHTML='<p class="fb ok"><b>برافو يا ساره!</b> ده الترتيب الصح: أقواس، أسس، ضرب وقسمة، جمع وطرح.</p>';
+   else{mres.innerHTML='<p class="fb no">الترتيب ده مش صح. افتكري: الأقواس الأول. جربي مرة تانية، هتعرفيها!</p>';setTimeout(()=>{picked=[];mrow.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));},1200);}
+  }};
+ mrow.appendChild(b);});
+
+const Q=[
+ {lv:'سهل',t:'mc',q:'5² =',a:'25',w:['10','7','52'],e:'5² يعني ٥ × ٥ = ٢٥.'},
+ {lv:'سهل',t:'tf',q:'في ترتيب العمليات، الأقواس قبل الأسس.',a:true,e:'الترتيب: أقواس، أسس، ضرب وقسمة، جمع وطرح.'},
+ {lv:'سهل',t:'mc',q:'2³ =',a:'8',w:['6','9','5'],e:'2³ يعني ٢ × ٢ × ٢ = ٨.'},
+ {lv:'سهل',t:'tf',q:'نحسب الجمع والطرح قبل الضرب والقسمة.',a:false,e:'العكس: الضرب والقسمة قبل الجمع والطرح.'},
+ {lv:'متوسط',t:'mc',q:'3 + 2 × 4² =',a:'35',w:['80','400','19'],e:'الأس: 4² = 16 ، الضرب: ٢ × ١٦ = ٣٢ ، الجمع: ٣ + ٣٢ = ٣٥.'},
+ {lv:'متوسط',t:'num',q:'قيمة المقدار 100x − 40 عندما x = 4 هي ....... (اكتبي الرقم)',a:'360',e:'نعوض: ١٠٠ × ٤ − ٤٠ = ٤٠٠ − ٤٠ = ٣٦٠.'},
+ {lv:'متوسط',t:'mc',q:'قيمة المقدار 6 + (8x − 3) عندما x = 0.5 هي:',a:'7',w:['4','10','6.5'],e:'8 × 0.5 = 4 ، يبقى 6 + (4 − 3) = 6 + 1 = 7.'},
+ {lv:'متوسط',t:'tf',q:'عند إيجاد قيمة مقدار جبري، نعوض بقيمة المتغير مكان الحرف.',a:true,e:'نعم: نعوض وبعدين نحسب بترتيب العمليات.'},
+ {lv:'صعب',t:'num',q:'قيمة المقدار 7 + 6(t² − 3) عندما t = 4 هي ....... (اكتبي الرقم)',a:'85',e:'t² = 16 ، 16 − 3 = 13 ، 6 × 13 = 78 ، 7 + 78 = 85.'},
+ {lv:'صعب',t:'mc',q:'10 − 4 ÷ 2 =',a:'8',w:['3','12','6'],e:'القسمة الأول: ٤ ÷ ٢ = ٢ ، وبعدين الطرح: ١٠ − ٢ = ٨.'}
+];
+const QM=[
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'قيمة 3² + 1 = ......',a:'10',w:['7','4','9'],e:'الأس الأول: 3² = 9 ، وبعدين الجمع: ٩ + ١ = ١٠.'},
+ {t:'tf',h:'ضعي علامة (صح) أو (خطأ):',q:'الأس يسبق الضرب في ترتيب العمليات.',a:true,e:'الترتيب: أقواس، أسس، ضرب وقسمة، جمع وطرح.'},
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'قيمة المقدار 5x عندما x = 3 تساوي ......',a:'15',w:['8','53','35'],e:'نعوض: ٥ × ٣ = ١٥.'},
+ {t:'num',h:'أكملي:',q:'قيمة 20 − 3 × 4 = ....... (اكتبي الرقم)',a:'8',e:'الضرب الأول: ٣ × ٤ = ١٢ ، وبعدين: ٢٠ − ١٢ = ٨.'},
+ {t:'tf',h:'ضعي علامة (صح) أو (خطأ):',q:'قيمة المقدار 2(x + 3) عندما x = 1 هي 8.',a:true,e:'الأقواس: ١ + ٣ = ٤ ، الضرب: ٢ × ٤ = ٨.'},
+ {t:'mc',h:'مسألة:',q:'قميص ثمنه ١٠٠ جنيه وكوبون خصم ٤٠ جنيهًا على إجمالي الشراء. ثمن ٣ قمصان يساوي ......',a:'260 جنيهًا',w:['300 جنيه','220 جنيهًا','360 جنيهًا'],e:'٣ × ١٠٠ − ٤٠ = ٣٠٠ − ٤٠ = ٢٦٠ جنيهًا.'}
+];
+quiz('qbox',Q,{key:'m6_best12',label:'12',main:true});
+quiz('qbox2',QM,{key:'m6_bestm12',label:'12م'});
+</script>
+</body></html>
