@@ -78,7 +78,7 @@ small{color:#6b6490}
 </section>
 <section>
   <h2>شاهدي الفيديو</h2>
-  <video id="vid" controls playsinline preload="metadata" poster="2-poster.jpg" style="width:100%;border-radius:18px;background:#000;border:3px solid #2b2350"><source src="1-lesson4.mp4" type="video/mp4"></video>
+  <video id="vid" controls playsinline preload="metadata" poster="2-poster.jpg" style="width:100%;border-radius:18px;background:#000;border:3px solid #2b2350"><source src="5-new4.mp4" type="video/mp4"></video>
   <p><small>شوفي الفيديو الأول، وبعدها راجعي الملخص، وبعدين جاوبي على الأسئلة.</small></p>
 </section>
 <section>
@@ -129,6 +129,7 @@ small{color:#6b6490}
   <p><small>نفس الشيء بنعمله في الطرح: ١/٤ − ١/٦ = ٣/١٢ − ٢/١٢ = ١/١٢.</small></p>
 </section>
 
+<p class="center"><small>خدي وقتك، ومتحلّيش كل الأسئلة مرة واحدة. لو غلطتي في سؤال، ده مش مشكلة: الشرح اللي بعده هو اللي بيعلمك. كل محاولة بتخليكي أقوى.</small></p>
 <section id="quiz">
   <h2>٦ · وقت التمرين</h2>
   <div id="qbox"></div>
@@ -141,12 +142,12 @@ small{color:#6b6490}
 </main>
 <script src="../engine.js"></script>
 <script>
-say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنلاقي أصغر عدد بيقبل القسمة على عددين مع بعض.');
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنلاقي أصغر عدد بيقبل القسمة على عددين مع بعض. متخافيش من الأعداد الكبيرة، بنفكها خطوة خطوة.');
 say('s1','happy','المضاعفات زي جدول الضرب بالظبط.');
 say('s2','think','جربي أعداد كتير وشوفي المضاعفات المشتركة.');
 say('s3','happy','التحليل بيوفر عليكي كتابة كل المضاعفات.');
 say('s4','cheer','حيلتين بيخلصوا كتير من المسائل!');
-say('s5','happy','م.م.أ بيساعدك تجمعي كسور بمقامات مختلفة.');
+say('s5','happy','م.م.أ بيساعدك تجمعي كسور بمقامات مختلفة. برافو، دي خطوة مهمة جدًا.');
 document.getElementById('m4').innerHTML=mults(4,8).map(n=>`<span class="chip p">${ar(n)}</span>`).join('');
 const nf=document.getElementById('nf'),nfo=document.getElementById('nfo');
 nf.addEventListener('input',()=>{const v=en(nf.value);if(!v){nfo.innerHTML='';return;}const n=+v.slice(0,4);if(n<1){nfo.innerHTML='';return;}
