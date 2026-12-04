@@ -78,7 +78,7 @@ small{color:#6b6490}
 </section>
 <section>
   <h2>شاهدي الفيديو</h2>
-  <video id="vid" controls playsinline preload="metadata" poster="2-poster.jpg" style="width:100%;border-radius:18px;background:#000;border:3px solid #2b2350"><source src="1-lesson8.mp4" type="video/mp4"></video>
+  <video id="vid" controls playsinline preload="metadata" poster="2-poster.jpg" style="width:100%;border-radius:18px;background:#000;border:3px solid #2b2350"><source src="9-new8.mp4" type="video/mp4"></video>
   <p><small>شوفي الفيديو الأول، وبعدها راجعي الملخص، وبعدين جاوبي على الأسئلة.</small></p>
 </section>
 <section>
@@ -118,6 +118,7 @@ small{color:#6b6490}
   <p>ولو الكسور والأعداد العشرية مع بعض، نحوّل الكل لصورة واحدة (كسور بمقام واحد، أو أعداد عشرية) وبعدين نرتب.</p>
 </section>
 
+<p class="center"><small>خدي وقتك، ومتحلّيش كل الأسئلة مرة واحدة. لو غلطتي في سؤال، ده مش مشكلة: الشرح اللي بعده هو اللي بيعلمك. كل محاولة بتخليكي أقوى.</small></p>
 <section id="quiz">
   <h2>٦ · وقت التمرين</h2>
   <div id="qbox"></div>
@@ -130,12 +131,12 @@ small{color:#6b6490}
 </main>
 <script src="../engine.js"></script>
 <script>
-say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنقارن الكسور ونرتبها.');
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنقارن الكسور ونرتبها. القاعدة سهلة، وهنبنيها خطوة بخطوة.');
 say('s1','happy','نفس المقام؟ قارني البسط.');
 say('s2','think','مقامات مختلفة؟ وحّديها الأول.');
 say('s3','happy','جربي أي كسرين.');
 say('s4','cheer','وحّدي المقامات ورتبي البسوط.');
-say('s5','think','تصاعدي من الأصغر، تنازلي من الأكبر.');
+say('s5','think','تصاعدي من الأصغر، تنازلي من الأكبر. شاطرة جدًا! الترتيب بقى لعبة في إيدك.');
 const ga=document.getElementById('ga'),gb=document.getElementById('gb'),gres=document.getElementById('gres');
 const sg=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d));
 const pf=v=>{const m=sg(v).replace(/\s/g,'').match(/^(\d+)\/(\d+)$/);return m?[+m[1],+m[2]]:null;};
