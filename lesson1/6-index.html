@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../icon-192.png">
+<title>رياضيات ساره</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.hero .em{font-size:70px}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.eq{display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.box{border-radius:18px;padding:12px 14px;flex:1;min-width:130px;text-align:center}
+.ok{background:#dcf7ea;border:3px solid var(--g)}
+.no{background:#ffe3e3;border:3px solid var(--r)}
+.dots{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.grp{background:#fff;border-radius:12px;padding:4px 6px;display:flex;flex-wrap:wrap;width:64px;justify-content:center;gap:2px;font-size:16px}
+.rules{display:grid;gap:12px}
+.rule{border-radius:20px;padding:12px 14px;color:#2b2350;border:3px solid #0000001a}
+.rule .n{display:inline-flex;width:46px;height:46px;border-radius:50%;background:#fff;align-items:center;justify-content:center;font-weight:800;font-size:26px;margin-inline-end:8px;vertical-align:middle}
+.rule .x{background:#ffffffb0;border-radius:12px;padding:4px 10px;margin-top:6px;font-size:18px}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+.chk{display:grid;gap:8px;margin-top:10px}
+.chk div{padding:8px 12px;border-radius:14px;font-size:18px}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+button.alt{background:#ffd23f;color:#2b2350;box-shadow:0 5px 0 #c9a227}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.ap{display:inline-block;width:12px;height:12px;border-radius:50%;background:#e5484d;margin:1px}.ap.g{background:#1fa971}.bt,.bf{display:inline-block;border-radius:10px;padding:0 8px;font-size:15px;color:#fff;background:#1fa971}.bf{background:#e5484d}.hero .em{width:100px;height:100px;border-radius:50%;background:#ffd23f;color:#6c4bd8;font-weight:800;line-height:96px;margin:0 auto 6px}.stars{color:#f5b301;font-size:48px;text-align:center}
+.center{text-align:center}
+small{color:#6b6490}
+
+.lvl{border-radius:10px;padding:1px 10px;color:#fff;font-size:16px}.l1{background:#1fa971}.l2{background:#f59f00}.l3{background:#e5484d}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350;transform:rotate(0)}
+.hero .bub{color:#2b2350}
+.mon{display:flex;gap:10px;align-items:center}
+.mon svg{flex:0 0 74px;width:74px;height:84px}
+.sv{display:block;margin:6px auto;max-width:100%}
+.starsvg{display:flex;justify-content:center;gap:6px}
+.starsvg svg{width:54px;height:54px}
+.top .st{display:inline-flex;align-items:center;gap:4px}
+.top .st svg{width:22px;height:22px}
+.fbrow{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
+.fbrow svg{flex:0 0 84px;width:84px;height:84px}
+.fbrow .fb{flex:1;margin:0}
+</style>
+</head>
+<body>
+<div class="top"><b>رياضيات سادسة</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say" id="s0"></div>
+  <span class="tag">الدرس ١ · الوحدة الأولى</span>
+  <h1>أهلاً يا ساره</h1><h1 style="font-size:34px">قابلية القسمة</h1>
+  <p>هنتعلم نعرف العدد بيتقسم على ٢ و٣ و٤ و٥ و٦ و٩ و١٠ من غير القسمة الطويلة!</p>
+</section>
+
+
+<section>
+  <h2>شاهدي الفيديو</h2>
+  <video id="vid" controls playsinline preload="metadata" poster="poster.jpg" style="width:100%;border-radius:18px;background:#000;border:3px solid #2b2350"><source src="lesson1.mp4" type="video/mp4"></video>
+  <p><small>شوفي الفيديو الأول، وبعدها راجعي الملخص تحت، وبعدين جاوبي على الأسئلة.</small></p>
+</section>
+<section>
+  <h2>ملخص: ١ · يعني إيه "يقبل القسمة"؟</h2>
+  <div class="say" id="s1"></div>
+  <p>العدد <b>يقبل القسمة</b> على عدد تاني لو الباقي <b>صفر</b>، يعني مفيش حاجة بتفضل.</p>
+  <div class="eq">
+    <div class="box ok"><div class="big">١٢ ÷ ٣ = ٤</div><div id="c12"></div>كل طبق فيه ٤ بسكوتات والباقي ٠ <b class="bt">صح</b><br>١٢ <b>يقبل</b> القسمة على ٣</div>
+    <div class="box no"><div class="big">١٣ ÷ ٣ = ٤ والباقي ١</div><div id="c13"></div>فاضلت بسكوتة واحدة <b class="bf">غلط</b><br>١٣ <b>لا يقبل</b> القسمة على ٣</div>
+  </div>
+  <p><small>ملحوظة: الأعداد اللي تقبل القسمة على ٢ اسمها أعداد زوجية.</small></p>
+</section>
+
+<section>
+  <h2>٢ · الحيل السريعة</h2>
+  <div class="say" id="s2"></div>
+  <div class="rules" id="rules"></div>
+</section>
+
+<section>
+  <h2>٣ · جرّبي بنفسك</h2>
+  <div class="say" id="s3"></div>
+  <input type="text" id="num" inputmode="numeric" placeholder="مثلاً ٤١٢" autocomplete="off">
+  <div class="chk" id="chk"></div>
+</section>
+
+<section>
+  <h2>٤ · مثال محلول</h2>
+  <div class="say" id="s4"></div>
+  <div class="rule" style="background:#e6f4ff">
+    <b>الخطوة ١:</b> ٦ = ٢ × ٣، يبقى لازم يقبل القسمة على ٢ <b>و</b> ٣ مع بعض.<br>
+    <b>الخطوة ٢:</b> آخره ٨ (زوجي) <b class="bt">صح</b> يقبل القسمة على ٢.<br>
+    <b>الخطوة ٣:</b> ٣ + ٧ + ٨ = ١٨، و١٨ يقبل القسمة على ٣ <b class="bt">صح</b><br>
+    <b>النتيجة:</b> ٣٧٨ يقبل القسمة على ٦ (٣٧٨ ÷ ٦ = ٦٣)
+  </div>
+</section>
+
+<section id="quiz">
+  <h2>٥ · وقت التمرين</h2>
+  <div id="qbox"></div>
+</section>
+</main>
+<script>
+const AR='٠١٢٣٤٥٦٧٨٩';
+const ar=s=>String(s).replace(/\d/g,d=>AR[d]);
+const en=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[^\d]/g,'');
+
+/* ---------- cartoon drawing ---------- */
+function guide(mood){
+ const O='#2b2350',skin='#ffd9b3',hair='#4a2c1a';
+ const arms=mood==='cheer'
+  ?`<path d="M34 104 L14 72" stroke="${skin}" stroke-width="10" stroke-linecap="round"/><path d="M86 104 L106 72" stroke="${skin}" stroke-width="10" stroke-linecap="round"/><circle cx="13" cy="70" r="7" fill="${skin}"/><circle cx="107" cy="70" r="7" fill="${skin}"/>`
+  :mood==='think'
+  ?`<path d="M86 106 L80 86" stroke="${skin}" stroke-width="10" stroke-linecap="round"/><circle cx="78" cy="82" r="7" fill="${skin}"/>`
+  :`<path d="M34 106 L26 96" stroke="${skin}" stroke-width="10" stroke-linecap="round"/><path d="M86 106 L98 94" stroke="${skin}" stroke-width="10" stroke-linecap="round"/>`;
+ const mouth=mood==='cheer'?`<path d="M47 70 Q60 92 73 70Z" fill="#c0392b" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`
+  :mood==='think'?`<path d="M52 77 Q60 73 68 78" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`
+  :mood==='sad'?`<path d="M50 80 Q60 71 70 80" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`
+  :`<path d="M48 72 Q60 86 72 72" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`;
+ const brow=mood==='think'?`<path d="M42 49 L54 51 M66 46 L78 43" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`:mood==='sad'?`<path d="M42 50 L54 46 M66 46 L78 50" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`:'';
+ const extra=mood==='think'?`<text x="96" y="30" font-size="30" font-weight="800" fill="#e5484d" font-family="Arial">?</text>`:mood==='sad'?`<path d="M90 56 Q94 64 90 68 Q86 64 90 56Z" fill="#6ec1ff"/>`:'';
+ return `<svg viewBox="0 0 120 120" aria-hidden="true">
+ <circle cx="60" cy="106" r="0"/>${arms}
+ <path d="M28 120 Q28 94 60 94 Q92 94 92 120Z" fill="#6c4bd8" stroke="${O}" stroke-width="3"/>
+ <path d="M52 96 L60 106 L68 96" fill="#fff" stroke="${O}" stroke-width="2"/>
+ <circle cx="26" cy="36" r="13" fill="${hair}" stroke="${O}" stroke-width="3"/><circle cx="94" cy="36" r="13" fill="${hair}" stroke="${O}" stroke-width="3"/>
+ <circle cx="60" cy="62" r="36" fill="${skin}" stroke="${O}" stroke-width="3"/>
+ <path d="M24 60 A36 36 0 0 1 96 60 Q84 38 60 42 Q36 38 24 60Z" fill="${hair}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>
+ <ellipse cx="46" cy="60" rx="7" ry="8" fill="#fff" stroke="${O}" stroke-width="2.5"/><ellipse cx="74" cy="60" rx="7" ry="8" fill="#fff" stroke="${O}" stroke-width="2.5"/>
+ <circle cx="47" cy="61" r="4" fill="${O}"/><circle cx="73" cy="61" r="4" fill="${O}"/><circle cx="48.5" cy="59" r="1.5" fill="#fff"/><circle cx="74.5" cy="59" r="1.5" fill="#fff"/>
+ ${brow}<circle cx="38" cy="73" r="5" fill="#ff9aa8" opacity=".7"/><circle cx="82" cy="73" r="5" fill="#ff9aa8" opacity=".7"/>
+ ${mouth}${extra}</svg>`;
+}
+function say(id,mood,html){document.getElementById(id).innerHTML=guide(mood)+`<div class="bub">${html}</div>`;}
+
+function monster(n,c){
+ const O='#2b2350';
+ return `<svg viewBox="0 0 80 90" aria-hidden="true">
+ <path d="M26 20 L20 6 M54 20 L60 6" stroke="${O}" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="6" r="4" fill="#ffd23f" stroke="${O}" stroke-width="2"/><circle cx="60" cy="6" r="4" fill="#ffd23f" stroke="${O}" stroke-width="2"/>
+ <ellipse cx="28" cy="82" rx="10" ry="6" fill="${O}"/><ellipse cx="52" cy="82" rx="10" ry="6" fill="${O}"/>
+ <path d="M8 56 L2 66 M72 56 L78 66" stroke="${O}" stroke-width="4" stroke-linecap="round"/>
+ <rect x="8" y="16" width="64" height="66" rx="30" fill="${c}" stroke="${O}" stroke-width="3"/>
+ <circle cx="30" cy="36" r="8" fill="#fff" stroke="${O}" stroke-width="2.5"/><circle cx="50" cy="36" r="8" fill="#fff" stroke="${O}" stroke-width="2.5"/>
+ <circle cx="31" cy="37" r="3.5" fill="${O}"/><circle cx="49" cy="37" r="3.5" fill="${O}"/>
+ <path d="M32 48 Q40 56 48 48" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="40" cy="68" r="12" fill="#fff" stroke="${O}" stroke-width="2.5"/>
+ <text x="40" y="75" text-anchor="middle" font-size="19" font-weight="800" fill="${O}" font-family="Arial,Tahoma">${ar(n)}</text></svg>`;
+}
+
+function cookie(x,y,r=9){return `<circle cx="${x}" cy="${y}" r="${r}" fill="#d9904a" stroke="#8a5521" stroke-width="2"/><circle cx="${x-3}" cy="${y-2}" r="1.6" fill="#5a3412"/><circle cx="${x+3}" cy="${y-3}" r="1.6" fill="#5a3412"/><circle cx="${x}" cy="${y+3}" r="1.6" fill="#5a3412"/>`;}
+function plates(extra){
+ let h='';
+ [50,130,210].forEach(cx=>{
+  h+=`<ellipse cx="${cx}" cy="58" rx="38" ry="30" fill="#fff" stroke="#2b2350" stroke-width="3"/><ellipse cx="${cx}" cy="58" rx="28" ry="21" fill="none" stroke="#cfd6ff" stroke-width="2"/>`;
+  [[-12,-7],[12,-7],[-12,11],[12,11]].forEach(o=>h+=cookie(cx+o[0],58+o[1]));
+ });
+ if(extra)h+=cookie(100,128,10)+`<text x="118" y="134" font-size="15" font-weight="800" fill="#e5484d" font-family="Tahoma,Arial">دي اللي فاضلت</text>`;
+ return `<svg class="sv" direction="ltr" viewBox="0 0 260 145" width="100%" aria-hidden="true">${h}</svg>`;
+}
+function star(on){return `<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="${on?'#ffc42e':'#e6e0f5'}" stroke="#2b2350" stroke-width="1.3" stroke-linejoin="round"/></svg>`;}
+
+document.getElementById('c12').innerHTML=plates(false);
+document.getElementById('c13').innerHTML=plates(true);
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>، وهمسك إيدك في الدرس ده خطوة خطوة.');
+say('s1','happy','تعالي نوزع بسكوت على الأطباق. لو معانا ١٢ وزعناهم على ٣ أطباق ومفيش حاجة فاضلة، يبقى ١٢ يقبل القسمة على ٣.');
+say('s2','think','كل رقم له حيلة سرية. بص على آخر العدد أو اجمعي أرقامه!');
+say('s3','happy','اكتبي أي عدد وأنا أقولك بيقبل القسمة على إيه.');
+say('s4','think','تعالي نحلها سوا: هل ٣٧٨ يقبل القسمة على ٦؟');
+
+const rules=[
+ {n:2,c:'#ffd9a8',m:'#ff9f43',t:'آخر رقم زوجي: ٠ أو ٢ أو ٤ أو ٦ أو ٨',x:'٣٤٦ <b class="bt">صح</b> (آخره ٦)   ٣٤٧ <b class="bf">غلط</b> (آخره ٧)'},
+ {n:5,c:'#ffc8dd',m:'#ff6fa5',t:'آخر رقم ٠ أو ٥',x:'٢٣٥ <b class="bt">صح</b>   ٢٣٦ <b class="bf">غلط</b>'},
+ {n:10,c:'#c9f0ff',m:'#3fb8f0',t:'آخر رقم ٠',x:'٤٥٠ <b class="bt">صح</b>   ٤٥٥ <b class="bf">غلط</b>'},
+ {n:3,c:'#d4f5c4',m:'#4cc46a',t:'اجمعي أرقام العدد. لو المجموع يقبل القسمة على ٣ يبقى العدد كمان',x:'١٢٣ ← ١+٢+٣ = ٦ <b class="bt">صح</b><br>١٢٤ ← ٧ <b class="bf">غلط</b>'},
+ {n:9,c:'#e5d9ff',m:'#9b6bff',t:'اجمعي أرقام العدد. لو المجموع يقبل القسمة على ٩ يبقى العدد كمان',x:'٦٣٤٥ ← ٦+٣+٤+٥ = ١٨ <b class="bt">صح</b>'},
+ {n:4,c:'#fff0a6',m:'#ffc42e',t:'بصي على آخر رقمين. لو يقبلوا القسمة على ٤ يبقى العدد كمان',x:'٥١٢ ← ١٢ ÷ ٤ = ٣ <b class="bt">صح</b><br>٥١٣ ← ١٣ <b class="bf">غلط</b>'},
+ {n:6,c:'#ffd0cc',m:'#ff6b6b',t:'لازم يقبل القسمة على ٢ و٣ مع بعض',x:'٣٠٦ ← زوجي <b class="bt">صح</b> ومجموعه ٩ <b class="bt">صح</b> ← يقبل ٦'}
+];
+document.getElementById('rules').innerHTML=rules.map(r=>`<div class="rule" style="background:${r.c}"><div class="mon">${monster(r.n,r.m)}<div><b>القسمة على ${ar(r.n)}:</b> ${r.t}</div></div><div class="x">${r.x}</div></div>`).join('');
+
+const sum=n=>String(n).split('').reduce((a,b)=>a+ +b,0);
+function why(n,d){
+ const s=String(n),l=+s.slice(-1),l2=+s.slice(-2);
+ const ok=n%d===0;let r='';
+ if(d==2||d==5||d==10)r=`آخر رقم ${ar(l)}`;
+ if(d==3||d==9)r=`مجموع الأرقام ${ar(sum(n))}`;
+ if(d==4)r=`آخر رقمين ${ar(l2)}`;
+ if(d==6)r=`${n%2==0?'زوجي':'فردي'} ومجموع الأرقام ${ar(sum(n))}`;
+ return `<div class="${ok?'ok':'no'}">${ok?'<b class="bt">صح</b>':'<b class="bf">غلط</b>'} <b>${ar(d)}</b> ← ${r}</div>`;
+}
+const num=document.getElementById('num'),chk=document.getElementById('chk');
+function upd(){const v=en(num.value);if(!v){chk.innerHTML='';return;}const n=+v.slice(0,9);
+ chk.innerHTML=[2,3,4,5,6,9,10].map(d=>why(n,d)).join('');}
+num.addEventListener('input',upd);
+
+const Q=[
+ {lv:'سهل',q:'أي عدد يقبل القسمة على ٥؟',a:'٣٤٠',w:['٢١٣','٤٣٧','٥٢٢'],e:'آخره ٠، والعدد اللي آخره ٠ أو ٥ يقبل القسمة على ٥.'},
+ {lv:'سهل',q:'أي عدد لا يقبل القسمة على ١٠؟',a:'٤٠٥',w:['٢٠٠','٣٥٠','١٠٠٠'],e:'العدد اللي يقبل القسمة على ١٠ لازم آخره ٠. ٤٠٥ آخره ٥ مش ٠.'},
+ {lv:'سهل',q:'هل العدد ٧٨ يقبل القسمة على ٣؟',a:'نعم',w:['لا'],e:'٧ + ٨ = ١٥، و١٥ يقبل القسمة على ٣ يبقى ٧٨ كمان (٧٨ ÷ ٣ = ٢٦).'},
+ {lv:'متوسط',q:'أي عدد يقبل القسمة على ٩؟',a:'٢٣٤',w:['٣٤٥','٤٥٦','٧٣٥'],e:'٢ + ٣ + ٤ = ٩، والمجموع ٩ يقبل القسمة على ٩.'},
+ {lv:'متوسط',q:'هل العدد ١١٦ يقبل القسمة على ٤؟',a:'نعم',w:['لا'],e:'آخر رقمين ١٦، و١٦ ÷ ٤ = ٤ من غير باقي.'},
+ {lv:'متوسط',q:'هل العدد ١٣٢ يقبل القسمة على ٦؟',a:'نعم',w:['لا'],e:'زوجي، ومجموع أرقامه ١ + ٣ + ٢ = ٦ يقبل القسمة على ٣، يبقى يقبل ٦.'},
+ {lv:'صعب',q:'معاكي ٤٥ قلم عايزة توزعيهم بالتساوي على ٩ أصدقاء. يتوزعوا من غير باقي؟',a:'نعم، لأن ٤ + ٥ = ٩ يقبل القسمة على ٩',w:['لا، يتبقى قلم','لا، لأن ٤٥ عدد فردي','مش ممكن نعرف'],e:'٤٥ ÷ ٩ = ٥، كل صديق ياخد ٥ أقلام.'},
+ {lv:'صعب',q:'العدد ٢٥(؟) ناقص رقم الآحاد. أي رقم نحطه مكان (؟) يخلي العدد يقبل القسمة على ٢ و٥ معًا؟',a:'٠',w:['٢','٥','٧'],e:'لازم يكون زوجي وآخره ٠ أو ٥، يبقى الرقم ٠ بس (٢٥٠).'},
+ {lv:'صعب',q:'أي عدد يقبل القسمة على ٣ و٤ معًا؟',a:'٢٤',w:['٣٠','٣٣','٤٤'],e:'٢٤: مجموع أرقامه ٦ يقبل ٣، وآخر رقمين ٢٤ يقبل ٤. ٣٠ و٣٣ لا يقبلوا ٤، و٤٤ لا يقبل ٣.'},
+ {lv:'صعب',q:'ما أصغر عدد من ٣ أرقام يقبل القسمة على ٩؟',a:'١٠٨',w:['١٠٠','١٠٢','١٠٥'],e:'١٠٨ مجموع أرقامه ١ + ٠ + ٨ = ٩. الأعداد من ١٠٠ لـ ١٠٧ مجموع أرقامها أقل من ٩.'}
+];
+let qi=0,score=0,done=0;
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const best=()=>{try{return +(localStorage.getItem('m6_best')||0)}catch(e){return 0}};
+function setBar(){document.getElementById('pb').style.width=(qi/Q.length*100)+'%';document.getElementById('pc').innerHTML=star(true)+ar(best());}
+function show(){
+ setBar();
+ const box=document.getElementById('qbox');
+ if(qi>=Q.length){
+  const n=score>=8?3:score>=6?2:1;
+  if(score>best()){try{localStorage.setItem('m6_best',score)}catch(e){}}
+  setBar();
+  box.innerHTML=`<div class="say">${guide(score>=6?'cheer':'happy')}<div class="bub">${score>=8?'برافو! شاطرة جدًا!':score>=6?'حلو أوي! كرري مرة كمان وهتبقي ممتازة.':'مفيش مشكلة، ارجعي للحيل فوق وجربي تاني، هتتحسني.'}</div></div><div class="starsvg">${[1,2,3].map(i=>star(i<=n)).join('')}</div><p class="center big">جبتي ${ar(score)} من ${ar(Q.length)}</p><p class="center"><button onclick="qi=0;score=0;show()">ابدئي من جديد</button></p>`;
+  return;}
+ const q=Q[qi];const opts=shuffle([q.a,...q.w]);
+ box.innerHTML=`<small>سؤال ${ar(qi+1)} من ${ar(Q.length)} · المستوى: <b class="lvl l${Q[qi].lv=='سهل'?1:Q[qi].lv=='متوسط'?2:3}">${Q[qi].lv}</b></small><div class="say">${guide('think')}<div class="bub big" style="font-size:21px">${q.q}</div></div><div class="opts">${opts.map(o=>`<button>${o}</button>`).join('')}</div><div id="fb"></div>`;
+ box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+  if(done)return;done=1;
+  const ok=b.textContent===q.a;
+  box.querySelectorAll('.opts button').forEach(x=>{if(x.textContent===q.a)x.classList.add('right');});
+  if(!ok)b.classList.add('wrong');else score++;
+  document.getElementById('fb').innerHTML=`<div class="fbrow">${guide(ok?'cheer':'sad')}<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح! برافو!':'قربتي، حاولي تاني في اللي جاي.'}</b><br>${q.e}</div></div><p class="center"><button class="alt" id="nx">${qi==Q.length-1?'شوفي نتيجتك':'السؤال اللي بعده'}</button></p>`;
+  document.getElementById('nx').onclick=()=>{qi++;done=0;show();};
+ });
+}
+show();
+</script>
+</body>
+</html>
