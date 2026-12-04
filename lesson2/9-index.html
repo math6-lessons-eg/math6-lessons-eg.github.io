@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../icon-192.png">
+<title>رياضيات ساره</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.hero .em{font-size:70px}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.eq{display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.box{border-radius:18px;padding:12px 14px;flex:1;min-width:130px;text-align:center}
+.ok{background:#dcf7ea;border:3px solid var(--g)}
+.no{background:#ffe3e3;border:3px solid var(--r)}
+.dots{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.grp{background:#fff;border-radius:12px;padding:4px 6px;display:flex;flex-wrap:wrap;width:64px;justify-content:center;gap:2px;font-size:16px}
+.rules{display:grid;gap:12px}
+.rule{border-radius:20px;padding:12px 14px;color:#2b2350;border:3px solid #0000001a}
+.rule .n{display:inline-flex;width:46px;height:46px;border-radius:50%;background:#fff;align-items:center;justify-content:center;font-weight:800;font-size:26px;margin-inline-end:8px;vertical-align:middle}
+.rule .x{background:#ffffffb0;border-radius:12px;padding:4px 10px;margin-top:6px;font-size:18px}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+.chk{display:grid;gap:8px;margin-top:10px}
+.chk div{padding:8px 12px;border-radius:14px;font-size:18px}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+button.alt{background:#ffd23f;color:#2b2350;box-shadow:0 5px 0 #c9a227}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.ap{display:inline-block;width:12px;height:12px;border-radius:50%;background:#e5484d;margin:1px}.ap.g{background:#1fa971}.bt,.bf{display:inline-block;border-radius:10px;padding:0 8px;font-size:15px;color:#fff;background:#1fa971}.bf{background:#e5484d}.hero .em{width:100px;height:100px;border-radius:50%;background:#ffd23f;color:#6c4bd8;font-weight:800;line-height:96px;margin:0 auto 6px}.stars{color:#f5b301;font-size:48px;text-align:center}
+.center{text-align:center}
+small{color:#6b6490}
+
+.lvl{border-radius:10px;padding:1px 10px;color:#fff;font-size:16px}.l1{background:#1fa971}.l2{background:#f59f00}.l3{background:#e5484d}
+.fac{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.chip{display:inline-flex;width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;font-weight:800;font-size:24px;border:3px solid #2b2350}.chip.p{background:#bff0d8}.lad{font-size:30px;font-weight:800;direction:ltr;text-align:center;line-height:1.4}.lad span{display:inline-block;min-width:60px;text-align:center}.lad .l{border-right:4px solid #2b2350;padding-right:12px;margin-right:6px;color:#e5484d}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350;transform:rotate(0)}
+.hero .bub{color:#2b2350}
+.mon{display:flex;gap:10px;align-items:center}
+.mon svg{flex:0 0 74px;width:74px;height:84px}
+.sv{display:block;margin:6px auto;max-width:100%}
+.starsvg{display:flex;justify-content:center;gap:6px}
+.starsvg svg{width:54px;height:54px}
+.top .st{display:inline-flex;align-items:center;gap:4px}
+.top .st svg{width:22px;height:22px}
+.fbrow{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
+.fbrow svg{flex:0 0 84px;width:84px;height:84px}
+.fbrow .fb{flex:1;margin:0}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say" id="s0"></div>
+  <span class="tag">الدرس ٢ · الوحدة الأولى</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">التحليل إلى العوامل الأولية</h1>
+  <p>هنفك الأعداد زي لعبة الليجو لحد ما نوصل لقطع أولية.</p>
+</section>
+<section>
+  <h2>شاهدي الفيديو</h2>
+  <video id="vid" controls playsinline preload="metadata" poster="poster.jpg" style="width:100%;border-radius:18px;background:#000;border:3px solid #2b2350"><source src="lesson2.mp4" type="video/mp4"></video>
+  <p><small>شوفي الفيديو الأول، وبعدها راجعي الملخص، وبعدين جاوبي على الأسئلة.</small></p>
+</section>
+<section>
+  <h2>ملخص: ١ · العدد الأولي</h2>
+  <div class="say" id="s1"></div>
+  <p>العدد <b>الأولي</b> مبيتقسمش إلا على ١ وعلى نفسه.</p>
+  <div class="fac" id="primes"></div>
+  <p>العدد <b>غير الأولي</b> ليه عوامل تانية. مثلاً ٦ = ٢ × ٣. والعدد ١ <b>لا أولي ولا غير أولي</b>.</p>
+</section>
+<section>
+  <h2>٢ · جرّبي بنفسك: أولي ولا لأ؟</h2>
+  <div class="say" id="s2"></div>
+  <input type="text" id="num" inputmode="numeric" placeholder="مثلاً ٢٩" autocomplete="off">
+  <div class="chk" id="chk"></div>
+</section>
+<section>
+  <h2>٣ · شجرة العوامل</h2>
+  <div class="say" id="s3"></div>
+  <div id="tree12"></div>
+  <p class="center big">١٢ = ٢ × ٢ × ٣ = ٢² × ٣</p>
+</section>
+<section>
+  <h2>٤ · حللي أي عدد</h2>
+  <div class="say" id="s4"></div>
+  <p>اكتبي عدد وأنا أحلله بالقسمة على الأعداد الأولية:</p>
+  <input type="text" id="num2" inputmode="numeric" placeholder="مثلاً ٣٦" autocomplete="off">
+  <div id="fact"></div>
+</section>
+<section id="quiz">
+  <h2>٥ · وقت التمرين</h2>
+  <div id="qbox"></div>
+</section>
+</main>
+<script>
+const AR='٠١٢٣٤٥٦٧٨٩';
+const ar=s=>String(s).replace(/\d/g,d=>AR[d]);
+const en=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[^\d]/g,'');
+function guide(mood){
+ const O='#2b2350',skin='#ffd9b3',hair='#4a2c1a';
+ const arms=mood==='cheer'
+  ?`<path d="M34 104 L14 72" stroke="${skin}" stroke-width="10" stroke-linecap="round"/><path d="M86 104 L106 72" stroke="${skin}" stroke-width="10" stroke-linecap="round"/><circle cx="13" cy="70" r="7" fill="${skin}"/><circle cx="107" cy="70" r="7" fill="${skin}"/>`
+  :mood==='think'
+  ?`<path d="M86 106 L80 86" stroke="${skin}" stroke-width="10" stroke-linecap="round"/><circle cx="78" cy="82" r="7" fill="${skin}"/>`
+  :`<path d="M34 106 L26 96" stroke="${skin}" stroke-width="10" stroke-linecap="round"/><path d="M86 106 L98 94" stroke="${skin}" stroke-width="10" stroke-linecap="round"/>`;
+ const mouth=mood==='cheer'?`<path d="M47 70 Q60 92 73 70Z" fill="#c0392b" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`
+  :mood==='think'?`<path d="M52 77 Q60 73 68 78" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`
+  :mood==='sad'?`<path d="M50 80 Q60 71 70 80" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`
+  :`<path d="M48 72 Q60 86 72 72" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`;
+ const brow=mood==='think'?`<path d="M42 49 L54 51 M66 46 L78 43" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`:mood==='sad'?`<path d="M42 50 L54 46 M66 46 L78 50" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`:'';
+ const extra=mood==='think'?`<text x="96" y="30" font-size="30" font-weight="800" fill="#e5484d" font-family="Arial">?</text>`:mood==='sad'?`<path d="M90 56 Q94 64 90 68 Q86 64 90 56Z" fill="#6ec1ff"/>`:'';
+ return `<svg viewBox="0 0 120 120" aria-hidden="true">
+ <circle cx="60" cy="106" r="0"/>${arms}
+ <path d="M28 120 Q28 94 60 94 Q92 94 92 120Z" fill="#6c4bd8" stroke="${O}" stroke-width="3"/>
+ <path d="M52 96 L60 106 L68 96" fill="#fff" stroke="${O}" stroke-width="2"/>
+ <circle cx="26" cy="36" r="13" fill="${hair}" stroke="${O}" stroke-width="3"/><circle cx="94" cy="36" r="13" fill="${hair}" stroke="${O}" stroke-width="3"/>
+ <circle cx="60" cy="62" r="36" fill="${skin}" stroke="${O}" stroke-width="3"/>
+ <path d="M24 60 A36 36 0 0 1 96 60 Q84 38 60 42 Q36 38 24 60Z" fill="${hair}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>
+ <ellipse cx="46" cy="60" rx="7" ry="8" fill="#fff" stroke="${O}" stroke-width="2.5"/><ellipse cx="74" cy="60" rx="7" ry="8" fill="#fff" stroke="${O}" stroke-width="2.5"/>
+ <circle cx="47" cy="61" r="4" fill="${O}"/><circle cx="73" cy="61" r="4" fill="${O}"/><circle cx="48.5" cy="59" r="1.5" fill="#fff"/><circle cx="74.5" cy="59" r="1.5" fill="#fff"/>
+ ${brow}<circle cx="38" cy="73" r="5" fill="#ff9aa8" opacity=".7"/><circle cx="82" cy="73" r="5" fill="#ff9aa8" opacity=".7"/>
+ ${mouth}${extra}</svg>`;
+}
+function say(id,mood,html){document.getElementById(id).innerHTML=guide(mood)+`<div class="bub">${html}</div>`;}
+
+function monster(n,c){
+ const O='#2b2350';
+ return `<svg viewBox="0 0 80 90" aria-hidden="true">
+ <path d="M26 20 L20 6 M54 20 L60 6" stroke="${O}" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="6" r="4" fill="#ffd23f" stroke="${O}" stroke-width="2"/><circle cx="60" cy="6" r="4" fill="#ffd23f" stroke="${O}" stroke-width="2"/>
+ <ellipse cx="28" cy="82" rx="10" ry="6" fill="${O}"/><ellipse cx="52" cy="82" rx="10" ry="6" fill="${O}"/>
+ <path d="M8 56 L2 66 M72 56 L78 66" stroke="${O}" stroke-width="4" stroke-linecap="round"/>
+ <rect x="8" y="16" width="64" height="66" rx="30" fill="${c}" stroke="${O}" stroke-width="3"/>
+ <circle cx="30" cy="36" r="8" fill="#fff" stroke="${O}" stroke-width="2.5"/><circle cx="50" cy="36" r="8" fill="#fff" stroke="${O}" stroke-width="2.5"/>
+ <circle cx="31" cy="37" r="3.5" fill="${O}"/><circle cx="49" cy="37" r="3.5" fill="${O}"/>
+ <path d="M32 48 Q40 56 48 48" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="40" cy="68" r="12" fill="#fff" stroke="${O}" stroke-width="2.5"/>
+ <text x="40" y="75" text-anchor="middle" font-size="19" font-weight="800" fill="${O}" font-family="Arial,Tahoma">${ar(n)}</text></svg>`;
+}
+
+
+function star(on){return `<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="${on?'#ffc42e':'#e6e0f5'}" stroke="#2b2350" stroke-width="1.3" stroke-linejoin="round"/></svg>`;}
+function isPrime(n){if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i==0)return false;return true;}
+function factorize(n){const f=[];let m=n;for(let p=2;p*p<=m;p++){while(m%p==0){f.push(p);m=m/p;}}if(m>1)f.push(m);return f;}
+const sup='⁰¹²³⁴⁵⁶⁷⁸⁹';const supn=k=>String(k).split('').map(d=>sup[d]).join('');
+function expForm(f){const c={};f.forEach(p=>c[p]=(c[p]||0)+1);return Object.keys(c).map(p=>ar(p)+(c[p]>1?supn(c[p]):'')).join(' × ');}
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنفك الأعداد زي لعبة الليجو.');
+say('s1','happy','الأعداد الأولية زي قطع الليجو الصغيرة اللي مبتتفكش.');
+say('s2','think','اكتبي أي عدد وأنا أقولك هو أولي ولا لأ.');
+say('s3','happy','ابدئي بالعدد وفكيه لعاملين، وكملي لحد ما كله يبقى أولي (الدواير الخضرا).');
+say('s4','cheer','اكتبي عدد كبير وشوفي القسمة المتكررة.');
+document.getElementById('primes').innerHTML=[2,3,5,7,11,13,17,19].map(n=>`<span class="chip p">${ar(n)}</span>`).join('');
+const num=document.getElementById('num'),chk=document.getElementById('chk');
+num.addEventListener('input',()=>{const v=en(num.value);if(!v){chk.innerHTML='';return;}const n=+v.slice(0,6);
+ if(n==1){chk.innerHTML='<div class="no"><b>١</b> لا أولي ولا غير أولي.</div>';return;}
+ if(n<1){chk.innerHTML='';return;}
+ const fs=[];for(let i=1;i<=n;i++)if(n%i==0)fs.push(i);
+ const p=isPrime(n);
+ chk.innerHTML=`<div class="${p?'ok':'no'}"><b class="${p?'bt':'bf'}">${p?'أولي':'غير أولي'}</b> <b>${ar(n)}</b> ${p?'مبيتقسمش إلا على ١ ونفسه':'ليه عوامل تانية'}</div><div>عوامله: ${ar(fs.join('، '))}</div>`;});
+function treeSVG(){
+ const N=(x,y,n,p)=>`<circle cx="${x}" cy="${y}" r="26" fill="${p?'#bff0d8':'#fff'}" stroke="#2b2350" stroke-width="3"/><text x="${x}" y="${y+9}" text-anchor="middle" font-size="24" font-weight="800" fill="#2b2350" font-family="Tahoma,Arial">${ar(n)}</text>`;
+ const L=(a,b,c,d)=>`<path d="M${a} ${b} L${c} ${d}" stroke="#2b2350" stroke-width="3"/>`;
+ return `<svg class="sv" direction="ltr" viewBox="0 0 300 220" width="100%">${L(150,40,90,100)}${L(150,40,210,100)}${L(90,100,50,160)}${L(90,100,130,160)}${N(150,34,12,false)}${N(90,100,4,false)}${N(210,100,3,true)}${N(50,166,2,true)}${N(130,166,2,true)}</svg>`;}
+document.getElementById('tree12').innerHTML=treeSVG();
+const num2=document.getElementById('num2'),fact=document.getElementById('fact');
+num2.addEventListener('input',()=>{const v=en(num2.value);if(!v){fact.innerHTML='';return;}const n=+v.slice(0,6);
+ if(n<2){fact.innerHTML='<div class="fb no">اكتبي عدد أكبر من ١.</div>';return;}
+ const f=factorize(n);let m=n;const rows=f.map(p=>{const r=`<div><span class="l">${ar(p)}</span><span>${ar(m)}</span></div>`;m=m/p;return r;});rows.push(`<div><span class="l"></span><span>١</span></div>`);
+ fact.innerHTML=`<div class="lad">${rows.join('')}</div><p class="center big">${ar(n)} = ${ar(f.join(' × '))}</p><p class="center">${f.length==1?'العدد ده أولي.':'بالأُس: '+expForm(f)}</p>`;});
+
+const Q=[
+ {lv:'سهل',q:'أي عدد من الأعداد دي أولي؟',a:'١١',w:['٩','١٥','٢١'],e:'١١ مبيتقسمش إلا على ١ و١١. أما ٩ فبتتقسم على ٣، و١٥ على ٣ و٥، و٢١ على ٣ و٧.'},
+ {lv:'سهل',q:'أي عدد من الأعداد دي غير أولي؟',a:'٨',w:['٢','٣','٥'],e:'٨ = ٢ × ٤ فليه عوامل تانية. أما ٢ و٣ و٥ فأولية.'},
+ {lv:'سهل',q:'العدد ١ هو:',a:'لا أولي ولا غير أولي',w:['عدد أولي','عدد غير أولي'],e:'العدد ١ ليه عامل واحد بس، فمش بيتحسب أولي ولا غير أولي.'},
+ {lv:'متوسط',q:'حللي العدد ٦ إلى عوامله الأولية:',a:'٢ × ٣',w:['١ × ٦','٣ × ٣','٢ × ٢ × ٢'],e:'٢ × ٣ = ٦ والاتنين أولية. ١ مش أولي، و٦ نفسه مش أولي.'},
+ {lv:'متوسط',q:'حللي العدد ١٨ إلى عوامله الأولية:',a:'٢ × ٣ × ٣',w:['٢ × ٩','٣ × ٦','٢ × ٢ × ٣'],e:'١٨ = ٢ × ٩ و٩ = ٣ × ٣، يبقى ١٨ = ٢ × ٣ × ٣. أما ٩ و٦ فمش أولية، و٢ × ٢ × ٣ = ١٢.'},
+ {lv:'متوسط',q:'العوامل الأولية للعدد ٢٠ هي:',a:'٢ × ٢ × ٥',w:['٤ × ٥','٢ × ١٠','٢ × ٥ × ٥'],e:'٢٠ = ٤ × ٥ و٤ = ٢ × ٢، يبقى ٢٠ = ٢ × ٢ × ٥. ٤ و١٠ مش أولية، و٢ × ٥ × ٥ = ٥٠.'},
+ {lv:'صعب',q:'اكتبي ٣٦ بالأُس: ٣٦ = ؟',a:'٢² × ٣²',w:['٢³ × ٣','٢ × ٣²','٢² × ٣'],e:'٣٦ = ٢ × ٢ × ٣ × ٣ = ٢² × ٣². الاختيارات التانية بتدي ٢٤ و١٨ و١٢.'},
+ {lv:'صعب',q:'أي تحليل صحيح للعدد ٤٥ إلى عوامل أولية؟',a:'٣ × ٣ × ٥',w:['٣ × ١٥','٥ × ٩','٢ × ٣ × ٥'],e:'٤٥ = ٩ × ٥ و٩ = ٣ × ٣، يبقى ٣ × ٣ × ٥. ١٥ و٩ مش أولية، و٢ × ٣ × ٥ = ٣٠.'},
+ {lv:'صعب',q:'ما العدد الذي تحليله ٢ × ٢ × ٣ × ٥؟',a:'٦٠',w:['٣٠','٤٠','٩٠'],e:'٢ × ٢ = ٤، ثم ٤ × ٣ = ١٢، ثم ١٢ × ٥ = ٦٠.'},
+ {lv:'صعب',q:'كام عامل أولي مختلف في العدد ٣٠؟',a:'٣',w:['٢','٤','٦'],e:'٣٠ = ٢ × ٣ × ٥ والعوامل الأولية المختلفة هي ٢ و٣ و٥، يعني ٣.'}
+];
+
+let qi=0,score=0,done=0;
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const best=()=>{try{return +(localStorage.getItem('m6_best2')||0)}catch(e){return 0}};
+function setBar(){document.getElementById('pb').style.width=(qi/Q.length*100)+'%';document.getElementById('pc').innerHTML=star(true)+ar(best());}
+function show(){
+ setBar();
+ const box=document.getElementById('qbox');
+ if(qi>=Q.length){
+  const n=score>=8?3:score>=6?2:1;
+  if(score>best()){try{localStorage.setItem('m6_best2',score)}catch(e){}}
+  setBar();
+  box.innerHTML=`<div class="say">${guide(score>=6?'cheer':'happy')}<div class="bub">${score>=8?'برافو! شاطرة جدًا!':score>=6?'حلو أوي! كرري مرة كمان وهتبقي ممتازة.':'مفيش مشكلة، ارجعي للحيل فوق وجربي تاني، هتتحسني.'}</div></div><div class="starsvg">${[1,2,3].map(i=>star(i<=n)).join('')}</div><p class="center big">جبتي ${ar(score)} من ${ar(Q.length)}</p><p class="center"><button onclick="qi=0;score=0;show()">ابدئي من جديد</button></p>`;
+  return;}
+ const q=Q[qi];const opts=shuffle([q.a,...q.w]);
+ box.innerHTML=`<small>سؤال ${ar(qi+1)} من ${ar(Q.length)} · المستوى: <b class="lvl l${Q[qi].lv=='سهل'?1:Q[qi].lv=='متوسط'?2:3}">${Q[qi].lv}</b></small><div class="say">${guide('think')}<div class="bub big" style="font-size:21px">${q.q}</div></div><div class="opts">${opts.map(o=>`<button>${o}</button>`).join('')}</div><div id="fb"></div>`;
+ box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+  if(done)return;done=1;
+  const ok=b.textContent===q.a;
+  box.querySelectorAll('.opts button').forEach(x=>{if(x.textContent===q.a)x.classList.add('right');});
+  if(!ok)b.classList.add('wrong');else score++;
+  document.getElementById('fb').innerHTML=`<div class="fbrow">${guide(ok?'cheer':'sad')}<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح! برافو!':'قربتي، حاولي تاني في اللي جاي.'}</b><br>${q.e}</div></div><p class="center"><button class="alt" id="nx">${qi==Q.length-1?'شوفي نتيجتك':'السؤال اللي بعده'}</button></p>`;
+  document.getElementById('nx').onclick=()=>{qi++;done=0;show();};
+ });
+}
+show();
+</script>
+</body>
+</html>
