@@ -1,5 +1,5 @@
-const C='math-sara-v2';
-const F=['./','./index.html','./manifest.json','./4-icon-192.png','./lesson1/index.html','./lesson2/index.html','./lesson3/index.html','./lesson1/8-poster.jpg','./lesson2/11-poster.jpg'];
+const C='math-sara-v3';
+const F=['./','./index.html','./manifest.json','./4-icon-192.png','./lesson1/index.html','./lesson2/index.html','./lesson3/index.html','./lesson4/index.html','./engine.js','./lesson1/8-poster.jpg','./lesson2/11-poster.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
