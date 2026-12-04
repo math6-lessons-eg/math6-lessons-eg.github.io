@@ -127,8 +127,31 @@ small{color:#6b6490}
   <p class="center big" dir="ltr">20 + 30 = 10 × (2 + 3) = 50</p>
 </section>
 
+<section>
+  <h2>٦ · من الكتاب: طريقة الدواير، وأعداد أولية فيما بينها</h2>
+  <div class="say" id="s5"></div>
+  <p>طريقة تانية للع.م.أ: نحلل العددين، ونحط العوامل المشتركة في الجزء اللي الدايرتين بيتقاطعوا فيه:</p>
+  <svg viewBox="0 0 320 190" style="display:block;margin:6px auto;max-width:100%;height:auto" width="320" height="190">
+    <circle cx="118" cy="100" r="66" fill="#e6dcff" stroke="#2b2350" stroke-width="3"/>
+    <circle cx="202" cy="100" r="66" fill="#d4f0ff" fill-opacity="0.7" stroke="#2b2350" stroke-width="3"/>
+    <text x="66" y="30" font-size="20" fill="#2b2350">١٢</text>
+    <text x="238" y="30" font-size="20" fill="#2b2350">١٨</text>
+    <text x="74" y="110" font-size="26" fill="#2b2350">٢</text>
+    <text x="136" y="110" font-size="26" fill="#2b2350">٢</text>
+    <text x="166" y="110" font-size="26" fill="#2b2350">٣</text>
+    <text x="232" y="110" font-size="26" fill="#2b2350">٣</text>
+  </svg>
+  <p>اللي في النص مشترك بين الاتنين: ٢ و٣، يبقى:</p>
+  <p class="center big">ع.م.أ (١٢، ١٨) = ٢ × ٣ = ٦</p>
+  <p>ولو ضربنا العوامل كلها (المشترك × الباقي) نطلع المضاعف المشترك الأصغر:</p>
+  <p class="center big">م.م.أ (١٢، ١٨) = ٢ × ٣ × ٢ × ٣ = ٣٦</p>
+  <div class="ok">ولو مفيش عامل مشترك غير ١، زي ٤ و٩، بنقول عليهم <b>أولية فيما بينها</b>: ع.م.أ = ١، و م.م.أ = ٤ × ٩ = ٣٦.</div>
+  <p><b>مثال من الحياة:</b> عندنا ١٢ كيس مكرونة و٨ علب جبنة، وعايزين نوزعهم على أكياس كل كيس فيه نفس الحاجة من النوعين. ع.م.أ (١٢، ٨) = ٤، يبقى نعمل ٤ أكياس، كل كيس فيه ٣ أكياس مكرونة و٢ علبة جبنة:</p>
+  <p class="center big" dir="ltr">12 + 8 = 4 × (3 + 2)</p>
+</section>
+
 <section id="quiz">
-  <h2>٦ · وقت التمرين</h2>
+  <h2>٧ · وقت التمرين</h2>
   <div id="qbox"></div>
 </section>
 </main>
@@ -190,6 +213,7 @@ say('s1','happy','العوامل هي الأعداد اللي بتدخل في ا
 say('s2','think','جربي أعداد كتير وشوفي إيه العوامل المشتركة.');
 say('s3','happy','التحليل بيوفر عليكي كتابة كل العوامل.');
 say('s4','cheer','حيلتين بيخلصوا كتير من المسائل!');
+say('s5','think','الدواير بتوريكي المشترك بسرعة.');
 document.getElementById('f12').innerHTML=facs(12).map(n=>`<span class="chip p">${ar(n)}</span>`).join('');
 const nf=document.getElementById('nf'),nfo=document.getElementById('nfo');
 nf.addEventListener('input',()=>{const v=en(nf.value);if(!v){nfo.innerHTML='';return;}const n=+v.slice(0,4);if(n<1){nfo.innerHTML='';return;}
