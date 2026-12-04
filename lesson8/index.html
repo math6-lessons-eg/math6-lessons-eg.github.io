@@ -109,12 +109,21 @@ small{color:#6b6490}
   <p class="center big">٤/٨ ، ٦/٨ ، ١/٨</p>
   <p>الترتيب من الأصغر للأكبر: <b>١/٨ ثم ١/٢ ثم ٣/٤</b></p>
 </section>
+<section>
+  <h2>٥ · من الكتاب: الترتيب والكسور العشرية</h2>
+  <div class="say" id="s5"></div>
+  <p>الترتيب <b>تصاعدي</b> يعني من الأصغر للأكبر، و<b>تنازلي</b> يعني من الأكبر للأصغر.</p>
+  <p>مثال من الكتاب: رتبي الأعداد دي تصاعديًا: −٢ و−٠٫٥ و٠ و١٫٥.</p>
+  <p class="center big">الترتيب: −٢ ثم −٠٫٥ ثم ٠ ثم ١٫٥</p>
+  <p>ولو الكسور والأعداد العشرية مع بعض، نحوّل الكل لصورة واحدة (كسور بمقام واحد، أو أعداد عشرية) وبعدين نرتب.</p>
+</section>
+
 <section id="quiz">
-  <h2>٥ · وقت التمرين</h2>
+  <h2>٦ · وقت التمرين</h2>
   <div id="qbox"></div>
 </section>
 <section id="quiz2" class="minis">
-  <h2>٦ · أسئلة على نمط الوزارة</h2>
+  <h2>٧ · أسئلة على نمط الوزارة</h2>
   <p><small>نفس شكل أسئلة الامتحان: اختاري، أكملي، صح وخطأ، ومسألة. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
   <div id="qbox2"></div>
 </section>
@@ -126,6 +135,7 @@ say('s1','happy','نفس المقام؟ قارني البسط.');
 say('s2','think','مقامات مختلفة؟ وحّديها الأول.');
 say('s3','happy','جربي أي كسرين.');
 say('s4','cheer','وحّدي المقامات ورتبي البسوط.');
+say('s5','think','تصاعدي من الأصغر، تنازلي من الأكبر.');
 const ga=document.getElementById('ga'),gb=document.getElementById('gb'),gres=document.getElementById('gres');
 const sg=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d));
 const pf=v=>{const m=sg(v).replace(/\s/g,'').match(/^(\d+)\/(\d+)$/);return m?[+m[1],+m[2]]:null;};
