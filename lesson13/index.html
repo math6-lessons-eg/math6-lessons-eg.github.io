@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · المقادير الجبرية المتكافئة</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.eq{display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.box{border-radius:18px;padding:12px 14px;flex:1;min-width:130px;text-align:center}
+.ok{background:#dcf7ea;border:3px solid var(--g)}
+.no{background:#ffe3e3;border:3px solid var(--r)}
+.rules{display:grid;gap:12px}
+.rule{border-radius:20px;padding:12px 14px;color:#2b2350;border:3px solid #0000001a}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+button.alt{background:#ffd23f;color:#2b2350;box-shadow:0 5px 0 #c9a227}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.hero .em{width:100px;height:100px;border-radius:50%;background:#ffd23f;color:#6c4bd8;font-weight:800;line-height:96px;margin:0 auto 6px}
+.center{text-align:center}
+small{color:#6b6490}
+.lvl{border-radius:10px;padding:1px 10px;color:#fff;font-size:16px}.l1{background:#1fa971}.l2{background:#f59f00}.l3{background:#e5484d}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350;transform:rotate(0)}
+.hero .bub{color:#2b2350}
+.sv{display:block;margin:6px auto;max-width:100%}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700}
+.term{border-radius:16px;border:3px solid #2b2350;padding:6px 14px;margin:4px;font-size:24px;font-weight:800;background:#f2eeff;display:inline-block}
+.term .hot{border-bottom:4px solid var(--r)}
+.chip{display:inline-flex;min-width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;font-weight:800;font-size:24px;border:3px solid #2b2350;padding:0 10px;margin:3px}
+.chip.p{background:#bff0d8}
+.chip.c{cursor:pointer;background:#f2eeff}
+.chip.sel{background:#ffd23f}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say" id="s0"></div>
+  <span class="tag">الوحدة ٣ · الدرس ٧</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">المقادير الجبرية المتكافئة</h1>
+  <p>هنعرف إزاي نتأكد إن مقدارين بيساووا بعض مهما كانت قيمة المتغير.</p>
+</section>
+<section>
+  <h2>شاهدي الفيديو</h2>
+  <video id="vid" controls playsinline preload="metadata" style="width:100%;border-radius:18px;background:#000;border:3px solid #2b2350"><source src="1-13-new13.mp4" type="video/mp4"></video>
+  <p><small>شوفي الفيديو الأول، وبعدها راجعي الملخص، وبعدين جاوبي على الأسئلة.</small></p>
+</section>
+<section>
+  <h2>ملخص: ١ · يعني إيه متكافئ؟</h2>
+  <div class="say" id="s1"></div>
+  <p>مقداران <b>متكافئان</b> يعني ليهم <b>نفس القيمة مهما كانت قيمة المتغير</b>. لو عوضنا بأي عدد في الاتنين، يطلعوا نفس الناتج.</p>
+  <p>مش كفاية نجرب قيمة واحدة: لازم نجرب <b>قيمتين مختلفتين على الأقل</b> عشان نتأكد.</p>
+</section>
+<section>
+  <h2>٢ · مثال: متكافئان</h2>
+  <div class="say" id="s2"></div>
+  <p class="center big"><span class="ltr">2(x + 3)</span> و <span class="ltr">2x + 6</span></p>
+  <p>عند <span class="ltr">x = 1</span>: الأول <span class="ltr">2 × 4 = 8</span> والتاني <span class="ltr">2 + 6 = 8</span> (متساويين)</p>
+  <p>عند <span class="ltr">x = 2</span>: الأول <span class="ltr">2 × 5 = 10</span> والتاني <span class="ltr">4 + 6 = 10</span> (متساويين)</p>
+  <p><b>يبقى متكافئان!</b></p>
+</section>
+<section>
+  <h2>٣ · السر: خاصية التوزيع</h2>
+  <div class="say" id="s3"></div>
+  <p>أي عدد في قوس جمع بيتوزع على اللي جوه القوس:</p>
+  <p class="center big"><span class="ltr">2(x + 3) = 2x + 6</span></p>
+  <p class="center big"><span class="ltr">3(x + 5) = 3x + 15</span></p>
+  <p>عشان كده هم نفس المقدار مكتوب بطريقة تانية.</p>
+</section>
+<section>
+  <h2>٤ · مثال: مش متكافئين</h2>
+  <div class="say" id="s4"></div>
+  <p class="center big"><span class="ltr">x + x</span> و <span class="ltr">x²</span></p>
+  <p>عند <span class="ltr">x = 3</span>: الأول <span class="ltr">3 + 3 = 6</span> والتاني <span class="ltr">3² = 9</span> (مختلفين)</p>
+  <p><b>قيمة واحدة مختلفة تكفي</b> عشان نقول مش متكافئين!</p>
+</section>
+<section>
+  <h2>٥ · جرّبي بنفسك: مختبر التكافؤ</h2>
+  <div class="say" id="s5"></div>
+  <p>اختاري مقدارين واكتبي قيمة <span class="ltr">x</span> وأنا أحسبهم:</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <select id="ea" style="flex:1;font-size:20px;padding:10px;border-radius:14px;border:3px solid var(--p);font-family:inherit;direction:ltr;text-align:center"><option value="1">2(x + 3)</option><option value="2">2x + 6</option><option value="3">x + x</option><option value="4">x²</option><option value="5">3(x + 5)</option><option value="6">3x + 15</option></select>
+    <select id="eb" style="flex:1;font-size:20px;padding:10px;border-radius:14px;border:3px solid var(--p);font-family:inherit;direction:ltr;text-align:center"><option value="2">2x + 6</option><option value="1">2(x + 3)</option><option value="3">x + x</option><option value="4">x²</option><option value="5">3(x + 5)</option><option value="6">3x + 15</option></select>
+  </div>
+  <input type="text" id="ga" inputmode="decimal" placeholder="قيمة x" autocomplete="off" style="margin-top:10px">
+  <div id="gres"></div>
+</section>
+<section>
+  <h2>٦ · لعبة: متكافئ ولا لأ؟</h2>
+  <div class="say" id="s6"></div>
+  <p id="mph"></p>
+  <p class="center" id="mrow"></p>
+  <div id="mres"></div>
+</section>
+
+<p class="center"><small>خدي وقتك، ومتحلّيش كل الأسئلة مرة واحدة. لو غلطتي في سؤال، ده مش مشكلة: الشرح اللي بعده هو اللي بيعلمك. كل محاولة بتخليكي أقوى.</small></p>
+<section id="quiz">
+  <h2>٧ · وقت التمرين</h2>
+  <div id="qbox"></div>
+</section>
+<section id="quiz2" class="minis">
+  <h2>٨ · أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان: اختاري، أكملي، صح وخطأ، ومسألة. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+</main>
+<script src="../engine.js"></script>
+<script>
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنعرف يعني إيه مقادير متكافئة، وهنلعب لعبة التأكد بالتعويض.');
+say('s1','happy','متكافئان يعني نفس القيمة لأي قيمة للمتغير.');
+say('s2','happy','جربنا قيمتين وطلعوا زي بعض في كل مرة.');
+say('s3','think','خاصية التوزيع: العدد بيتوزع على اللي جوه القوس.');
+say('s4','think','قيمة واحدة مختلفة تكفي عشان نقول مش متكافئين. ذكية يا ساره!');
+say('s5','happy','جربي أي مقدارين وأي قيمة.');
+say('s6','cheer','متكافئ ولا لأ؟ فكري وعوّضي قبل ما تجاوبي!');
+
+const sg=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/٫/g,'.');
+const ea=document.getElementById('ea'),eb=document.getElementById('eb'),ga=document.getElementById('ga'),gres=document.getElementById('gres');
+const EX={1:['2(x + 3)',x=>2*(x+3)],2:['2x + 6',x=>2*x+6],3:['x + x',x=>x+x],4:['x²',x=>x*x],5:['3(x + 5)',x=>3*(x+5)],6:['3x + 15',x=>3*x+15]};
+function gupd(){
+ const x=parseFloat(sg(ga.value));
+ if(isNaN(x)||Math.abs(x)>1000){gres.innerHTML='<p><small>اكتبي قيمة x الأول.</small></p>';return;}
+ const A=EX[ea.value],B=EX[eb.value],va=Math.round(A[1](x)*100)/100,vb=Math.round(B[1](x)*100)/100;
+ const same=va===vb;
+ gres.innerHTML=`<p>عندما <span class="ltr">x = ${sg(ga.value)}</span>:</p>
+ <p><span class="ltr">${A[0]}</span> = <b>${ar(va)}</b> ، <span class="ltr">${B[0]}</span> = <b>${ar(vb)}</b></p>
+ <p class="center big">${same?'طلعوا نفس الناتج':'طلعوا مختلفين'}</p>
+ <p><small>${same?'لو طلعوا نفس الناتج في قيمتين مختلفتين على الأقل، هم متكافئان.':'يبقى أكيد مش متكافئين!'}</small></p>`;
+}
+ga.addEventListener('input',gupd);ea.addEventListener('change',gupd);eb.addEventListener('change',gupd);
+
+const RND=[
+ {ph:['2(x + 3)','2x + 6'],a:1,e:'بخاصية التوزيع هم نفس المقدار، وبالتعويض بيطلعوا متساويين دايمًا.'},
+ {ph:['x + x','x²'],a:0,e:'عند x = 3 : الأول ٦ والتاني ٩. يبقى مش متكافئين.'},
+ {ph:['3(x + 5)','3x + 15'],a:1,e:'بالتوزيع: 3x + 15. متكافئان.'},
+ {ph:['4x','4 + x'],a:0,e:'عند x = 2 : الأول ٨ والتاني ٦. مش متكافئين.'}
+];
+let ri=0;
+const mph=document.getElementById('mph'),mrow=document.getElementById('mrow'),mres=document.getElementById('mres');
+function drawR(){
+ const r=RND[ri];
+ mph.innerHTML='هل المقداران <b><span class="ltr">'+r.ph[0]+'</span> و <span class="ltr">'+r.ph[1]+'</span></b> متكافئان؟';
+ mres.innerHTML='';mrow.innerHTML='';
+ [['متكافئان',1],['مش متكافئين',0]].forEach(o=>{
+  const b=document.createElement('button');b.className='chip c';b.style.minWidth='140px';b.style.height='60px';b.style.fontSize='22px';b.textContent=o[0];
+  b.onclick=()=>{if(o[1]===r.a){mres.innerHTML='<p class="fb ok"><b>برافو يا ساره!</b> '+r.e+'</p>';
+    if(ri<RND.length-1){ri++;setTimeout(drawR,1400);}else mrow.innerHTML='<p class="center big">خلصتي اللعبة! شاطرة جدًا.</p>';}
+   else mres.innerHTML='<p class="fb no">مش كده. عوّضي بعدد وشوفي الناتجين. جربي تاني!</p>';};
+  mrow.appendChild(b);});
+}
+drawR();
+
+const Q=[
+ {lv:'سهل',t:'mc',q:'المقداران المتكافئان هما اللي ليهم:',a:'نفس القيمة لأي قيمة للمتغير',w:['نفس الشكل','نفس القيمة عند x = 0 بس','نفس عدد الحدود'],e:'التكافؤ يعني التساوي مهما كانت قيمة المتغير.'},
+ {lv:'سهل',t:'tf',q:'يكفي تجربة قيمة واحدة للتأكد إن مقدارين متكافئين.',a:false,e:'لازم نجرب قيمتين مختلفتين على الأقل.'},
+ {lv:'سهل',t:'mc',q:'بخاصية التوزيع: 2(x + 3) =',a:'2x + 6',w:['2x + 3','x + 6','5x'],e:'الـ ٢ بتوزع على x وعلى ٣.'},
+ {lv:'سهل',t:'tf',q:'3(x + 5) و 3x + 15 متكافئان.',a:true,e:'بالتوزيع: 3 × x + 3 × 5 = 3x + 15.'},
+ {lv:'متوسط',t:'mc',q:'عند x = 3 ، قيمة x + x وقيمة x² هي:',a:'6 و 9',w:['9 و 9','6 و 6','3 و 9'],e:'x + x = ٦ و x² = ٩. مختلفين!'},
+ {lv:'متوسط',t:'tf',q:'x + x و x² متكافئان.',a:false,e:'عند x = 3 يطلعوا ٦ و ٩. قيمة واحدة مختلفة تكفي.'},
+ {lv:'متوسط',t:'mc',q:'قيمة واحدة تخلي المقدارين مختلفين تكفي عشان نقول:',a:'مش متكافئين',w:['متكافئين','نحتاج نجرب تاني','مش ممكن نعرف'],e:'لو اتنين متكافئين مستحيل يختلفوا عند أي قيمة.'},
+ {lv:'متوسط',t:'mc',q:'أي زوج متكافئ؟',a:'4(x + 1) و 4x + 4',w:['x + x و x²','4x و 4 + x','2x و x²'],e:'بالتوزيع: 4(x + 1) = 4x + 4.'},
+ {lv:'صعب',t:'mc',q:'للتأكد إن 2(x + 3) و 2x + 6 متكافئين، نعوض بـ:',a:'قيمتين مختلفتين على الأقل',w:['قيمة واحدة بس','x = 0 بس','مفيش داعي للتعويض'],e:'قيمة واحدة ممكن تصادف تساوي. بنتأكد بقيمتين مختلفتين على الأقل.'},
+ {lv:'صعب',t:'mc',q:'عند x = 2 ، هل 5x − 3 و 3x + 1 متكافئان؟',a:'لا، لأن x = 3 مثلًا بيدي 12 و 10',w:['أيوه، لأنهم عند x = 2 متساويين','مش ممكن نعرف أبدًا','أيوه، لأن فيهم x'],e:'عند x = 2 الاتنين ٧ (صدفة!)، لكن عند x = 3 : ١٢ و ١٠. يبقى مش متكافئين. عشان كده قيمة واحدة مش كفاية.'}
+];
+const QM=[
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'المقدار المكافئ لـ 5(x + 2) هو ......',a:'5x + 10',w:['5x + 2','x + 10','7x'],e:'بالتوزيع: ٥ × x + ٥ × ٢.'},
+ {t:'tf',h:'ضعي علامة (صح) أو (خطأ):',q:'المقداران x + x و 2x متكافئان.',a:true,e:'x + x = 2x لأي قيمة: جمع الحدود المتشابهة.'},
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'عند x = 4 ، قيمة x² تساوي ......',a:'16',w:['8','4','44'],e:'4² = ٤ × ٤ = ١٦.'},
+ {t:'num',h:'أكملي:',q:'عند x = 2 ، قيمة المقدار 3x + 15 تساوي ....... (اكتبي الرقم)',a:'21',e:'٣ × ٢ + ١٥ = ٦ + ١٥ = ٢١.'},
+ {t:'tf',h:'ضعي علامة (صح) أو (خطأ):',q:'لو مقداران اتساووا عند قيمة واحدة بس، يبقى متكافئين.',a:false,e:'ممكن يتساووا صدفة. لازم نجرب قيمتين مختلفتين على الأقل.'},
+ {t:'mc',h:'مسألة:',q:'علبة فيها x قلم، ومعينا علبتين. المقدار المكافئ لعدد الأقلام x + x هو ......',a:'2x',w:['x²','x + 2','2 + x'],e:'x + x = 2x (حدود متشابهة).'}
+];
+quiz('qbox',Q,{key:'m6_best13',label:'13',main:true});
+quiz('qbox2',QM,{key:'m6_bestm13',label:'13م'});
+</script>
+</body></html>
