@@ -78,7 +78,7 @@ small{color:#6b6490}
 </section>
 <section>
   <h2>شاهدي الفيديو</h2>
-  <video id="vid" controls playsinline preload="metadata" poster="2-poster.jpg" style="width:100%;border-radius:18px;background:#000;border:3px solid #2b2350"><source src="1-lesson3b.mp4" type="video/mp4"></video>
+  <video id="vid" controls playsinline preload="metadata" poster="2-poster.jpg" style="width:100%;border-radius:18px;background:#000;border:3px solid #2b2350"><source src="4-new3.mp4" type="video/mp4"></video>
   <p><small>شوفي الفيديو الأول، وبعدها راجعي الملخص، وبعدين جاوبي على الأسئلة.</small></p>
 </section>
 <section>
@@ -150,6 +150,7 @@ small{color:#6b6490}
   <p class="center big" dir="ltr">12 + 8 = 4 × (3 + 2)</p>
 </section>
 
+<p class="center"><small>خدي وقتك، ومتحلّيش كل الأسئلة مرة واحدة. لو غلطتي في سؤال، ده مش مشكلة: الشرح اللي بعده هو اللي بيعلمك. كل محاولة بتخليكي أقوى.</small></p>
 <section id="quiz">
   <h2>٧ · وقت التمرين</h2>
   <div id="qbox"></div>
@@ -208,12 +209,12 @@ const sup='⁰¹²³⁴⁵⁶⁷⁸⁹';const supn=k=>String(k).split('').map(d=
 function expForm(f){const c={};f.forEach(p=>c[p]=(c[p]||0)+1);return Object.keys(c).map(p=>ar(p)+(c[p]>1?supn(c[p]):'')).join(' × ');}
 function facs(n){const r=[];for(let i=1;i<=n;i++)if(n%i==0)r.push(i);return r;}
 function gcd(a,b){while(b){[a,b]=[b,a%b];}return a;}
-say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنلاقي أكبر عدد بيقسم عددين مع بعض.');
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنلاقي أكبر عدد بيقسم عددين مع بعض. ركزي معايا، كل خطوة بسيطة لوحدها.');
 say('s1','happy','العوامل هي الأعداد اللي بتدخل في العدد بالظبط.');
 say('s2','think','جربي أعداد كتير وشوفي إيه العوامل المشتركة.');
 say('s3','happy','التحليل بيوفر عليكي كتابة كل العوامل.');
 say('s4','cheer','حيلتين بيخلصوا كتير من المسائل!');
-say('s5','think','الدواير بتوريكي المشترك بسرعة.');
+say('s5','think','الدواير بتوريكي المشترك بسرعة. تمام يا ساره، إيدك بقت أقوى.');
 document.getElementById('f12').innerHTML=facs(12).map(n=>`<span class="chip p">${ar(n)}</span>`).join('');
 const nf=document.getElementById('nf'),nfo=document.getElementById('nfo');
 nf.addEventListener('input',()=>{const v=en(nf.value);if(!v){nfo.innerHTML='';return;}const n=+v.slice(0,4);if(n<1){nfo.innerHTML='';return;}
