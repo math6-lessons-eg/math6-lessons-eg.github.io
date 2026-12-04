@@ -116,7 +116,7 @@ function quiz(boxId,Q,opt){
  show();
 }
 
-(function(){const RX=/[+−][٠-٩]+(?:[\/.][٠-٩]+)?/g;
+(function(){const RX=/[+−]?[٠-٩]+\/[٠-٩]+|[+−][٠-٩]+(?:\.[٠-٩]+)?/g;
 function fixNode(n){if(n.nodeType==3){const v=n.nodeValue;if(RX.test(v)){RX.lastIndex=0;const nv=v.replace(/\u2066|\u2069/g,'').replace(RX,m=>'\u2066'+m+'\u2069');if(nv!==v)n.nodeValue=nv;}RX.lastIndex=0;}else if(n.nodeType==1&&!/^(SCRIPT|STYLE|INPUT)$/.test(n.tagName)){n.childNodes.forEach(fixNode);}}
 function start(){fixNode(document.body);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(fixNode))).observe(document.body,{childList:true,subtree:true});}
 if(document.readyState!='loading')start();else document.addEventListener('DOMContentLoaded',start);})();
