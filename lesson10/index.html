@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · تكوين التعبيرات الرياضية وتحليلها</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.eq{display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.box{border-radius:18px;padding:12px 14px;flex:1;min-width:130px;text-align:center}
+.ok{background:#dcf7ea;border:3px solid var(--g)}
+.no{background:#ffe3e3;border:3px solid var(--r)}
+.rules{display:grid;gap:12px}
+.rule{border-radius:20px;padding:12px 14px;color:#2b2350;border:3px solid #0000001a}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+button.alt{background:#ffd23f;color:#2b2350;box-shadow:0 5px 0 #c9a227}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.hero .em{width:100px;height:100px;border-radius:50%;background:#ffd23f;color:#6c4bd8;font-weight:800;line-height:96px;margin:0 auto 6px}
+.center{text-align:center}
+small{color:#6b6490}
+.lvl{border-radius:10px;padding:1px 10px;color:#fff;font-size:16px}.l1{background:#1fa971}.l2{background:#f59f00}.l3{background:#e5484d}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350;transform:rotate(0)}
+.hero .bub{color:#2b2350}
+.sv{display:block;margin:6px auto;max-width:100%}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700}
+.term{border-radius:16px;border:3px solid #2b2350;padding:6px 14px;margin:4px;font-size:24px;font-weight:800;background:#f2eeff;display:inline-block}
+.term .hot{border-bottom:4px solid var(--r)}
+.chip{display:inline-flex;min-width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;font-weight:800;font-size:24px;border:3px solid #2b2350;padding:0 10px;margin:3px}
+.chip.p{background:#bff0d8}
+.chip.c{cursor:pointer;background:#f2eeff}
+.chip.sel{background:#ffd23f}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say" id="s0"></div>
+  <span class="tag">الوحدة ٣ · الدرسان ١ و٢</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">تكوين التعبيرات الرياضية وتحليلها</h1>
+  <p>هنعرف يعني إيه مقدار جبري، وإزاي نقسمه لأجزاء: حدود ومعاملات وثوابت.</p>
+</section>
+<section>
+  <h2>شاهدي الفيديو</h2>
+  <video id="vid" controls playsinline preload="metadata" style="width:100%;border-radius:18px;background:#000;border:3px solid #2b2350"><source src="1-10-new10.mp4" type="video/mp4"></video>
+  <p><small>شوفي الفيديو الأول، وبعدها راجعي الملخص، وبعدين جاوبي على الأسئلة.</small></p>
+</section>
+<section>
+  <h2>ملخص: ١ · المقدار العددي والمقدار الجبري</h2>
+  <div class="say" id="s1"></div>
+  <p><b>المقدار العددي</b> فيه أرقام وعمليات بس، زي:</p>
+  <p class="center big"><span class="ltr">2 + 6 × 3</span></p>
+  <p><b>المقدار الجبري</b> فيه أرقام وعمليات <b>وحرف</b> اسمه المتغير، زي:</p>
+  <p class="center big"><span class="ltr">5x + 3x − 1</span></p>
+  <p>المتغير حرف بيمثل عدد مش ثابت، بيتغير من مرة لمرة.</p>
+</section>
+<section>
+  <h2>٢ · الثابت والمتغير</h2>
+  <div class="say" id="s2"></div>
+  <p>رائد الفضاء بيطول حوالي <span class="ltr">0.05</span> متر وهو في الفضاء. لو طوله على الأرض اسمه <span class="ltr">e</span>، يبقى طوله في الفضاء:</p>
+  <p class="center big"><span class="ltr">e + 0.05</span></p>
+  <p><span class="ltr">0.05</span> قيمة <b>ثابتة</b> مش بتتغير، لكن <span class="ltr">e</span> <b>متغير</b> بيتغير من رائد لرائد.</p>
+</section>
+<section>
+  <h2>٣ · تحليل المقدار: الحدود</h2>
+  <div class="say" id="s3"></div>
+  <p>نحلل المقدار يعني نقسمه لأجزاء. الأجزاء اللي بتتجمع أو بتتطرح اسمها <b>الحدود</b>:</p>
+  <p class="center"><span class="term"><span class="ltr">5x</span></span><span class="term"><span class="ltr">3x</span></span><span class="term"><span class="ltr">−1</span></span></p>
+  <p>المقدار <span class="ltr">5x + 3x − 1</span> فيه <b>٣ حدود</b>.</p>
+  <p>وخدي بالك: المقدار <b>مفيهوش علامة يساوي</b>. لو لقيتِ علامة = يبقى ده معادلة، وهناخدها في الوحدة الجاية.</p>
+</section>
+<section>
+  <h2>٤ · الحدود المتشابهة والثابت والمعامل</h2>
+  <div class="say" id="s4"></div>
+  <p><b>الحدود المتشابهة</b>: اللي ليها نفس المتغير، زي <span class="ltr">5x</span> و<span class="ltr">3x</span>.</p>
+  <p><b>الثابت</b>: حد مفيهوش متغير خالص، زي <span class="ltr">−1</span> في مثالنا.</p>
+  <p><b>المعامل</b>: العدد المضروب في المتغير. في <span class="ltr">5x</span> المعامل هو ٥.</p>
+  <p>ولو شفتي المتغير لوحده من غير عدد جنبه، زي <span class="ltr">x</span>، اعرفي إن معامله <b>١</b>.</p>
+</section>
+<section>
+  <h2>٥ · من الكتاب: مثال صالة الألعاب</h2>
+  <div class="say" id="s5"></div>
+  <p>معاكي عملات بـ ١٠ نقاط وعملات بـ ٢٠ نقطة، ومعاهم ٢٥٠ نقطة إضافية. لو عدد العملات من كل نوع هو <span class="ltr">x</span>، يبقى المقدار:</p>
+  <p class="center big"><span class="ltr">10x + 20x + 250</span></p>
+  <p><span class="ltr">10x</span> و<span class="ltr">20x</span> حدود متشابهة، و<span class="ltr">250</span> هو الثابت.</p>
+</section>
+<section>
+  <h2>٦ · جرّبي بنفسك: حللي المقدار</h2>
+  <div class="say" id="s6"></div>
+  <p>اكتبي مقدار زي <span class="ltr">4x + 7</span> أو <span class="ltr">3x − 2</span> أو <span class="ltr">x + 9</span> وأنا أحللهولك:</p>
+  <input type="text" id="ga" inputmode="text" placeholder="مثال: 4x + 7" autocomplete="off" style="direction:ltr">
+  <div id="gres"></div>
+</section>
+<section>
+  <h2>٧ · لعبة: دوّري على الحدود المتشابهة</h2>
+  <div class="say" id="s7"></div>
+  <p>دوسي على الحدين المتشابهين (نفس المتغير):</p>
+  <p class="center" id="mrow"></p>
+  <div id="mres"></div>
+</section>
+
+<p class="center"><small>خدي وقتك، ومتحلّيش كل الأسئلة مرة واحدة. لو غلطتي في سؤال، ده مش مشكلة: الشرح اللي بعده هو اللي بيعلمك. كل محاولة بتخليكي أقوى.</small></p>
+<section id="quiz">
+  <h2>٨ · وقت التمرين</h2>
+  <div id="qbox"></div>
+</section>
+<section id="quiz2" class="minis">
+  <h2>٩ · أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان: اختاري، أكملي، صح وخطأ، ومسألة. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+</main>
+<script src="../engine.js"></script>
+<script>
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنبدأ وحدة جديدة وجميلة: المقادير الجبرية. متقلقيش، هنمشي خطوة بخطوة وأنا معاكي.');
+say('s1','happy','عددي أرقام بس، جبري فيه حرف.');
+say('s2','think','الثابت مش بيتغير، المتغير بيتغير.');
+say('s3','happy','كل جزء بين الجمع والطرح اسمه حد.');
+say('s4','think','المعامل هو العدد المضروب في المتغير. شاطرة جدًا يا ساره، التحليل بقى سهل!');
+say('s5','happy','مثال حقيقي من الكتاب.');
+say('s6','happy','جربي أي مقدار يجي في بالك.');
+say('s7','cheer','نفس المتغير يعني متشابهين. يلا بينا!');
+
+const sg=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d));
+const ga=document.getElementById('ga'),gres=document.getElementById('gres');
+function gupd(){
+ const v=sg(ga.value).replace(/\s/g,'').replace(/−/g,'-');
+ const m=v.match(/^(\d*)x(?:([+-])(\d+))?$/);
+ if(!m){gres.innerHTML='<p><small>اكتبي المقدار بالشكل <span class="ltr">4x + 7</span> ، يعني عدد وبعده x وبعدين عدد ثابت.</small></p>';return;}
+ const coef=m[1]===''?1:+m[1];
+ const sign=m[2]||'+',cons=m[3]?(m[2]==='-'?-1:+m[3]):0;
+ const nc=m[3]?2:1;
+ gres.innerHTML=`<p class="center big"><span class="ltr">${m[1]===''?'':m[1]}x${m[3]?' '+sign+' '+m[3]:''}</span></p>
+ <p>عدد الحدود: <b>${ar(nc)}</b></p>
+ <p>المعامل: <b>${ar(coef)}</b> (العدد المضروب في <span class="ltr">x</span>)</p>
+ ${m[3]?`<p>الثابت: <b>${cons<0?'−'+ar(-cons):ar(cons)}</b> (حد مفيهوش متغير)</p>`:'<p>مفيش حد ثابت في المقدار ده.</p>'}
+ <p><small>الحد <span class="ltr">${m[1]===''?'':m[1]}x</span> بيتشابه مع أي حد فيه <span class="ltr">x</span>.</small></p>`;
+}
+ga.addEventListener('input',gupd);
+
+const MCH=[['4x',1],['7x',1],['4y',0],['4',0]];
+const mrow=document.getElementById('mrow'),mres=document.getElementById('mres');
+let msel=[];
+MCH.forEach((c,i)=>{const b=document.createElement('button');b.className='chip c';b.innerHTML=`<span class="ltr">${c[0]}</span>`;b.onclick=()=>{
+ if(b.classList.contains('sel')){b.classList.remove('sel');msel=msel.filter(j=>j!==i);return;}
+ if(msel.length===2)return;
+ b.classList.add('sel');msel.push(i);
+ if(msel.length===2){const[pa,pb]=msel;
+  if(MCH[pa][1]===1&&MCH[pb][1]===1){mres.innerHTML='<p class="fb ok"><b>برافو يا ساره!</b> <span class="ltr">4x</span> و<span class="ltr">7x</span> حدان متشابهان: نفس المتغير.</p>';msel=[];mrow.querySelectorAll('.chip').forEach((x,j)=>{if(MCH[j][1]===1)x.classList.add('sel');else x.classList.remove('sel');});}
+  else{mres.innerHTML='<p class="fb no">مش متشابهين. فكري تاني: لازم نفس المتغير. جربي مرة تانية، إنتي تقدري!</p>';msel=[];setTimeout(()=>mrow.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel')),700);}}
+};mrow.appendChild(b);});
+
+const Q=[
+ {lv:'سهل',t:'mc',q:'أي المقادير الآتية مقدار جبري؟',a:'4x + 7',ltr:1,w:['5 + 3 × 2','12 − 7','8 ÷ 2'],e:'المقدار الجبري فيه متغير (حرف)، زي x هنا. الباقي مقادير عددية: أرقام وعمليات بس.'},
+ {lv:'سهل',t:'tf',q:'المقدار الجبري يحتوي على علامة يساوي.',a:false,e:'المقدار مفيهوش علامة يساوي. لو فيه يساوي يبقى معادلة.'},
+ {lv:'سهل',t:'mc',q:'في المقدار 5x + 3 ، المتغير هو:',a:'x',ltr:1,w:['5','3','+'],e:'المتغير هو الحرف اللي بيمثل عدد بيتغير، وهنا هو x.'},
+ {lv:'سهل',t:'tf',q:'الحدود المتشابهة لها نفس المتغير.',a:true,e:'زي 5x و 3x : نفس المتغير، يبقى متشابهين.'},
+ {lv:'متوسط',t:'mc',q:'عدد الحدود في المقدار 5x + 3x − 1 هو:',a:'3',w:['2','4','5'],e:'الحدود هي الأجزاء اللي بين الجمع والطرح: 5x و 3x و −1 ، يعني ٣ حدود.'},
+ {lv:'متوسط',t:'mc',q:'المعامل في الحد 7x هو:',a:'7',w:['x','0','1'],e:'المعامل هو العدد المضروب في المتغير، وهنا ٧.'},
+ {lv:'متوسط',t:'mc',q:'معامل الحد x هو:',a:'1',w:['0','مفيش معامل','x'],e:'x لوحدها معناها 1 × x ، فمعاملها ١.'},
+ {lv:'متوسط',t:'tf',q:'في المقدار 4y + 9 ، الثابت هو ٤.',a:false,e:'الثابت هو الحد اللي مفيهوش متغير: ٩. أما ٤ فهي المعامل.'},
+ {lv:'صعب',t:'mc',q:'طول رائد فضاء على الأرض e متر، وفي الفضاء بيزيد 0.05 متر. طوله في الفضاء يساوي:',a:'e + 0.05',ltr:1,w:['e − 0.05','e × 0.05','0.05'],e:'بنزود 0.05 على الطول الأصلي e ، يبقى e + 0.05.'},
+ {lv:'صعب',t:'mc',q:'في المقدار 10x + 20x + 250 ، العدد 250 هو:',a:'ثابت',w:['معامل','متغير','حد متشابه مع 10x'],e:'250 حد مفيهوش متغير، يبقى ثابت. و 10x و 20x هما الحدود المتشابهة.'}
+];
+const QM=[
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'المقدار الجبري هو ......',a:'3x − 5',ltr:1,w:['9 + 4','18 − 6','7 × 2'],e:'المقدار الجبري فيه متغير. الباقي مقادير عددية.'},
+ {t:'tf',h:'ضعي علامة (صح) أو (خطأ):',q:'العدد ٦ في المقدار 6x + 2 يسمى الثابت.',a:false,e:'٦ مضروبة في المتغير، يبقى معامل. الثابت هنا هو ٢.'},
+ {t:'mc',h:'اختاري الإجابة الصحيحة:',q:'الحدان المتشابهان هما ......',a:'4x و 7x',ltr:1,w:['4x و 7y','4x و 4','7 و 4'],e:'الحدود المتشابهة ليها نفس المتغير: 4x و 7x.'},
+ {t:'num',h:'أكملي:',q:'عدد الحدود في المقدار 2x + 9 هو ....... (اكتبي الرقم)',a:'2',e:'الحدود: 2x و 9 ، يعني حدان.'},
+ {t:'num',h:'أكملي:',q:'معامل المتغير في 9x هو ....... (اكتبي الرقم)',a:'9',e:'المعامل هو العدد المضروب في المتغير: ٩.'},
+ {t:'mc',h:'مسألة:',q:'قلم سعره ٥ جنيهات ودفتر سعره ٣ جنيهات. المقدار اللي يمثل ثمن x قلم مع الدفتر هو ......',a:'5x + 3',ltr:1,w:['5 + 3x','8x','5x − 3'],e:'ثمن الأقلام 5x ونزود ثمن الدفتر الثابت ٣.'}
+];
+quiz('qbox',Q,{key:'m6_best10',label:'10',main:true});
+quiz('qbox2',QM,{key:'m6_bestm10',label:'10م'});
+</script>
+</body></html>
