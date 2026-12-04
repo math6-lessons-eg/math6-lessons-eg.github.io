@@ -109,12 +109,21 @@ small{color:#6b6490}
   <p class="center big">٦/٨ = ٣/٤ (قسمنا على ٢)</p>
   <p>الكسر <b>مبسّط</b> لما مفيش عدد غير ١ يقسم البسط والمقام معًا.</p>
 </section>
+<section>
+  <h2>٥ · من الكتاب: نماذج للأعداد العشرية والسوالب</h2>
+  <div class="say" id="s5"></div>
+  <p>الأعداد العشرية بنمثلها بنفس فكرة المستطيل: المربع مقسوم ١٠ أجزاء = الأعشار، ومقسوم ١٠٠ جزء = الأجزاء من مية.</p>
+  <p>مثلاً ٠٫٧ = ٧ أعشار، و٠٫٧٥ = ٧٥ جزء من مية.</p>
+  <p>والأعداد السالبة بنفس النموذج بس ناحية الشمال من الصفر: −٣/٤ بتبعد عن الصفر نفس بُعد ٣/٤.</p>
+  <p>وكل عدد نسبي له <b>صور كتير</b> بنفس القيمة: ٠٫٥ = ١/٢ = ٢/٤.</p>
+</section>
+
 <section id="quiz">
-  <h2>٥ · وقت التمرين</h2>
+  <h2>٦ · وقت التمرين</h2>
   <div id="qbox"></div>
 </section>
 <section id="quiz2" class="minis">
-  <h2>٦ · أسئلة على نمط الوزارة</h2>
+  <h2>٧ · أسئلة على نمط الوزارة</h2>
   <p><small>نفس شكل أسئلة الامتحان: اختاري، أكملي، صح وخطأ، ومسألة. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
   <div id="qbox2"></div>
 </section>
@@ -126,6 +135,7 @@ say('s1','happy','المقام بيقول الأجزاء كام، والبسط �
 say('s2','think','جربي أي كسر وشوفي شكله.');
 say('s3','happy','نقسم بين ٠ و١ ونعد.');
 say('s4','cheer','نفس القيمة بأكتر من شكل!');
+say('s5','happy','نفس الفكرة تنفع للعشري والسالب.');
 const ga=document.getElementById('ga'),gb=document.getElementById('gb'),gres=document.getElementById('gres');
 const sg=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d));
 function gupd(){const n=parseInt(sg(ga.value)),d=parseInt(sg(gb.value));
