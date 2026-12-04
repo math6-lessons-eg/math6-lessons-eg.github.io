@@ -1,0 +1,116 @@
+const AR='٠١٢٣٤٥٦٧٨٩';
+const ar=s=>String(s).replace(/\d/g,d=>AR[d]);
+const en=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[^\d]/g,'');
+function guide(mood){
+ const O='#2b2350',skin='#ffd9b3',hair='#4a2c1a';
+ const arms=mood==='cheer'
+  ?`<path d="M34 104 L14 72" stroke="${skin}" stroke-width="10" stroke-linecap="round"/><path d="M86 104 L106 72" stroke="${skin}" stroke-width="10" stroke-linecap="round"/><circle cx="13" cy="70" r="7" fill="${skin}"/><circle cx="107" cy="70" r="7" fill="${skin}"/>`
+  :mood==='think'
+  ?`<path d="M86 106 L80 86" stroke="${skin}" stroke-width="10" stroke-linecap="round"/><circle cx="78" cy="82" r="7" fill="${skin}"/>`
+  :`<path d="M34 106 L26 96" stroke="${skin}" stroke-width="10" stroke-linecap="round"/><path d="M86 106 L98 94" stroke="${skin}" stroke-width="10" stroke-linecap="round"/>`;
+ const mouth=mood==='cheer'?`<path d="M47 70 Q60 92 73 70Z" fill="#c0392b" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`
+  :mood==='think'?`<path d="M52 77 Q60 73 68 78" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`
+  :mood==='sad'?`<path d="M50 80 Q60 71 70 80" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`
+  :`<path d="M48 72 Q60 86 72 72" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`;
+ const brow=mood==='think'?`<path d="M42 49 L54 51 M66 46 L78 43" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`:mood==='sad'?`<path d="M42 50 L54 46 M66 46 L78 50" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`:'';
+ const extra=mood==='think'?`<text x="96" y="30" font-size="30" font-weight="800" fill="#e5484d" font-family="Arial">?</text>`:mood==='sad'?`<path d="M90 56 Q94 64 90 68 Q86 64 90 56Z" fill="#6ec1ff"/>`:'';
+ return `<svg viewBox="0 0 120 120" aria-hidden="true">
+ <circle cx="60" cy="106" r="0"/>${arms}
+ <path d="M28 120 Q28 94 60 94 Q92 94 92 120Z" fill="#6c4bd8" stroke="${O}" stroke-width="3"/>
+ <path d="M52 96 L60 106 L68 96" fill="#fff" stroke="${O}" stroke-width="2"/>
+ <circle cx="26" cy="36" r="13" fill="${hair}" stroke="${O}" stroke-width="3"/><circle cx="94" cy="36" r="13" fill="${hair}" stroke="${O}" stroke-width="3"/>
+ <circle cx="60" cy="62" r="36" fill="${skin}" stroke="${O}" stroke-width="3"/>
+ <path d="M24 60 A36 36 0 0 1 96 60 Q84 38 60 42 Q36 38 24 60Z" fill="${hair}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>
+ <ellipse cx="46" cy="60" rx="7" ry="8" fill="#fff" stroke="${O}" stroke-width="2.5"/><ellipse cx="74" cy="60" rx="7" ry="8" fill="#fff" stroke="${O}" stroke-width="2.5"/>
+ <circle cx="47" cy="61" r="4" fill="${O}"/><circle cx="73" cy="61" r="4" fill="${O}"/><circle cx="48.5" cy="59" r="1.5" fill="#fff"/><circle cx="74.5" cy="59" r="1.5" fill="#fff"/>
+ ${brow}<circle cx="38" cy="73" r="5" fill="#ff9aa8" opacity=".7"/><circle cx="82" cy="73" r="5" fill="#ff9aa8" opacity=".7"/>
+ ${mouth}${extra}</svg>`;
+}
+function say(id,mood,html){document.getElementById(id).innerHTML=guide(mood)+`<div class="bub">${html}</div>`;}
+
+function monster(n,c){
+ const O='#2b2350';
+ return `<svg viewBox="0 0 80 90" aria-hidden="true">
+ <path d="M26 20 L20 6 M54 20 L60 6" stroke="${O}" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="6" r="4" fill="#ffd23f" stroke="${O}" stroke-width="2"/><circle cx="60" cy="6" r="4" fill="#ffd23f" stroke="${O}" stroke-width="2"/>
+ <ellipse cx="28" cy="82" rx="10" ry="6" fill="${O}"/><ellipse cx="52" cy="82" rx="10" ry="6" fill="${O}"/>
+ <path d="M8 56 L2 66 M72 56 L78 66" stroke="${O}" stroke-width="4" stroke-linecap="round"/>
+ <rect x="8" y="16" width="64" height="66" rx="30" fill="${c}" stroke="${O}" stroke-width="3"/>
+ <circle cx="30" cy="36" r="8" fill="#fff" stroke="${O}" stroke-width="2.5"/><circle cx="50" cy="36" r="8" fill="#fff" stroke="${O}" stroke-width="2.5"/>
+ <circle cx="31" cy="37" r="3.5" fill="${O}"/><circle cx="49" cy="37" r="3.5" fill="${O}"/>
+ <path d="M32 48 Q40 56 48 48" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="40" cy="68" r="12" fill="#fff" stroke="${O}" stroke-width="2.5"/>
+ <text x="40" y="75" text-anchor="middle" font-size="19" font-weight="800" fill="${O}" font-family="Arial,Tahoma">${ar(n)}</text></svg>`;
+}
+
+
+function star(on){return `<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="${on?'#ffc42e':'#e6e0f5'}" stroke="#2b2350" stroke-width="1.3" stroke-linejoin="round"/></svg>`;}
+function isPrime(n){if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i==0)return false;return true;}
+function factorize(n){const f=[];let m=n;for(let p=2;p*p<=m;p++){while(m%p==0){f.push(p);m=m/p;}}if(m>1)f.push(m);return f;}
+const sup='⁰¹²³⁴⁵⁶⁷⁸⁹';const supn=k=>String(k).split('').map(d=>sup[d]).join('');
+function expForm(f){const c={};f.forEach(p=>c[p]=(c[p]||0)+1);return Object.keys(c).map(p=>ar(p)+(c[p]>1?supn(c[p]):'')).join(' × ');}
+function facs(n){const r=[];for(let i=1;i<=n;i++)if(n%i==0)r.push(i);return r;}
+function gcd(a,b){while(b){[a,b]=[b,a%b];}return a;}
+function lcm(a,b){return a/gcd(a,b)*b;}
+function mults(n,k){const r=[];for(let i=1;i<=k;i++)r.push(n*i);return r;}
+const norm=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/٫/g,'.').replace(/[\s،,]/g,'').replace(/[×x]/g,'*');
+(function(){const st=document.createElement('style');st.textContent=`
+.tfb{display:flex;gap:10px}.tfb button{flex:1;background:#f2eeff;color:#2b2350;box-shadow:0 4px 0 #cfc3f7}
+.tfb button.right{background:#bff0d8;box-shadow:0 4px 0 #1fa971}.tfb button.wrong{background:#ffc9c9;box-shadow:0 4px 0 #e5484d}
+.numrow{display:flex;gap:10px;margin:10px 0}.numrow input{flex:1}
+.ordpool,.ordsel{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0;min-height:56px}
+.ordsel{background:#f2eeff;border-radius:16px;padding:8px;border:3px dashed #cfc3f7}
+.ordpool button,.ordsel span{min-width:60px;font-size:24px}
+.ordsel span{display:inline-block;background:#fff;border:3px solid #2b2350;border-radius:14px;padding:4px 12px;font-weight:800;text-align:center}
+.hq{background:#ffd23f;color:#2b2350;border-radius:10px;padding:2px 10px;font-weight:700;font-size:17px;display:inline-block;margin-bottom:4px}
+.minis{border:3px solid #6c4bd8}
+`;document.head.appendChild(st);})();
+function quiz(boxId,Q,opt){
+ opt=opt||{};const key=opt.key,label=opt.label||'';
+ const box=document.getElementById(boxId);
+ let qi=0,score=0,done=0,missed=[],t0=Date.now();
+ const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+ const best=()=>{try{return +(localStorage.getItem(key)||0)}catch(e){return 0}};
+ function setBar(){const pb=document.getElementById('pb');if(pb)pb.style.width=(qi/Q.length*100)+'%';const pc=document.getElementById('pc');if(pc&&opt.main)pc.innerHTML=star(true)+ar(best());}
+ function lvl(q){return q.lv?`<b class="lvl l${q.lv=='سهل'?1:q.lv=='متوسط'?2:3}">${q.lv}</b>`:'';}
+ function finish(){
+  const n=score>=Q.length*0.8?3:score>=Q.length*0.6?2:1;
+  if(score>best()){try{localStorage.setItem(key,score)}catch(e){}}
+  try{window.onQuizDone&&window.onQuizDone(label,score,Q.length,missed.slice(),Math.round((Date.now()-t0)/1000));}catch(e){}
+  setBar();
+  const hi=score>=Q.length*0.8;
+  box.innerHTML=`<div class="say">${guide(score>=Q.length*0.6?'cheer':'happy')}<div class="bub">${hi?'برافو! شاطرة جدًا!':score>=Q.length*0.6?'حلو أوي! كرري مرة كمان وهتبقي ممتازة.':'مفيش مشكلة، ارجعي للملخص فوق وجربي تاني، هتتحسني.'}</div></div><div class="starsvg">${[1,2,3].map(i=>star(i<=n)).join('')}</div><p class="center big">جبتي ${ar(score)} من ${ar(Q.length)}</p>${missed.length?`<p class="center"><small>الأسئلة اللي محتاجة مراجعة: ${ar(missed.join('، '))}</small></p>`:''}<p class="center"><button id="again">ابدئي من جديد</button></p>`;
+  document.getElementById('again').onclick=()=>{qi=0;score=0;missed=[];t0=Date.now();show();};
+ }
+ function feedback(ok,q){
+  document.getElementById('fb').innerHTML=`<div class="fbrow">${guide(ok?'cheer':'sad')}<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح! برافو!':'قربتي، حاولي تاني في اللي جاي.'}</b><br>${q.e}</div></div><p class="center"><button class="alt" id="nx">${qi==Q.length-1?'شوفي نتيجتك':'السؤال اللي بعده'}</button></p>`;
+  document.getElementById('nx').onclick=()=>{qi++;done=0;show();};
+ }
+ function result(ok,q){if(done)return false;done=1;if(ok)score++;else missed.push(qi+1);feedback(ok,q);return true;}
+ function show(){
+  setBar();
+  if(qi>=Q.length){finish();return;}
+  const q=Q[qi],t=q.t||'mc';
+  const head=`<small>سؤال ${ar(qi+1)} من ${ar(Q.length)}${q.lv?' · المستوى: '+lvl(q):''}</small>${q.h?`<div class="hq">${q.h}</div>`:''}<div class="say">${guide('think')}<div class="bub big" style="font-size:21px">${q.q}</div></div>`;
+  if(t=='mc'){
+   const opts=shuffle([q.a,...q.w]);
+   box.innerHTML=head+`<div class="opts">${opts.map(o=>`<button>${o}</button>`).join('')}</div><div id="fb"></div>`;
+   box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(done)return;const ok=b.textContent===q.a;box.querySelectorAll('.opts button').forEach(x=>{if(x.textContent===q.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');result(ok,q);});
+  }else if(t=='tf'){
+   box.innerHTML=head+`<div class="tfb"><button data-v="1">صح</button><button data-v="0">خطأ</button></div><div id="fb"></div>`;
+   box.querySelectorAll('.tfb button').forEach(b=>b.onclick=()=>{if(done)return;const v=b.dataset.v=='1';const ok=v===q.a;box.querySelectorAll('.tfb button').forEach(x=>{if((x.dataset.v=='1')===q.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');result(ok,q);});
+  }else if(t=='num'){
+   box.innerHTML=head+`<div class="numrow"><input type="text" id="ans" inputmode="text" autocomplete="off" placeholder="${q.ph||'اكتبي الإجابة'}"><button id="go">تأكدي</button></div><div id="fb"></div>`;
+   const inp=document.getElementById('ans');
+   const check=()=>{if(done||!inp.value.trim())return;const accept=[].concat(q.a).map(norm);const ok=accept.includes(norm(inp.value));inp.disabled=true;inp.style.borderColor=ok?'#1fa971':'#e5484d';result(ok,q);};
+   document.getElementById('go').onclick=check;inp.addEventListener('keydown',e=>{if(e.key==='Enter')check();});
+  }else if(t=='order'){
+   const pool=shuffle(q.items.map((x,i)=>({x,i})));let picked=[];
+   box.innerHTML=head+`<p><small>${q.hint||'دوسي على الأعداد بالترتيب'}</small></p><div class="ordsel" id="osel"></div><div class="ordpool" id="opool"></div><p class="center"><button class="alt" id="oclr">امسحي وابدئي تاني</button></p><div id="fb"></div>`;
+   const sel=document.getElementById('osel'),pl=document.getElementById('opool');
+   const draw=()=>{sel.innerHTML=picked.map(p=>`<span>${p.x}</span>`).join('');pl.innerHTML='';pool.forEach(p=>{if(picked.includes(p))return;const b=document.createElement('button');b.textContent=p.x;b.onclick=()=>{if(done)return;picked.push(p);draw();if(picked.length==pool.length){const ok=picked.every((p,k)=>p.i===k);sel.style.borderColor=ok?'#1fa971':'#e5484d';document.getElementById('oclr').style.display='none';result(ok,q);}};pl.appendChild(b);});};
+   document.getElementById('oclr').onclick=()=>{if(done)return;picked=[];draw();};
+   draw();
+  }
+ }
+ show();
+}
