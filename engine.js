@@ -72,7 +72,7 @@ const tx=e=>e.textContent.replace(/[\u2066\u2069]/g,'');
 function lcm(a,b){return a/gcd(a,b)*b;}
 function mults(n,k){const r=[];for(let i=1;i<=k;i++)r.push(n*i);return r;}
 const norm=s=>String(s).replace(/[\u2066\u2069]/g,'').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/٫/g,'.').replace(/[\s،,]/g,'').replace(/[×x]/g,'*');
-function isoMath(v){return String(v).replace(/[0-9\u0660-\u0669xXyYtTpP\u00b2\u00b3()+\-\u2212\u00d7\u00f7=\/,.\s]+/g,m=>/[0-9\u0660-\u0669]/.test(m)?'\u2066'+m+'\u2069':m);}
+function isoMath(v){return String(v).replace(/[0-9\u0660-\u0669xXyYtTpP\u00b2\u00b3()+\-\u2212\u00d7\u00f7=\/,.\u060c\u061f\s]+/g,m=>/[0-9\u0660-\u0669]/.test(m)?'\u2066'+m+'\u2069':m);}
 (function(){const st=document.createElement('style');st.textContent=`
 .tfb{display:flex;gap:10px}.tfb button{flex:1;background:#f2eeff;color:#2b2350;box-shadow:0 4px 0 #cfc3f7}
 .tfb button.right{background:#bff0d8;box-shadow:0 4px 0 #1fa971}.tfb button.wrong{background:#ffc9c9;box-shadow:0 4px 0 #e5484d}
