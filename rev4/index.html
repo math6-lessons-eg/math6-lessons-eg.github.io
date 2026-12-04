@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · مراجعة الوحدة ٤</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.ok{background:#dcf7ea;border:3px solid var(--g);border-radius:18px;padding:12px 14px;margin:10px 0}
+.no{background:#ffe3e3;border:3px solid var(--r);border-radius:18px;padding:12px 14px;margin:10px 0}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.center{text-align:center}
+small{color:#6b6490}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350}
+.hero .bub{color:#2b2350}
+.top .st{display:inline-flex;align-items:center;gap:4px}
+.top .st svg{width:22px;height:22px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:19px}
+td,th{border:2px solid #e3ddf7;padding:6px 8px;text-align:center}
+th{background:#f2eeff}
+.av{font-family:Arial,sans-serif;direction:ltr;unicode-bidi:isolate;display:inline-block}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say"><div class="bub">أهلاً يا ساره! أنا <b>ميمي</b>. النهارده مراجعة الوحدة ٤ كلها: المعادلات والمتباينات. خدي نفس عميق، وهنفتكر كل حاجة مع بعض.</div></div>
+  <span class="tag">مراجعة الوحدة ٤</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">مراجعة المعادلات والمتباينات</h1>
+  <p>ثلاث دروس في صفحة واحدة: نفتكر القواعد، وبعدين نجرّب ٢٠ سؤال و٦ أسئلة على نمط الوزارة.</p>
+</section>
+<section>
+  <h2>١ · خريطة الوحدة</h2>
+  <div class="say"><div class="bub">دي الدروس اللي هنراجعها. اقرأي السطر بتاع كل درس بسرعة.</div></div>
+  <table>
+    <tr><th>الدرس</th><th>الفكرة في سطر</th></tr>
+    <tr><td>حل المعادلات الجبرية</td><td>المعادلة زي الميزان، والعمليات العكسية</td></tr>
+    <tr><td>استكشاف المتباينات</td><td>رموز المقارنة ومعناها في حياتنا</td></tr>
+    <tr><td>حل المتباينات</td><td>مجموعة الحل على خط الأعداد</td></tr>
+  </table>
+</section>
+<section>
+  <h2>٢ · القواعد اللي محتاجينها</h2>
+  <div class="say"><div class="bub">القواعد دي هي الزتونة. لو حفظتيها، الأسئلة كلها هتبقى سهلة.</div></div>
+  <div class="ok"><b>المعادلة:</b> جملة رياضية فيها علامة يساوي وطرفيها متساويين، زي <span class="av">x + 5 = 11</span>. والحل هو قيمة المتغير اللي تخلي المعادلة صحيحة.</div>
+  <div class="ok"><b>الميزان:</b> لازم نعمل نفس العملية في الطرفين. وبنستخدم <b>العمليات العكسية</b>: الجمع عكسه الطرح، والضرب عكسه القسمة.</div>
+  <div class="ok"><b>خطوات الحل:</b> نفصل إكس بالعملية العكسية في الطرفين، وبعد كده <b>نتحقق بالتعويض</b>: <span class="av">6 + 5 = 11</span> صح.</div>
+  <div class="ok"><b>الحدود المتشابهة:</b> بنجمعها الأول: <span class="av">2x + 3x = 5x</span>.</div>
+  <div class="ok"><b>المتباينة:</b> جملة بتقارن مقدارين برموز: <span class="av">&lt;</span> أصغر من، <span class="av">&gt;</span> أكبر من، <span class="av">≤</span> أصغر من أو يساوي، <span class="av">≥</span> أكبر من أو يساوي.</div>
+  <div class="ok"><b>خط الأعداد:</b> دايرة <b>مفتوحة</b> مع <span class="av">&lt;</span> و <span class="av">&gt;</span> (الرقم مش داخل)، و<b>مغلقة</b> مع <span class="av">≤</span> و <span class="av">≥</span> (الرقم داخل). والتظليل يمين للأكبر وشمال للأصغر.</div>
+</section>
+<section>
+  <h2>٣ · جرّبي بنفسك</h2>
+  <div class="say"><div class="bub">اكتبي معادلة بالشكل <span class="av">3x + 4 = 19</span> وأنا أحلها ليكي خطوة خطوة.</div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <input type="text" id="vin" inputmode="text" placeholder="مثال: 3x + 4 = 19" autocomplete="off" style="flex:2;direction:ltr">
+  </div>
+  <p class="center"><button id="vgo">احسبي</button></p>
+  <div id="vres"></div>
+</section>
+<section id="quiz">
+  <h2>٤ · وقت التمرين (٢٠ سؤال)</h2>
+  <div id="qbox"></div>
+</section>
+<section id="quiz2" class="minis">
+  <h2>٥ · أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+</main>
+<script src="../engine.js"></script>
+<script>
+const QQ=[
+{lv:'سهل',t:'mc',q:'المعادلة جملة رياضية فيها:',a:'علامة يساوي وطرفين متساويين',w:['إشارة ضرب بس', 'كسر', 'أس'],e:'المعادلة لازم فيها = وطرفين متساويين.'},
+{lv:'سهل',t:'tf',q:'حل المعادلة معناه نلاقي قيمة المتغير اللي تخلي المعادلة صحيحة.',a:true,w:[],e:'القيمة دي هي الحل.'},
+{lv:'سهل',t:'mc',q:'العملية العكسية للطرح هي:',a:'الجمع',w:['الضرب', 'القسمة', 'الطرح تاني'],e:'الطرح عكسه الجمع، والضرب عكسه القسمة.'},
+{lv:'سهل',t:'mc',q:'حل المعادلة x + 5 = 11 هو:',a:'x = 6',w:['x = 16', 'x = 5', 'x = 11'],e:'نطرح 5 من الطرفين.'},
+{lv:'سهل',t:'mc',q:'في المعادلة 6x = 18 قيمة إكس هي:',a:'3',w:['12', '24', '6'],e:'نقسم الطرفين على 6.'},
+{lv:'سهل',t:'mc',q:'في المعادلة x − 7 = 12 قيمة إكس هي:',a:'19',w:['5', '7', '12'],e:'نجمع 7 للطرفين.'},
+{lv:'سهل',t:'tf',q:'لازم نعمل نفس العملية في طرفي المعادلة.',a:true,w:[],e:'زي الميزان بالظبط.'},
+{lv:'سهل',t:'num',q:'في المعادلة 4x = 20 قيمة إكس هي ......',a:['5','٥'],w:[],e:'نقسم الطرفين على 4.'},
+{lv:'سهل',t:'mc',q:'رمز أصغر من هو:',a:'<',w:['>', '≤', '≥'],e:'أصغر من رمزه مفتوح ناحية الرقم الكبير.'},
+{lv:'سهل',t:'mc',q:'رمز أكبر من أو يساوي هو:',a:'≥',w:['≤', '>', '<'],e:'الخط تحت الرمز معناه التساوي مسموح.'},
+{lv:'متوسط',t:'mc',q:'المتباينة x > 5 معناها:',a:'كل الأعداد الأكبر من 5',w:['كل الأعداد الأصغر من 5', 'العدد 5 بس', 'كل الأعداد ما عدا 5'],e:'أكبر من: كل الأعداد الأكبر من 5.'},
+{lv:'متوسط',t:'mc',q:'في المتباينة x ≥ 3 الدايرة على خط الأعداد تكون:',a:'مغلقة عند 3',w:['مفتوحة عند 3', 'مغلقة عند 0', 'مفتوحة عند 0'],e:'≥ معناها إن 3 داخلة في الحل، فالدايرة مغلقة.'},
+{lv:'متوسط',t:'mc',q:'في المتباينة x < 2 الدايرة على خط الأعداد تكون:',a:'مفتوحة عند 2',w:['مغلقة عند 2', 'مغلقة عند 0', 'مفتوحة عند 0'],e:'< معناها إن 2 مش داخلة في الحل، فالدايرة مفتوحة.'},
+{lv:'متوسط',t:'tf',q:'المتباينة 9 ≤ 9 صحيحة.',a:true,w:[],e:'≤ بتسمح بالتساوي.'},
+{lv:'متوسط',t:'mc',q:'هل 8 حل للمتباينة x < 9؟',a:'آه، لأن 8 أصغر من 9',w:['لأ، لأن 8 أكبر من 9', 'آه، لأن 8 = 9', 'مش معروف'],e:'نعوض: 8 < 9 صح.'},
+{lv:'متوسط',t:'mc',q:'2x + 3x =',a:'5x',w:['6x', '5x²', '2x + 3'],e:'حدود متشابهة: 2 + 3 = 5.'},
+{lv:'متوسط',t:'mc',q:'للتحقق من صحة الحل نعمل إيه؟',a:'نعوض بالحل في المعادلة الأصلية',w:['نقسم على 2', 'نشيل علامة يساوي', 'نجمع الطرفين'],e:'التعويض هو التحقق.'},
+{lv:'صعب',t:'mc',q:'في المعادلة 5x = 45 قيمة إكس هي:',a:'9',w:['40', '50', '225'],e:'45 ÷ 5 = 9.'},
+{lv:'صعب',t:'mc',q:'في المعادلة x + 12 = 20 قيمة إكس هي:',a:'8',w:['32', '12', '20'],e:'20 − 12 = 8.'},
+{lv:'صعب',t:'mc',q:'مجموعة حل المتباينة x ≤ −6 هي:',a:'كل الأعداد الأصغر من أو تساوي −6',w:['كل الأعداد الأكبر من −6', 'العدد −6 بس', 'كل الأعداد ما عدا −6'],e:'≤ معناها −6 داخلة، والتظليل ناحية الأصغر.'}
+];
+const QQM=[
+{lv:'سهل',t:'mc',q:'مجموع عدد و 7 يساوي 15 ، العدد هو:',a:'8',w:['22', '7', '15'],e:'x + 7 = 15 ← x = 8.'},
+{lv:'سهل',t:'mc',q:'ثلاثة أمثال عدد تساوي 21 ، العدد هو:',a:'7',w:['18', '24', '63'],e:'3x = 21 ← x = 7.'},
+{lv:'متوسط',t:'tf',q:'المعادلة x − 9 = 4 معناها إن x = 13.',a:true,w:[],e:'نجمع 9 للطرفين.'},
+{lv:'متوسط',t:'mc',q:'لو شلنا 3 كيلو من ناحية الميزان، لازم نعمل إيه في الناحية التانية؟',a:'نشيل 3 كيلو',w:['نزوّد 3 كيلو', 'نسيبها زي ما هي', 'نشيل 6 كيلو'],e:'نفس العملية في الطرفين.'},
+{lv:'متوسط',t:'mc',q:'العدد اللي لو زوّدنا عليه 12 يبقى 20 هو:',a:'8',w:['32', '12', '20'],e:'x + 12 = 20 ← x = 8.'},
+{lv:'صعب',t:'mc',q:'أي رمز معناه أصغر من أو يساوي؟',a:'≤',w:['<', '>', '≥'],e:'الخط تحت الرمز معناه التساوي مسموح.'}
+];
+document.getElementById('vgo').onclick=function(){
+ var raw=(document.getElementById('vin').value||'').replace(/[\u2066\u2069\s]/g,'').replace(/\u2212/g,'-').replace(/[\u0660-\u0669]/g,function(d){return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d);});
+ var box=document.getElementById('vres');
+ var m=raw.match(/^(-?\d*)x\s*([+-]\s*\d+)?\s*=\s*(-?\d+)$/);
+ if(!m){box.innerHTML='<div class="no"><b>اكتبي معادلة فيها إكس.</b> مثال: <span class="av">3x + 4 = 19</span></div>';return;}
+ var a=m[1]===''?1:(m[1]==='-'?-1:+m[1]);
+ var b=0;
+ if(m[2]){var s=m[2].replace(/\s/g,'');b=(s.charAt(0)==='-'?-1:1)*Math.abs(parseInt(s.replace(/[+-]/g,''),10));}
+ var c=+m[3];
+ if(a===0){box.innerHTML='<div class="no">المعادلة دي مش فيها إكس.</div>';return;}
+ var x=(c-b)/a;
+ var step=b?(b>0?'نطرح '+ar(b)+' من الطرفين':'نجمع '+ar(-b)+' للطرفين'):(a!==1?'نقسم الطرفين على '+ar(a):'إكس لوحدها خلاص');
+ box.innerHTML='<div class="ok"><b>المعادلة:</b> <span class="av">'+raw+'</span><br><b>الخطوة:</b> '+step+'<br><b>الحل:</b> <span class="av">x = '+ar(Math.round(x*1000)/1000)+'</span></div>';
+};
+quiz('qbox',QQ,{key:'m6_bestr4',label:'م٤',main:true});
+quiz('qbox2',QQM,{key:'m6_bestm4r',label:'م٤م'});
+</script>
+
+</body></html>
