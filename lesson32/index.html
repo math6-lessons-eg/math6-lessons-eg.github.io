@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · تكوين تعبيرات رياضية</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.eq{display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.box{border-radius:18px;padding:12px 14px;flex:1;min-width:130px;text-align:center}
+.ok{background:#dcf7ea;border:3px solid var(--g)}
+.no{background:#ffe3e3;border:3px solid var(--r)}
+.rules{display:grid;gap:12px}
+.rule{border-radius:20px;padding:12px 14px;color:#2b2350;border:3px solid #0000001a}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+button.alt{background:#ffd23f;color:#2b2350;box-shadow:0 5px 0 #c9a227}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.hero .em{width:100px;height:100px;border-radius:50%;background:#ffd23f;color:#6c4bd8;font-weight:800;line-height:96px;margin:0 auto 6px}
+.center{text-align:center}
+small{color:#6b6490}
+.lvl{border-radius:10px;padding:1px 10px;color:#fff;font-size:16px}.l1{background:#1fa971}.l2{background:#f59f00}.l3{background:#e5484d}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350;transform:rotate(0)}
+.hero .bub{color:#2b2350}
+.sv{display:block;margin:6px auto;max-width:100%}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700}
+.term{border-radius:16px;border:3px solid #2b2350;padding:6px 14px;margin:4px;font-size:24px;font-weight:800;background:#f2eeff;display:inline-block}
+.term .hot{border-bottom:4px solid var(--r)}
+.chip{display:inline-flex;min-width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;font-weight:800;font-size:24px;border:3px solid #2b2350;padding:0 10px;margin:3px}
+.chip.p{background:#bff0d8}
+.chip.c{cursor:pointer;background:#f2eeff}
+.chip.sel{background:#ffd23f}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say" id="s0"></div>
+  <span class="tag">الوحدة ٣ · الدرس ١</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">تكوين تعبيرات رياضية</h1>
+  <p>هنكتب تعبيرات فيها متغير ونصنفها.</p>
+</section>
+<section>
+  <h2>شاهدي الفيديو</h2>
+  <p>فيديو الدرس ده لسه مش جاهز. اقري الملخص اللي تحت وحلّي الأسئلة، والفيديو هيتضاف هنا قريب.</p>
+</section>
+<section>
+  <h2>١ · هدف الدرس</h2>
+  <div class="say" id="s1"></div>
+<p>١ · نستخدم <b>متغيرًا</b> في <b>تعبير رياضي</b> للتعبير عن بيانات متعددة.</p>
+<p>٢ · نحدد عناصر المقادير الجبرية: <b>الحدود</b> و<b>الحدود المتشابهة</b> و<b>الثوابت</b> و<b>المعاملات</b>.</p>
+<p><small>التفكير: نفكر بشكل مجرد وكمي، ونبحث عن أنماط وخواص مشتركة، ونكرر الخطوات المنطقية ونعبّر عنها.</small></p>
+</section>
+<section>
+  <h2>٢ · استكشفي: الحياة في الفضاء</h2>
+  <div class="say" id="s2"></div>
+<p>لما الزائرين بيدخلوا القبة السماوية، بتحيط بيهم صور وأصوات تخليهم يحسّوا إنهم رواد فضاء بيسبحوا في الفضاء. سؤال الكتاب للنقاش: إزاي بتختلف الحياة اليومية في سفينة فضاء عن الحياة على كوكب الأرض؟</p>
+<p>بالإضافة لتغيرات الحياة اليومية، فيه تغيرات في الجسم. من الأمثلة اللي هنشوفها: <b>الطول</b> و<b>الوزن</b> و<b>النوم</b>.</p>
+</section>
+<section>
+  <h2>٣ · الجزء (أ): التعبيرات العددية والمتغيرات</h2>
+  <div class="say" id="s3"></div>
+<p><b>١ · الطول:</b> بسبب غياب الجاذبية الأرضية، طول رائد الفضاء <b>بيزيد حوالي ٠٫٠٥ متر</b> أثناء الرحلة. أكملي الجدول:</p>
+<table><tr><th>الطول على الأرض (متر)</th><th>الطول في الفضاء (متر)</th></tr>
+<tr><td class="ltr">1.65</td><td class="ltr">1.65 + 0.05 = 1.70</td></tr><tr><td class="ltr">1.73</td><td class="ltr">1.73 + 0.05 = 1.78</td></tr><tr><td class="ltr">1.80</td><td class="ltr">1.80 + 0.05 = 1.85</td></tr><tr><td class="ltr">1.84</td><td class="ltr">1.84 + 0.05 = 1.89</td></tr></table>
+<p>كل مرة بنجمع <b>٠٫٠٥</b> على طوله على الأرض. ده <b>تعبير عددي</b> لطول كل رائد.</p>
+<p><b>تحليل الموقف:</b> القيمة اللي <b>بتفضل ثابتة</b> دايمًا هي <b>٠٫٠٥</b> (الزيادة). القيمة اللي <b>بتتغير</b> مع كل رائد هي <b>طوله على الأرض</b>.</p>
+<p><b>تكوين تعبير رياضي:</b> لو قسنا طول رائد في الفضاء وعايزين نعرف طوله على الأرض، وطوله في الفضاء <span class="ltr">h</span> متر. المعطيات: <span class="ltr">h</span> ، <span class="ltr">−</span> ، <span class="ltr">0.05</span> ، فنكتب <span class="ltr">h − 0.05</span>. مثلًا لو <span class="ltr">h = 1.78</span> فطوله على الأرض <span class="ltr">1.78 − 0.05 = 1.73</span>.</p>
+<p>الرمز <span class="ltr">h</span> اسمه <b>متغير</b>، لأن قيمته <b>بتتغير</b> من رائد لرائد.</p>
+</section>
+<section>
+  <h2>٤ · الوزن والنوم</h2>
+  <div class="say" id="s4"></div>
+<p><b>الوزن على سطح القمر:</b> وزن رائد الفضاء على سطح القمر = <b>١/٦</b> وزنه على الأرض.</p>
+<table><tr><th>الوزن على الأرض (نيوتن)</th><th>الوزن على القمر (نيوتن)</th></tr>
+<tr><td>٦٦</td><td class="ltr">66 ÷ 6 = 11</td></tr><tr><td>٨٤</td><td class="ltr">84 ÷ 6 = 14</td></tr></table>
+<p>أ · القيمة اللي <b>بتتغير</b> حسب رائد الفضاء: <b>وزنه على الأرض</b>.</p>
+<p>ب · الجزء اللي <b>بيفضل ثابت</b> في كل مرة: <b>العلاقة (١/٦)</b>، يعني دايمًا وزنه على القمر = سدس وزنه على الأرض.</p>
+<p>ج · نختار رمز، مثلًا <span class="ltr">w</span> = وزنه على الأرض. فوزنه على القمر = <span class="ltr">(1/6)w</span> (أو <span class="ltr">w ÷ 6</span>).</p>
+<p><b>النوم في الفضاء:</b> رواد الفضاء لازم يربطوا نفسهم وقت النوم، ويخططوا للنوم <b>٨ ساعات</b> كل يوم. لو عدد الأيام مجهول وسميناه <span class="ltr">d</span>، فعدد ساعات النوم = <span class="ltr">8d</span> ساعة. (ثابت: ٨ ساعات في اليوم، ومتغير: عدد الأيام.)</p>
+</section>
+<section>
+  <h2>٥ · الجزء (ب): تصنيف التعبيرات الرياضية</h2>
+  <div class="say" id="s5"></div>
+<p>الكتاب عايزنا نصنّف التعبيرات دي لمجموعتين ونشرح المعيار:</p>
+<p class="center big"><span class="ltr">9 &nbsp; 2 + 7.8 &nbsp; 3(6) + 2 &nbsp; 7(1.4 + 3.2) &nbsp; 48 − 1</span></p>
+<p class="center big"><span class="ltr">(1/4)m − 2 &nbsp; 2n &nbsp; 3p + 4q &nbsp; 5x + 3x − 1 &nbsp; x − 36 &nbsp; r + s − t</span></p>
+<p><b>المجموعة (١):</b> تعبيرات فيها <b>حروف (متغيرات)</b>. دي <b>مقادير جبرية</b>.</p>
+<p><b>المجموعة (٢):</b> تعبيرات فيها <b>أعداد فقط</b>. دي <b>تعبيرات عددية</b>.</p>
+<div class="ok"><b>المقدار الجبري</b> = تعبير رياضي فيه متغير واحد أو أكتر مع أعداد وعمليات. <b>التعبير العددي</b> = تعبير فيه أعداد وعمليات بس، من غير أي متغير.</div>
+<p>المعيار اللي استخدمه التلميذ هو: <b>هل فيه متغير ولا لأ؟</b></p>
+</section>
+<section>
+  <h2>٦ · جرّبي بنفسك: صنّفي التعبير</h2>
+  <div class="say" id="s6"></div>
+<p>اكتبي تعبير (زي <span class="ltr">3x + 2</span> أو <span class="ltr">7 + 5</span>) وأنا أقولك هو مقدار جبري ولا تعبير عددي:</p>
+<input type="text" id="vin" inputmode="text" placeholder="مثال: 3x + 2" autocomplete="off" style="direction:ltr">
+<div id="vres"></div>
+</section>
+<p class="center"><small>خدي وقتك، ومتحلّيش كل الأسئلة مرة واحدة. لو غلطتي في سؤال، ده مش مشكلة: الشرح اللي بعده هو اللي بيعلمك.</small></p>
+<section id="quiz">
+  <h2>وقت التمرين</h2>
+  <div id="qbox"></div>
+</section>
+<section id="quiz2" class="minis">
+  <h2>أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان: اختاري، أكملي، صح وخطأ، ومسألة. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+</main>
+<script src="../engine.js"></script>
+<script>
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنستخدم الفضاء عشان نفهم يعني إيه متغير ومقدار جبري.');
+say('s1','happy','هنتعلم نكتب تعبير فيه متغير.');
+say('s2','think','تخيلي إنك في سفينة فضاء.');
+say('s3','happy','الجزء الثابت والجزء المتغير.');
+say('s4','cheer','القمر بوزن سدس الأرض!');
+say('s5','think','فيه حرف يبقى مقدار جبري.');
+say('s6','cheer','جربي أي تعبير!');
+const vin=document.getElementById('vin'),vres=document.getElementById('vres');
+function vupd(){
+  const t=vin.value.trim();
+  if(!t){vres.innerHTML='<p><small>اكتبي تعبير.</small></p>';return;}
+  const hasVar=/[a-zA-Z]/.test(t);
+  vres.innerHTML=hasVar?'<p class="fb ok">فيه حرف (متغير)، يبقى ده <b>مقدار جبري</b>.</p>':'<p class="fb ok">أعداد بس من غير حروف، يبقى ده <b>تعبير عددي</b>.</p>';
+}
+vin.addEventListener('input',vupd);
+const Q=[
+{
+"t": "mc",
+"q": "9 + 4 هو:",
+"a": "تعبير عددي",
+"w": [
+"مقدار جبري",
+"معادلة",
+"متغير"
+],
+"e": "فيه أعداد وعمليات بس من غير حروف.",
+"lv": "سهل"
+},
+{
+"t": "mc",
+"q": "3n + 2 هو:",
+"a": "مقدار جبري",
+"w": [
+"تعبير عددي",
+"عدد صحيح",
+"عدد أولي"
+],
+"e": "فيه الحرف n (متغير)، يبقى مقدار جبري.",
+"lv": "سهل"
+},
+{
+"t": "tf",
+"q": "الحرف الذي تتغير قيمته يسمى متغير.",
+"a": true,
+"e": "المتغير رمز قيمته بتتغير.",
+"lv": "سهل"
+},
+{
+"t": "mc",
+"q": "طول رائد على الأرض 1.65 متر، وبيزيد 0.05 في الفضاء. طوله في الفضاء:",
+"a": "1.70 متر",
+"w": [
+"1.60 متر",
+"1.65 متر",
+"0.05 متر"
+],
+"e": "نجمع: ١٫٦٥ + ٠٫٠٥ = ١٫٧٠.",
+"lv": "سهل"
+},
+{
+"t": "mc",
+"q": "وزن رائد الفضاء على الأرض 66 نيوتن، فوزنه على القمر (١/٦ من وزنه على الأرض):",
+"a": "11 نيوتن",
+"w": [
+"6 نيوتن",
+"396 نيوتن",
+"60 نيوتن"
+],
+"e": "٦٦ ÷ ٦ = ١١.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "لو h هو طول رائد في الفضاء، فطوله على الأرض:",
+"a": "h − 0.05",
+"w": [
+"h + 0.05",
+"0.05h",
+"h ÷ 0.05"
+],
+"e": "طوله في الفضاء أكبر بـ ٠٫٠٥ فنطرحها.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "رواد الفضاء بينامو 8 ساعات كل يوم. عدد ساعات النوم في d يوم:",
+"a": "8d",
+"w": [
+"8 + d",
+"d ÷ 8",
+"d − 8"
+],
+"e": "٨ ساعات × عدد الأيام = ٨d.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "أي مما يلي تعبير عددي؟",
+"a": "7(1.4 + 3.2)",
+"w": [
+"3p + 4q",
+"x − 36",
+"r + s − t"
+],
+"e": "الوحيد اللي من غير حروف.",
+"lv": "متوسط"
+},
+{
+"t": "tf",
+"q": "2n و x − 36 و 3p + 4q كلها مقادير جبرية.",
+"a": true,
+"e": "كل واحد فيهم فيه متغير.",
+"lv": "صعب"
+},
+{
+"t": "mc",
+"q": "وزن رائد على القمر = (١/٦) × وزنه على الأرض (w). اللي بيفضل ثابت في كل مرة:",
+"a": "العلاقة ١/٦",
+"w": [
+"w",
+"وزنه على القمر",
+"لا شيء"
+],
+"e": "الوزن على الأرض بيتغير، لكن العلاقة ١/٦ ثابتة.",
+"lv": "صعب"
+}
+];
+const QM=[
+{
+"t": "mc",
+"q": "أي مما يأتي مقدار جبري؟",
+"a": "5x + 1",
+"w": [
+"5 + 1",
+"9",
+"2 × 8"
+],
+"e": "فيه الحرف x.",
+"h": "اختاري الإجابة الصحيحة:"
+},
+{
+"t": "tf",
+"q": "48 − 1 تعبير عددي.",
+"a": true,
+"e": "أعداد فقط.",
+"h": "ضعي علامة (صح) أو (خطأ):"
+},
+{
+"t": "mc",
+"q": "طول رائد في الفضاء 1.78 متر، وقد زاد 0.05. طوله على الأرض هو ......",
+"a": "1.73 متر",
+"w": [
+"1.83 متر",
+"1.78 متر",
+"0.05 متر"
+],
+"e": "١٫٧٨ − ٠٫٠٥ = ١٫٧٣.",
+"h": "اختاري الإجابة الصحيحة:"
+},
+{
+"t": "num",
+"q": "وزن رائد على الأرض 84 نيوتن، فوزنه على القمر ....... نيوتن (اكتبي الرقم)",
+"a": "14",
+"e": "٨٤ ÷ ٦ = ١٤.",
+"h": "أكملي:"
+},
+{
+"t": "tf",
+"q": "في التعبير h − 0.05 الرمز h متغير.",
+"a": true,
+"e": "قيمة h بتتغير من رائد لرائد.",
+"h": "ضعي علامة (صح) أو (خطأ):"
+},
+{
+"t": "mc",
+"q": "مسألة: رائد ينام 8 ساعات يوميًا. عدد ساعات نومه في 5 أيام هو ......",
+"a": "40 ساعة",
+"w": [
+"13 ساعة",
+"8 ساعات",
+"3 ساعات"
+],
+"e": "٨ × ٥ = ٤٠.",
+"h": "مسألة:"
+}
+];
+quiz('qbox',Q,{key:'m6_best32',label:'32',main:true});
+quiz('qbox2',QM,{key:'m6_bestm32',label:'32م'});
+</script>
+</body></html>
