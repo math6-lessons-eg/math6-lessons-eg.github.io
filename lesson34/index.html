@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · ترتيب العمليات والأسس</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.eq{display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.box{border-radius:18px;padding:12px 14px;flex:1;min-width:130px;text-align:center}
+.ok{background:#dcf7ea;border:3px solid var(--g)}
+.no{background:#ffe3e3;border:3px solid var(--r)}
+.rules{display:grid;gap:12px}
+.rule{border-radius:20px;padding:12px 14px;color:#2b2350;border:3px solid #0000001a}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+button.alt{background:#ffd23f;color:#2b2350;box-shadow:0 5px 0 #c9a227}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.hero .em{width:100px;height:100px;border-radius:50%;background:#ffd23f;color:#6c4bd8;font-weight:800;line-height:96px;margin:0 auto 6px}
+.center{text-align:center}
+small{color:#6b6490}
+.lvl{border-radius:10px;padding:1px 10px;color:#fff;font-size:16px}.l1{background:#1fa971}.l2{background:#f59f00}.l3{background:#e5484d}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350;transform:rotate(0)}
+.hero .bub{color:#2b2350}
+.sv{display:block;margin:6px auto;max-width:100%}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700}
+.term{border-radius:16px;border:3px solid #2b2350;padding:6px 14px;margin:4px;font-size:24px;font-weight:800;background:#f2eeff;display:inline-block}
+.term .hot{border-bottom:4px solid var(--r)}
+.chip{display:inline-flex;min-width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;font-weight:800;font-size:24px;border:3px solid #2b2350;padding:0 10px;margin:3px}
+.chip.p{background:#bff0d8}
+.chip.c{cursor:pointer;background:#f2eeff}
+.chip.sel{background:#ffd23f}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say" id="s0"></div>
+  <span class="tag">الوحدة ٣ · الدرس ٤</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">ترتيب العمليات والأسس</h1>
+  <p>هنراجع الترتيب ونحسب الأُسس.</p>
+</section>
+<section>
+  <h2>شاهدي الفيديو</h2>
+  <p>فيديو الدرس ده لسه مش جاهز. اقري الملخص اللي تحت وحلّي الأسئلة، والفيديو هيتضاف هنا قريب.</p>
+</section>
+<section>
+  <h2>١ · هدف الدرس</h2>
+  <div class="say" id="s1"></div>
+<p>١ · نراجع <b>الترتيب الأساسي للعمليات</b>.</p>
+<p>٢ · نضع التعبيرات العددية اللي فيها <b>أُسس</b> في أبسط صورة.</p>
+</section>
+<section>
+  <h2>٢ · استكشفي: هل الترتيب مهم؟</h2>
+  <div class="say" id="s2"></div>
+<p>تخيلي إنك طلبتي <b>فطير</b>. هل يفرق لو طلبتي تاكليه مع <b>عسل النحل والعسل الأسود</b> بدل <b>العسل الأسود وعسل النحل</b>؟ لأ، مفيش فرق. الترتيب هنا مش مهم.</p>
+<p>لكن لو صانع الفطير ضاف السكر <b>قبل</b> خبز الفطير أو <b>بعده</b>، هيفرق. الترتيب هنا مهم جدًا.</p>
+<p>في الرياضيات كمان فيه مواقف الترتيب فيها مهم. في السنين اللي فاتت استخدمنا <b>ترتيب العمليات</b> لوضع تعبير عددي فيه أكتر من عملية في أبسط صورة. الكتاب بيدّينا مثال نلاحظه: <span class="ltr">2 ÷ 4 + 19 − 36</span>، ونشرح إزاي نحسبه بترتيب العمليات: القسمة الأول، وبعدين الجمع والطرح من الشمال لليمين.</p>
+</section>
+<section>
+  <h2>٣ · ترتيب العمليات</h2>
+  <div class="say" id="s3"></div>
+<div class="eq">
+    <div class="box" style="background:#f2eeff"><b>١ · الأقواس المستديرة</b> ( )</div>
+    <div class="box" style="background:#dcf7ea"><b>٢ · الأُسس</b></div>
+    <div class="box" style="background:#fff3bf"><b>٣ · الضرب أو القسمة</b> من اليسار لليمين</div>
+    <div class="box" style="background:#ffe3e3"><b>٤ · الجمع أو الطرح</b> من اليسار لليمين</div>
+</div>
+<p>«من اليسار لليمين» معناها: لو فيه ضرب وقسمة جنب بعض، نبدأ بالأولى اللي على الشمال. ونفس الكلام للجمع والطرح.</p>
+</section>
+<section>
+  <h2>٤ · الأُس: صورة مختصرة للضرب المتكرر</h2>
+  <div class="say" id="s4"></div>
+<p>الكتاب بيسأل: إزاي نضع صورة أُسية بالأساس ١٠ في أبسط صورة؟</p>
+<p class="center big"><span class="ltr">10² = 10 × 10 = 100</span></p>
+<p class="center big"><span class="ltr">10³ = 10 × 10 × 10 = 1,000</span></p>
+<p>العملية المشابهة هتستخدميها لأي أساس مش ١٠: نكتب الأساس مضروب في نفسه بعدد مرات الأس.</p>
+<p><b>أسئلة الكتاب:</b></p>
+<p>أ · القيمة الأُسّية <span class="ltr">9²</span> : <b>الأساس ٩</b> (العدد اللي بيتكرر في الضرب)، <b>الأس ٢</b> (عدد مرات التكرار). صيغتها في أبسط صورة: <span class="ltr">9 × 9 = 81</span>.</p>
+<p>ب · القيمة الأُسّية <span class="ltr">2³</span> : الأساس ٢، والأس ٣. في أبسط صورة: <span class="ltr">2 × 2 × 2 = 8</span>.</p>
+</section>
+<section>
+  <h2>٥ · مين حلّها صح؟ ثلاث تلميذات</h2>
+  <div class="say" id="s5"></div>
+<p>طُلب من ثلاث تلميذات وضع التعبير العددي ده في أبسط صورة، وكانت إجاباتهم مختلفة تمامًا:</p>
+<p class="center big"><span class="ltr">8 + 2(6 − 2) ÷ 2³</span></p>
+<p><b>إجابة منة (صح):</b></p>
+<p>١ · القوس الأول: <span class="ltr">6 − 2 = 4</span></p>
+<p>٢ · الأس: <span class="ltr">2³ = 8</span></p>
+<p>٣ · الضرب: <span class="ltr">2 × 4 = 8</span></p>
+<p>٤ · القسمة: <span class="ltr">8 ÷ 8 = 1</span></p>
+<p>٥ · الجمع: <b><span class="ltr">8 + 1 = 9</span></b> ✔</p>
+<p><b>أمنية</b> غلطت لأنها ضربت ٨ في ٢ الأول (بدل ما تحسب القوس والأس الأول)، فطلعت ٨٠٠٠. <b>هديل</b> غلطت لأنها ما حسبتش ٢³ صح: كتبته ٢² وبعدين رفعت ناتج الجمع لأس، فطلعت ١٫٧٢٨. الصح: نبدأ بالقوس، وبعدين الأس، وبعدين الضرب والقسمة، وفي الآخر الجمع.</p>
+</section>
+<section>
+  <h2>٦ · تعبير عددي فيه أُس</h2>
+  <div class="say" id="s6"></div>
+<p>الكتاب بيطلب: ضعي التعبير ده في أبسط صورة:</p>
+<p class="center big"><span class="ltr">(15 − 9) + 3 × 4² ÷ 2</span></p>
+<p>١ · الأقواس: <span class="ltr">15 − 9 = 6</span></p>
+<p>٢ · الأس: <span class="ltr">4² = 16</span></p>
+<p>٣ · الضرب: <span class="ltr">3 × 16 = 48</span></p>
+<p>٤ · القسمة: <span class="ltr">48 ÷ 2 = 24</span></p>
+<p>٥ · الجمع: <b><span class="ltr">6 + 24 = 30</span></b></p>
+<p><b>ترتيب العمليات (من الأولى للأخيرة):</b> الأقواس ثم الأُسس ثم الضرب والقسمة ثم الجمع والطرح.</p>
+</section>
+<section>
+  <h2>٧ · جرّبي بنفسك: حاسبة الأس</h2>
+  <div class="say" id="s7"></div>
+<p>اكتبي الأساس والأس وأنا أحسب القيمة:</p>
+<div style="display:flex;gap:10px"><input type="text" id="ga" inputmode="decimal" placeholder="الأساس" autocomplete="off"><input type="text" id="gb" inputmode="decimal" placeholder="الأس (٢ أو ٣...)" autocomplete="off"></div>
+<div id="gres"></div>
+</section>
+<p class="center"><small>خدي وقتك، ومتحلّيش كل الأسئلة مرة واحدة. لو غلطتي في سؤال، ده مش مشكلة: الشرح اللي بعده هو اللي بيعلمك.</small></p>
+<section id="quiz">
+  <h2>وقت التمرين</h2>
+  <div id="qbox"></div>
+</section>
+<section id="quiz2" class="minis">
+  <h2>أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان: اختاري، أكملي، صح وخطأ، ومسألة. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+</main>
+<script src="../engine.js"></script>
+<script>
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنتعلم ترتيب العمليات مع الأُسس.');
+say('s1','happy','هنراجع الترتيب ونحسب الأس.');
+say('s2','think','أحيانًا الترتيب مهم وأحيانًا لأ.');
+say('s3','happy','أقواس، أسس، ضرب وقسمة، جمع وطرح.');
+say('s4','happy','الأس يعني ضرب متكرر.');
+say('s5','think','شوفي مين حلها صح.');
+say('s6','cheer','نفس الخطوات مع تعبير جديد.');
+say('s7','cheer','جربي أي أساس وأس!');
+const sg=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/٫/g,'.');
+const ga=document.getElementById('ga'),gb=document.getElementById('gb'),gres=document.getElementById('gres');
+function gupd(){
+ const b=parseFloat(sg(ga.value)),e=parseInt(sg(gb.value),10);
+ if(isNaN(b)||isNaN(e)||e<1||e>8||Math.abs(b)>1000){gres.innerHTML='<p><small>اكتبي أساس وأس من ١ لـ ٨.</small></p>';return;}
+ const arr=Array(e).fill(sg(ga.value));
+ gres.innerHTML='<p class="center big"><span class="ltr">'+sg(ga.value)+'^'+e+' = '+arr.join(' × ')+' = '+Math.pow(b,e)+'</span></p>';
+}
+ga.addEventListener('input',gupd);gb.addEventListener('input',gupd);
+const Q=[
+{
+"t": "mc",
+"q": "الأساس في 9² هو:",
+"a": "9",
+"w": [
+"2",
+"18",
+"81"
+],
+"e": "الأساس هو العدد اللي بيتكرر في الضرب.",
+"lv": "سهل"
+},
+{
+"t": "mc",
+"q": "الأس في 2³ هو:",
+"a": "3",
+"w": [
+"2",
+"6",
+"8"
+],
+"e": "الأس بيقول عدد مرات تكرار الأساس.",
+"lv": "سهل"
+},
+{
+"t": "mc",
+"q": "10² =",
+"a": "100",
+"w": [
+"20",
+"12",
+"1000"
+],
+"e": "١٠ × ١٠ = ١٠٠.",
+"lv": "سهل"
+},
+{
+"t": "tf",
+"q": "الأقواس هي أول خطوة في ترتيب العمليات.",
+"a": true,
+"e": "الأقواس أولًا ثم الأُسس.",
+"lv": "سهل"
+},
+{
+"t": "mc",
+"q": "10³ =",
+"a": "1000",
+"w": [
+"30",
+"100",
+"10000"
+],
+"e": "١٠ × ١٠ × ١٠ = ١٠٠٠.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "2³ =",
+"a": "8",
+"w": [
+"6",
+"9",
+"5"
+],
+"e": "٢ × ٢ × ٢ = ٨.",
+"lv": "متوسط"
+},
+{
+"t": "num",
+"q": "8 + 2(6 − 2) ÷ 2³ = ....... (اكتبي الرقم)",
+"a": "9",
+"e": "٦−٢=٤ ثم ٢³=٨ ثم ٢×٤=٨ ثم ٨÷٨=١ ثم ٨+١=٩.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "الترتيب الصحيح بعد الأقواس:",
+"a": "الأسس ثم الضرب والقسمة ثم الجمع والطرح",
+"w": [
+"الجمع ثم الأسس ثم الضرب",
+"الضرب ثم الأسس ثم الجمع",
+"الجمع والطرح ثم الأسس"
+],
+"e": "الترتيب: أقواس، أسس، ضرب وقسمة، جمع وطرح.",
+"lv": "متوسط"
+},
+{
+"t": "num",
+"q": "(15 − 9) + 3 × 4² ÷ 2 = ....... (اكتبي الرقم)",
+"a": "30",
+"e": "١٥−٩=٦ ثم ٤²=١٦ ثم ٣×١٦=٤٨ ثم ٤٨÷٢=٢٤ ثم ٦+٢٤=٣٠.",
+"lv": "صعب"
+},
+{
+"t": "mc",
+"q": "3 + 2 × 4² =",
+"a": "35",
+"w": [
+"80",
+"400",
+"19"
+],
+"e": "٤²=١٦ ثم ٢×١٦=٣٢ ثم ٣+٣٢=٣٥.",
+"lv": "صعب"
+}
+];
+const QM=[
+{
+"t": "mc",
+"q": "قيمة 3² + 1 = ......",
+"a": "10",
+"w": [
+"7",
+"4",
+"9"
+],
+"e": "٣² = ٩ ثم ٩+١ = ١٠.",
+"h": "اختاري الإجابة الصحيحة:"
+},
+{
+"t": "tf",
+"q": "الأس يسبق الضرب في ترتيب العمليات.",
+"a": true,
+"e": "أقواس ثم أسس ثم ضرب وقسمة.",
+"h": "ضعي علامة (صح) أو (خطأ):"
+},
+{
+"t": "num",
+"q": "قيمة 20 − 3 × 4 = ....... (اكتبي الرقم)",
+"a": "8",
+"e": "٣×٤=١٢ ثم ٢٠−١٢=٨.",
+"h": "أكملي:"
+},
+{
+"t": "mc",
+"q": "قيمة 5 + (9 − 6) × 2² = ......",
+"a": "17",
+"w": [
+"21",
+"32",
+"13"
+],
+"e": "٩−٦=٣ ثم ٢²=٤ ثم ٣×٤=١٢ ثم ٥+١٢=١٧.",
+"h": "اختاري الإجابة الصحيحة:"
+},
+{
+"t": "tf",
+"q": "2³ = 2 × 3",
+"a": false,
+"e": "٢³ = ٢×٢×٢ = ٨ ، مش ٢×٣.",
+"h": "ضعي علامة (صح) أو (خطأ):"
+},
+{
+"t": "mc",
+"q": "مسألة: الأساس 5 والأس 2. القيمة هي ......",
+"a": "25",
+"w": [
+"10",
+"7",
+"52"
+],
+"e": "٥² = ٥×٥ = ٢٥.",
+"h": "مسألة:"
+}
+];
+quiz('qbox',Q,{key:'m6_best34',label:'34',main:true});
+quiz('qbox2',QM,{key:'m6_bestm34',label:'34م'});
+</script>
+</body></html>
