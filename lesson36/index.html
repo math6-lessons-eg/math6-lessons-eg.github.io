@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · استكشاف المدرج التكراري</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.eq{display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.box{border-radius:18px;padding:12px 14px;flex:1;min-width:130px;text-align:center}
+.ok{background:#dcf7ea;border:3px solid var(--g)}
+.no{background:#ffe3e3;border:3px solid var(--r)}
+.rules{display:grid;gap:12px}
+.rule{border-radius:20px;padding:12px 14px;color:#2b2350;border:3px solid #0000001a}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+button.alt{background:#ffd23f;color:#2b2350;box-shadow:0 5px 0 #c9a227}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.hero .em{width:100px;height:100px;border-radius:50%;background:#ffd23f;color:#6c4bd8;font-weight:800;line-height:96px;margin:0 auto 6px}
+.center{text-align:center}
+small{color:#6b6490}
+.lvl{border-radius:10px;padding:1px 10px;color:#fff;font-size:16px}.l1{background:#1fa971}.l2{background:#f59f00}.l3{background:#e5484d}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350;transform:rotate(0)}
+.hero .bub{color:#2b2350}
+.sv{display:block;margin:6px auto;max-width:100%}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700}
+.term{border-radius:16px;border:3px solid #2b2350;padding:6px 14px;margin:4px;font-size:24px;font-weight:800;background:#f2eeff;display:inline-block}
+.term .hot{border-bottom:4px solid var(--r)}
+.chip{display:inline-flex;min-width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;font-weight:800;font-size:24px;border:3px solid #2b2350;padding:0 10px;margin:3px}
+.chip.p{background:#bff0d8}
+.chip.c{cursor:pointer;background:#f2eeff}
+.chip.sel{background:#ffd23f}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say" id="s0"></div>
+  <span class="tag">الوحدة ٦ · الدرس ٢</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">استكشاف المدرج التكراري</h1>
+  <p>هنتعرف على المدرج التكراري وخصائصه.</p>
+</section>
+<section>
+  <h2>شاهدي الفيديو</h2>
+  <p>فيديو الدرس ده لسه مش جاهز. اقري الملخص اللي تحت وحلّي الأسئلة، والفيديو هيتضاف هنا قريب.</p>
+</section>
+<section>
+  <h2>١ · هدف الدرس</h2>
+  <div class="say" id="s1"></div>
+<p>نستكشف <b>خصائص المدرجات التكرارية</b>.</p>
+<p><small>الممارسة: نستخدم النماذج مع مسائل الرياضيات.</small></p>
+</section>
+<section>
+  <h2>٢ · استكشفي: الذهاب إلى السينما</h2>
+  <div class="say" id="s2"></div>
+<p>ناس كتير بتروح السينما في المساء أو في إجازة نهاية الأسبوع عشان تشوف أفلام مغامرات أو دراما مؤثرة أو قصص مخيفة.</p>
+<p><b>هيا نتحدث:</b> هل بتستمتعي بالذهاب للسينما؟ بتروحي مع أسرتك ولا مع صحابك؟ إيه أنواع الأفلام اللي بتفضليها؟</p>
+<p>فصل أميرة جمع معلومات عن الناس اللي بتروح السينما، واستخدمت <b>مخططات التمثيل بالنقاط</b> لعرضها.</p>
+</section>
+<section>
+  <h2>٣ · مخطط التمثيل بالنقاط</h2>
+  <div class="say" id="s3"></div>
+<p>مخطط التمثيل بالنقاط بيعرض كل معلومة <b>بنقطة</b> فوق <b>خط أعداد</b>. لو قيمة اتكررت، نحط النقط فوق بعض.</p>
+<p>مثال الكتاب: «الأفلام اللي عُرضت في السينما الشهر الماضي». لو شفتي النقط فوق الأعداد ٠ و ١ و ٢ و ٣ و ٥ و ٩، العدد اللي عليه نقط أكتر هو القيمة الأكتر تكرارًا.</p>
+<p>أسئلة الكتاب: كم شخصًا شارك في الاستبيان؟ <b>نعد كل النقط</b>. وإيه المعلومات التانية اللي نقدر نعرفها من الرسم؟ (أكتر قيمة تكرارًا، أصغر وأكبر قيمة، وهل البيانات متقاربة أو متفرقة).</p>
+</section>
+<section>
+  <h2>٤ · خصائص مخططات النقاط</h2>
+  <div class="say" id="s4"></div>
+<p>الكتاب بيطلب نحدد أي الخصائص دي مشتركة بين <b>كل</b> مخططات النقاط:</p>
+<table><tr><th>الخاصية</th><th>صح أم خطأ؟</th></tr>
+<tr><td>لازم يكون له عنوان</td><td>صح ✔</td></tr>
+<tr><td>البيانات موضحة فوق خط أعداد</td><td>صح ✔</td></tr>
+<tr><td>فيه ٢٠ معلومة بالظبط</td><td>خطأ ✘ (العدد بيختلف)</td></tr>
+<tr><td>كل معلومة تُمثل بنقطة</td><td>صح ✔</td></tr>
+<tr><td>خط الأعداد لازم يبدأ بصفر</td><td>خطأ ✘</td></tr>
+<tr><td>توضيح الوحدات المستخدمة في قياس البيانات</td><td>صح ✔</td></tr>
+<tr><td>نعرف عدد الملاحظات بجمع النقط</td><td>صح ✔</td></tr>
+<tr><td>نحدد الأعداد اللي لها نقط فقط</td><td>خطأ ✘ (خط الأعداد بيشمل كل الأعداد)</td></tr></table>
+<p><small>التصنيف ده من فهمنا للدرس، ممكن المعلمة تضيف عليه.</small></p>
+</section>
+<section>
+  <h2>٥ · التمثيل البياني بالأعمدة والمدرج التكراري</h2>
+  <div class="say" id="s5"></div>
+<p>فصل أميرة رسم تمثيلين بالأعمدة: «الممثل المفضل» و«السينما المفضلة»، لعادات مجموعات مختلفة في مشاهدة الأفلام.</p>
+<p>الأعمدة بتعرض <b>أقسام منفصلة</b> (أسماء ممثلين، أنواع سينما) وبين الأعمدة مسافات.</p>
+<p>وبعدين رسموا <b>مدرجات تكرارية</b>: «مدة الفيلم بالدقائق» و«ساعات مشاهدة الأفلام هذا الشهر». المدرج التكراري بيعرض بيانات <b>مرتبة في فترات</b> متتالية (زي ٠-٢٩ و ٣٠-٥٩ ...)، والأعمدة <b>متلاصقة</b>.</p>
+</section>
+<section>
+  <h2>٦ · خصائص المدرج التكراري</h2>
+  <div class="say" id="s6"></div>
+<table><tr><th>الخاصية</th><th>صح أم خطأ؟</th></tr>
+<tr><td>له عنوان وتسمية لكل محور</td><td>صح ✔</td></tr>
+<tr><td>بيعرض نقاط البيانات الفردية</td><td>خطأ ✘ (بيعرض فترات)</td></tr>
+<tr><td>بيعرض البيانات مجمعة في فترات</td><td>صح ✔</td></tr>
+<tr><td>الأعمدة متلاصقة</td><td>صح ✔</td></tr>
+<tr><td>لا توجد فجوات أو تداخلات بين الفترات</td><td>صح ✔</td></tr></table>
+<p>الفترات في أمثلة الكتاب كلها بنفس الطول.</p>
+<p><b>التشابه والاختلاف:</b> المدرج التكراري والتمثيل بالأعمدة الاتنين فيهم أعمدة وعنوان ومحورين. الفرق: الأعمدة منفصلة وللأقسام، والمدرج متلاصق وللفترات الرقمية.</p>
+</section>
+<section>
+  <h2>٧ · جرّبي: في أي فترة؟</h2>
+  <div class="say" id="s7"></div>
+<p>اكتبي عدد وأنا أقولك هو في أنهي فترة طولها ١٠ (زي ٠-٩ و ١٠-١٩):</p>
+<input type="text" id="ga" inputmode="numeric" placeholder="العدد" autocomplete="off">
+<div id="gres"></div>
+</section>
+<p class="center"><small>خدي وقتك، ومتحلّيش كل الأسئلة مرة واحدة. لو غلطتي في سؤال، ده مش مشكلة: الشرح اللي بعده هو اللي بيعلمك.</small></p>
+<section id="quiz">
+  <h2>وقت التمرين</h2>
+  <div id="qbox"></div>
+</section>
+<section id="quiz2" class="minis">
+  <h2>أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان: اختاري، أكملي، صح وخطأ، ومسألة. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+</main>
+<script src="../engine.js"></script>
+<script>
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنتعرف على المدرج التكراري.');
+say('s1','happy','هنستكشف خصائصه.');
+say('s2','think','النقط بتوضح كل معلومة.');
+say('s3','happy','نعد النقط.');
+say('s4','think','الأعمدة والمدرج مختلفين.');
+say('s5','think','المدرج فترات متلاصقة.');
+say('s6','cheer','جربي أي عدد!');
+const sg=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d));
+const ga=document.getElementById('ga'),gres=document.getElementById('gres');
+ga.addEventListener('input',()=>{const x=parseInt(sg(ga.value),10);
+ if(isNaN(x)||x<0||x>1000){gres.innerHTML='<p><small>اكتبي عدد من ٠ لـ ١٠٠٠.</small></p>';return;}
+ const lo=Math.floor(x/10)*10;gres.innerHTML='<p class="center big"><span class="ltr">'+x+' ∈ ['+lo+' - '+(lo+9)+']</span></p>';});
+const Q=[
+{
+"t": "mc",
+"q": "مخطط التمثيل بالنقاط بيعرض كل معلومة بـ:",
+"a": "نقطة",
+"w": [
+"عمود",
+"فترة",
+"خط"
+],
+"e": "كل معلومة نقطة فوق خط الأعداد.",
+"lv": "سهل"
+},
+{
+"t": "tf",
+"q": "المدرج التكراري بيعرض البيانات مجمعة في فترات.",
+"a": true,
+"e": "فترات متتالية.",
+"lv": "سهل"
+},
+{
+"t": "tf",
+"q": "أعمدة المدرج التكراري متلاصقة.",
+"a": true,
+"e": "لا فجوات بين الفترات.",
+"lv": "سهل"
+},
+{
+"t": "mc",
+"q": "لمعرفة عدد المشاركين من مخطط نقاط نعمل إيه؟",
+"a": "نعد كل النقط",
+"w": [
+"نجمع الأعداد على الخط",
+"نختار أكبر عدد",
+"نعد الأعداد فقط"
+],
+"e": "كل نقطة تمثل معلومة واحدة.",
+"lv": "متوسط"
+},
+{
+"t": "tf",
+"q": "خط الأعداد في مخطط النقاط لازم يبدأ بصفر.",
+"a": false,
+"e": "مش شرط.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "أي تمثيل مناسب لمقارنة «الممثل المفضل» لـ ٤ ممثلين؟",
+"a": "أعمدة منفصلة",
+"w": [
+"مدرج تكراري",
+"مخطط نقاط فقط",
+"خط أعداد"
+],
+"e": "ممثلين = أقسام منفصلة.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "أي تمثيل مناسب لعرض «مدة الفيلم» مجمعة في فترات؟",
+"a": "مدرج تكراري",
+"w": [
+"أعمدة منفصلة",
+"قائمة أسماء",
+"صورة"
+],
+"e": "بيانات رقمية في فترات.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "الفرق الأساسي بين الأعمدة والمدرج التكراري:",
+"a": "المدرج أعمدته متلاصقة وللفترات",
+"w": [
+"الأعمدة لها عنوان والمدرج لا",
+"المدرج للنقط الفردية",
+"لا فرق"
+],
+"e": "المدرج متلاصق.",
+"lv": "صعب"
+},
+{
+"t": "mc",
+"q": "أي ترتيب فترات صحيح في مدرج؟",
+"a": "٠-٩ ثم ١٠-١٩ ثم ٢٠-٢٩",
+"w": [
+"٠-٩ ثم ١٠-١٩ ثم ٢٥-٢٩",
+"٠-٩ ثم ١٠-١٩ ثم ١٥-٢٤",
+"٠-٩ ثم ٥-١٤"
+],
+"e": "الفترات متتالية بدون فجوات.",
+"lv": "صعب"
+},
+{
+"t": "tf",
+"q": "مدرج تكراري ممكن يتبقى فيه فجوة بين فترتين.",
+"a": false,
+"e": "لازم لا فجوات ولا تداخل.",
+"lv": "صعب"
+}
+];
+const QM=[
+{
+"t": "mc",
+"q": "في المدرج التكراري الأعمدة ......",
+"a": "متلاصقة",
+"w": [
+"منفصلة",
+"نقط",
+"خطوط"
+],
+"e": "لا فجوات.",
+"h": "اختاري الإجابة الصحيحة:"
+},
+{
+"t": "tf",
+"q": "مخطط النقاط يمثل كل معلومة بنقطة.",
+"a": true,
+"e": "صح.",
+"h": "ضعي علامة (صح) أو (خطأ):"
+},
+{
+"t": "mc",
+"q": "بيانات عن أنواع الأفلام المفضلة تُمثل بـ ......",
+"a": "أعمدة منفصلة",
+"w": [
+"مدرج تكراري",
+"خط أعداد",
+"نقطة واحدة"
+],
+"e": "أنواع = أقسام.",
+"h": "اختاري الإجابة الصحيحة:"
+},
+{
+"t": "num",
+"q": "عدد النقط في مخطط ٧ نقط فوق ٢ و ٥ نقط فوق ٣ هو ....... (اكتبي الرقم)",
+"a": "12",
+"e": "٧+٥=١٢.",
+"h": "أكملي:"
+},
+{
+"t": "tf",
+"q": "المدرج التكراري يعرض بيانات مجمعة في فترات.",
+"a": true,
+"e": "صح.",
+"h": "ضعي علامة (صح) أو (خطأ):"
+},
+{
+"t": "mc",
+"q": "عدد قيم في فترات المدرج: ٣ و ٥ و ٢ . المجموع هو ......",
+"a": "10",
+"w": [
+"8",
+"15",
+"5"
+],
+"e": "٣+٥+٢=١٠.",
+"h": "مسألة:"
+}
+];
+quiz('qbox',Q,{key:'m6_best36',label:'36',main:true});
+quiz('qbox2',QM,{key:'m6_bestm36',label:'36م'});
+</script>
+</body></html>
