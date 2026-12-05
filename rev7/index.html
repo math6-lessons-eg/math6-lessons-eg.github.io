@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · مراجعة الوحدة ٧</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.ok{background:#dcf7ea;border:3px solid var(--g);border-radius:18px;padding:12px 14px;margin:10px 0}
+.no{background:#ffe3e3;border:3px solid var(--r);border-radius:18px;padding:12px 14px;margin:10px 0}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.center{text-align:center}
+small{color:#6b6490}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350}
+.hero .bub{color:#2b2350}
+.top .st{display:inline-flex;align-items:center;gap:4px}
+.top .st svg{width:22px;height:22px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:19px}
+td,th{border:2px solid #e3ddf7;padding:6px 8px;text-align:center}
+th{background:#f2eeff}
+.av{font-family:Arial,sans-serif;direction:ltr;unicode-bidi:isolate;display:inline-block}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say"><div class="bub">أهلاً يا ساره! أنا <b>ميمي</b>. النهارده مراجعة الوحدة ٧ كلها: توازن البيانات ونقطة الاتزان، وتفسير الوسط الحسابي، والوسيط والمنوال والقيم المتطرفة، والمدى. خدي نفس عميق، وهنفتكر كل حاجة مع بعض.</div></div>
+  <span class="tag">مراجعة الوحدة ٧</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">مراجعة مقاييس النزعة المركزية والتشتت</h1>
+  <p>الوحدة كلها في صفحة واحدة: نفتكر القواعد، وبعدين نجرّب ٢٠ سؤال و٦ أسئلة على نمط الوزارة.</p>
+</section>
+<section>
+  <h2>١ · خريطة الوحدة</h2>
+  <div class="say"><div class="bub">دي الدروس اللي هنراجعها. اقرأي السطر بتاع كل درس بسرعة.</div></div>
+  <table>
+    <tr><th>الدرس</th><th>الفكرة في سطر</th></tr>
+    <tr><td>استكشاف توازن مجموعات البيانات</td><td>نقطة الاتزان هي الوسط الحسابي: المجموع ÷ العدد</td></tr>
+    <tr><td>تفسير الوسط الحسابي</td><td>المتوسط هو النصيب المتساوي لكل واحد</td></tr>
+    <tr><td>الوسيط والمنوال والقيم المتطرفة</td><td>القيمة اللي في النص، والأكثر تكرارًا، والقيمة البعيدة</td></tr>
+    <tr><td>استكشاف المدى</td><td>المدى = العظمى − الصغرى، وبيقيس الانتشار</td></tr>
+  </table>
+</section>
+<section>
+  <h2>٢ · القواعد اللي محتاجينها</h2>
+  <div class="say"><div class="bub">القواعد دي هي الزتونة. لو حفظتيها، الأسئلة كلها هتبقى سهلة.</div></div>
+  <div class="ok"><b>نقطة الاتزان:</b> البيانات على خط الأعداد بتتزن حوالين قيمة واحدة، وهي نفسها <b>الوسط الحسابي</b>.</div>
+  <div class="ok"><b>الوسط الحسابي:</b> المتوسط = مجموع القيم ÷ عددها. وهو كمان <b>النصيب المتساوي</b>: اللي كل واحد ياخده لو وُزّعت القيم بالتساوي.</div>
+  <div class="ok"><b>مثال:</b> ٢٢، ١٩، ٢٧، ٢٥، ٢٩، ٢١، ٢٥: المجموع ١٦٨ ÷ ٧ = ٢٤ تلميذ في الفصل.</div>
+  <div class="ok"><b>متوسط عددين:</b> هو النقطة اللي في نص المسافة بينهم: ٣٩ و ٥١ ← (٣٩ + ٥١) ÷ ٢ = ٤٥.</div>
+  <div class="ok"><b>الوسيط:</b> القيمة الوسطى بعد الترتيب تصاعديًا. ولو العدد زوجي، بناخد متوسط القيمتين اللي في النص: وسيط ٢، ٤، ٦، ١٠ هو (٤ + ٦) ÷ ٢ = ٥.</div>
+  <div class="ok"><b>المنوال:</b> القيمة الأكثر تكرارًا. وممكن يكون فيه أكتر من منوال، أو مفيش منوال خالص.</div>
+  <div class="ok"><b>القيمة المتطرفة:</b> قيمة بعيدة جدًا عن باقي البيانات، زي ٩ بين ٠ و ٢ في عدد الأشقاء.</div>
+  <div class="ok"><b>تأثيرها:</b> في ٢، ٣، ٣، ٤، ١٠٠ المتوسط ٢٢٫٤ (مش بيمثل البيانات)، لكن الوسيط ٣. فلو فيه قيمة متطرفة، الوسيط أعدل وصف.</div>
+  <div class="ok"><b>المدى:</b> العظمى − الصغرى، وبيقيس <b>الانتشار</b>. مثال: ٣، ٧، ٥، ١٢، ٩ ← ١٢ − ٣ = ٩.</div>
+  <div class="ok"><b>المدى والقيمة المتطرفة:</b> قيمة واحدة بعيدة بتكبّر المدى جدًا، فبنبص على الوسيط كمان.</div>
+  <div class="ok"><b>من التمثيل بالنقاط:</b> المدى سهل، لأننا بنشوف العظمى والصغرى. ومن <b>المدرج التكراري</b> مش دقيق لأن البيانات في فئات.</div>
+  <div class="ok"><b>الفرق بينهم:</b> المتوسط والوسيط والمنوال بيوصفوا <b>النص</b>، والمدى بيوصف <b>الانتشار</b>، فبنستخدمهم مع بعض.</div>
+  </section>
+<section>
+  <h2>٣ · جرّبي بنفسك</h2>
+  <div class="say"><div class="bub">اكتبي ٨ أعداد، وأنا أرتبها وأطلع الوسيط والربيعين والمدى.</div></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <input type="text" id="v1" value="22" style="flex:1;min-width:48px">
+    <input type="text" id="v2" value="19" style="flex:1;min-width:48px">
+    <input type="text" id="v3" value="27" style="flex:1;min-width:48px">
+    <input type="text" id="v4" value="25" style="flex:1;min-width:48px">
+    <input type="text" id="v5" value="29" style="flex:1;min-width:48px">
+    <input type="text" id="v6" value="21" style="flex:1;min-width:48px">
+    <input type="text" id="v7" value="25" style="flex:1;min-width:48px">
+    <input type="text" id="v8" value="24" style="flex:1;min-width:48px">
+  </div>
+  <p class="center"><button id="vgo">احسبي</button></p>
+  <div id="vres"></div>
+</section>
+<section id="quiz">
+  <h2>٤ · وقت التمرين (٢٠ سؤال)</h2>
+  <div id="qbox"></div>
+</section>
+<section id="quiz2" class="minis">
+  <h2>٥ · أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+</main>
+<script src="../engine.js"></script>
+<script>
+const QQ=[
+{lv:'سهل',t:'mc',q:'نقطة الاتزان في البيانات هي:',a:'الوسط الحسابي',w:['الوسيط', 'المنوال', 'المدى'],e:'نقطة الاتزان = الوسط الحسابي.'},
+{lv:'سهل',t:'num',q:'متوسط ٢، ٣، ٤ = .....',a:['3','٣'],w:[],e:'المجموع ٩ ÷ ٣ = ٣.'},
+{lv:'سهل',t:'mc',q:'النصيب المتساوي بنلاقيه بـ:',a:'المجموع ÷ العدد',w:['العظمى − الصغرى', 'العدد × ٢', 'القيمة اللي في النص'],e:'ده المتوسط.'},
+{lv:'سهل',t:'num',q:'٢٠ قلم اتوزعوا على ٥ تلاميذ بالتساوي، كل واحد ياخد .....',a:['4','٤'],w:[],e:'٢٠ ÷ ٥ = ٤.'},
+{lv:'سهل',t:'mc',q:'الوسيط هو:',a:'القيمة الوسطى بعد الترتيب',w:['القيمة الأكثر تكرارًا', 'أكبر قيمة', 'المجموع ÷ العدد'],e:'لازم نرتب الأول.'},
+{lv:'سهل',t:'mc',q:'منوال ١، ٢، ٢، ٣ هو:',a:'٢',w:['١', '٣', '٤'],e:'الـ ٢ اتكرر أكتر.'},
+{lv:'سهل',t:'tf',q:'القيمة المتطرفة قيمة بعيدة جدًا عن باقي البيانات.',a:true,w:[],e:'زي ٩ بين ٠ و ٢.'},
+{lv:'سهل',t:'mc',q:'المدى =',a:'العظمى − الصغرى',w:['العظمى + الصغرى', 'المجموع ÷ العدد', 'الصغرى − العظمى'],e:'بنطرح الصغرى من العظمى.'},
+{lv:'سهل',t:'num',q:'وسيط ٣، ٥، ٧، ٩، ١١ = .....',a:['7','٧'],w:[],e:'القيمة اللي في النص.'},
+{lv:'سهل',t:'tf',q:'التمثيل بالنقاط بيساعدنا نشوف نقطة الاتزان.',a:true,w:[],e:'النقط بتورينا التوازن.'},
+{lv:'متوسط',t:'num',q:'متوسط ١٠، ١٢، ١٤، ١٦ = .....',a:['13','١٣'],w:[],e:'٥٢ ÷ ٤ = ١٣.'},
+{lv:'متوسط',t:'mc',q:'في ٢، ٣، ٣، ٤، ١٠٠ الوسيط هو:',a:'٣',w:['٤', '١٠٠', '٢٢٫٤'],e:'القيمة اللي في النص بعد الترتيب.'},
+{lv:'متوسط',t:'mc',q:'في ٢، ٣، ٣، ٤، ١٠٠ المتوسط هو:',a:'٢٢٫٤',w:['٣', '٤', '١٢'],e:'١١٢ ÷ ٥ = ٢٢٫٤.'},
+{lv:'متوسط',t:'num',q:'مدى ١٠، ١٢، ١٤، ١٦ = .....',a:['6','٦'],w:[],e:'١٦ − ١٠ = ٦.'},
+{lv:'متوسط',t:'num',q:'عدد التلاميذ في ٧ فصول متوسطهم ٢٤. مجموع التلاميذ = .....',a:['168','١٦٨'],w:[],e:'٢٤ × ٧ = ١٦٨.'},
+{lv:'متوسط',t:'tf',q:'القيمة المتطرفة بتأثر على المتوسط أكتر من الوسيط.',a:true,w:[],e:'المتوسط بيتحرك ناحيتها.'},
+{lv:'متوسط',t:'mc',q:'الوسيط في الربيع والصيف ٢٠، ومدى الربيع ١٤ ومدى الصيف ١٠. الأكثر تشتتًا:',a:'الربيع',w:['الصيف', 'الاتنين زي بعض', 'مش نعرف'],e:'المدى الأكبر = تشتت أكبر.'},
+{lv:'صعب',t:'mc',q:'إمتى نستخدم الوسيط؟',a:'عند وجود قيمة متطرفة أو بيانات مائلة',w:['لما البيانات متماثلة', 'لما مفيش قيم متطرفة', 'لما كل القيم متساوية'],e:'الوسيط أعدل في الحالة دي.'},
+{lv:'صعب',t:'num',q:'مدى ٢، ٣، ٣، ٤، ١٠٠ = .....',a:['98','٩٨'],w:[],e:'١٠٠ − ٢ = ٩٨.'},
+{lv:'صعب',t:'tf',q:'المدرج التكراري ما بيديش المدى بدقة.',a:true,w:[],e:'البيانات متجمعة في فئات.'}
+];
+const QQM=[
+{lv:'سهل',t:'num',q:'مجموع ٥ قيم ٢٠. النصيب المتساوي = .....',a:['4','٤'],w:[],e:'٢٠ ÷ ٥ = ٤.'},
+{lv:'سهل',t:'num',q:'منوال ٣، ٣، ٥، ٧ = .....',a:['3','٣'],w:[],e:'الـ ٣ اتكرر مرتين.'},
+{lv:'متوسط',t:'num',q:'وسيط ٥، ٦، ٧، ٨، ٩، ١٠ = .....',a:['7.5','٧٫٥','7٫5','٧.٥'],w:[],e:'(٧ + ٨) ÷ ٢ = ٧٫٥.'},
+{lv:'متوسط',t:'mc',q:'بيانات كلها ٥، ٥، ٥، ٥. المدى =',a:'٠',w:['٥', '١٠', 'مش معروف'],e:'العظمى = الصغرى.'},
+{lv:'متوسط',t:'tf',q:'ممكن يكون فيه أكتر من منوال في نفس البيانات.',a:true,w:[],e:'لو أكتر من قيمة اتكررت بنفس العدد.'},
+{lv:'صعب',t:'mc',q:'٤ قيم مجموعها ٤٠. المتوسط =',a:'١٠',w:['٤', '٤٠', '١٤'],e:'٤٠ ÷ ٤ = ١٠.'}
+];
+function ar2(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]});}
+function num(s){s=(s||'').replace(/[\u2066\u2069\s]/g,'').replace(/\u2212/g,'-').replace(/[\u0660-\u0669]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});return s===''?NaN:+s;}
+function med(a){var n=a.length;return n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2;}
+document.getElementById('vgo').onclick=function(){
+ var out=document.getElementById('vres'),v=[],bad=false;
+ for(var i=1;i<=8;i++){var x=num(document.getElementById('v'+i).value);if(isNaN(x)){bad=true;break;}v.push(x);}
+ if(bad){out.innerHTML='<div class="no">اكتبي ٨ أعداد.</div>';return;}
+ var sum=0;v.forEach(function(x){sum+=x;});
+ var sorted=v.slice().sort(function(a,b){return a-b;});
+ var m=med(sorted);
+ var cnt={},mx=0;v.forEach(function(x){cnt[x]=(cnt[x]||0)+1;if(cnt[x]>mx)mx=cnt[x];});
+ var mo=[];if(mx>1){Object.keys(cnt).forEach(function(k){if(cnt[k]===mx)mo.push(+k);});}
+ var rng=sorted[7]-sorted[0], mean=sum/8;
+ var f=function(x){return ar2(Math.round(x*100)/100);};
+ out.innerHTML='<div class="ok">المجموع <span class="av">'+sum+'</span> ÷ <span class="av">8</span> = المتوسط '+f(mean)+'<br>الوسيط '+f(m)+' · المنوال '+(mo.length?mo.map(ar2).join('، '):'مفيش')+'<br>المدى = '+ar2(sorted[7])+' − '+ar2(sorted[0])+' = '+ar2(rng)+'</div>';
+};
+quiz('qbox',QQ,{key:'m6_bestr7',label:'م٧',main:true});
+quiz('qbox2',QQM,{key:'m6_bestm7r',label:'م٧م'});
+</script>
+
+</body></html>
