@@ -34,6 +34,7 @@ button{font:inherit;background:var(--p);color:#fff;border:0;border-radius:14px;p
 <div class="top"><a href="../index.html">الدروس</a><h1>نتائج سارة</h1></div>
 <main>
 <p class="src" id="src">بجيب النتائج من السيرفر…</p>
+<p class="warn">كل اللي تحت متسجل باسم «ساره» في قاعدة البيانات. أي حد يفتح الموقع من أي تليفون بيتسجل بنفس الاسم، فأي تجربة أو فتحة من غير ساره داخلة في الأرقام دي كمان.</p>
 <div id="warnbox"></div>
 <div id="sum" class="sum"></div>
 <div id="list"></div>
@@ -144,7 +145,7 @@ document.getElementById('clr').onclick=function(){
 load();
 </script>
 <script>
-(function(){var B='20261205-1850';
+(function(){var B='20261205-1900';
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('../sw.js',{updateViaCache:'none'}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});}
 function chk(){fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==B){var k='upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v));}}).catch(function(){});}
 chk();setTimeout(chk,4000);})();
