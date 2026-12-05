@@ -15,33 +15,40 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahom
 main{padding:14px 14px 40px;max-width:720px;margin:0 auto}
 .sum{background:#fff;border:3px solid #e0d4ff;border-radius:18px;padding:12px 14px;margin-bottom:14px}
 .sum b{color:var(--p)}
+.src{color:#6b6490;font-size:15px;margin:0 0 12px;text-align:center}
 .lesson{background:#fff;border:3px solid #e0d4ff;border-radius:18px;padding:12px 14px;margin:12px 0}
 .lesson h2{font-size:19px;margin:0 0 8px;color:var(--p)}
-.att{border-top:2px dashed #eee;padding:10px 0}
-.att:first-of-type{border-top:0}
+.row{display:flex;justify-content:space-between;gap:10px;border-top:2px dashed #eee;padding:8px 0}
+.row:first-of-type{border-top:0}
 .when{color:#6b6490;font-size:15px}
-.sc{font-weight:800;font-size:20px}
+.sc{font-weight:800;font-size:19px}
 .sc.good{color:var(--g)}
 .sc.bad{color:var(--r)}
 .wr{color:#6b6490;font-size:16px}
 .empty{background:#fff;border:3px dashed #cfc3f7;border-radius:18px;padding:18px;text-align:center;color:#6b6490}
+.warn{background:#fff3cd;border:2px solid #ffd23f;border-radius:14px;padding:10px 12px;color:#7a5b00;font-size:16px;margin-bottom:12px}
 button{font:inherit;background:var(--p);color:#fff;border:0;border-radius:14px;padding:10px 18px;font-weight:700}
 </style>
 </head>
 <body>
 <div class="top"><a href="../index.html">الدروس</a><h1>نتائج سارة</h1></div>
 <main>
+<p class="src" id="src">بجيب النتائج من السيرفر…</p>
+<div id="warnbox"></div>
 <div id="sum" class="sum"></div>
 <div id="list"></div>
-<p style="text-align:center;margin-top:18px"><button id="clr">مسح كل النتائج</button></p>
-<p style="text-align:center"><small>النتائج محفوظة على التليفون ده بس.</small></p>
+<p style="text-align:center;margin-top:18px"><button id="clr">مسح نسخة التليفون</button></p>
 </main>
 <script>
 const ar=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
 const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const SB='https://vcsbvmatfwladerlmqoe.supabase.co/rest/v1/lesson_events';
+const KEY='sb_publishable_ZWbTlSNWe2DoVcG0Ib4BMg_92JCssch';
+const STUDENT='ساره';
 function when(iso){
   try{
     const d=new Date(iso);
+    if(isNaN(d.getTime()))return '';
     let h=d.getHours(),m=d.getMinutes();
     const ap=h<12?'صباحًا':'مساءً';
     let hh=h%12; if(hh===0)hh=12;
@@ -51,48 +58,92 @@ function when(iso){
 function lname(n){
   n=+n;
   if(!n) return 'تمرين';
+  if(n>=190) return 'نموذج امتحان '+ar(n-189);
   if(n>=100) return 'مراجعة الوحدة '+ar(n-100);
   return 'الدرس '+ar(n);
 }
-function load(){try{return JSON.parse(localStorage.getItem('m6_hist')||'[]')}catch(e){return []}}
-function render(){
-  const all=load().slice().reverse();
+function deviceRows(){try{return JSON.parse(localStorage.getItem('m6_hist')||'[]')}catch(e){return []}}
+
+function drawServer(rows){
   const sum=document.getElementById('sum'), list=document.getElementById('list');
-  if(!all.length){
-    sum.innerHTML='<b>لسه مفيش نتايج.</b><br>أول ما تخلصي تمرين أي درس، النتيجة هتظهر هنا.';
-    list.innerHTML='<div class="empty">افتحي أي درس، خدي التمرين لآخره، وهتلاقي نتيجتك محفوظة هنا.</div>';
+  const quiz=rows.filter(r=>r.event==='quiz'&&r.score!=null);
+  const video=rows.filter(r=>r.event==='video');
+  const opened=rows.filter(r=>r.event==='opened');
+  const newest=rows[0]?rows[0].created_at:null;
+  document.getElementById('src').textContent='من قاعدة البيانات · '+ar(rows.length)+' سجل · آخر تحديث '+(newest?when(newest):'—');
+  sum.innerHTML='<b>'+ar(quiz.length)+'</b> سؤال متسجل · <b>'+ar(opened.length)+'</b> فتحة درس · <b>'+ar(video.length)+'</b> تحديث فيديو';
+  if(!rows.length){
+    list.innerHTML='<div class="empty">لسه مفيش أي نشاط متسجل. أول ما تفتحي أي درس هيتسجل هنا.</div>';
     return;
   }
   const byLesson={};
-  all.forEach(r=>{(byLesson[r.lesson]=byLesson[r.lesson]||[]).push(r)});
-  const best={}; all.forEach(r=>{if(!best[r.lesson]||r.score>best[r.lesson])best[r.lesson]=r.score});
-  sum.innerHTML='<b>'+ar(all.length)+'</b> محاولة محفوظة · آخر محاولة: '+when(all[0].t);
+  rows.forEach(r=>{const k=r.lesson;if(k==null)return;(byLesson[k]=byLesson[k]||[]).push(r)});
   let html='';
-  Object.keys(byLesson).sort((a,b)=>b-a).forEach(k=>{
+  Object.keys(byLesson).map(Number).sort((a,b)=>b-a).forEach(k=>{
     const rs=byLesson[k];
-    html+='<div class="lesson"><h2>'+lname(k)+' <small style="color:#6b6490;font-weight:400">· أفضل نتيجة '+ar(best[k])+'</small></h2>';
-    rs.forEach(r=>{
+    const qs=rs.filter(r=>r.event==='quiz'&&r.score!=null);
+    const vs=rs.filter(r=>r.event==='video'&&r.percent!=null);
+    const last=rs.reduce((m,r)=>(!m||r.created_at>m)?r.created_at:m,null);
+    const best=qs.reduce((m,r)=>Math.max(m,r.total?Math.round(r.score/r.total*100):0),-1);
+    const maxv=vs.reduce((m,r)=>Math.max(m,r.percent||0),-1);
+    html+='<div class="lesson"><h2>'+lname(k)+'</h2>';
+    html+='<div class="wr">آخر نشاط: '+(last?when(last):'—');
+    if(best>=0) html+=' · أفضل نتيجة: '+ar(best)+'٪';
+    if(maxv>=0) html+=' · أعلى نسبة فيديو: '+ar(maxv)+'٪';
+    html+='</div>';
+    qs.slice(0,6).forEach(r=>{
       const pct=r.total?Math.round(r.score/r.total*100):0;
       const cls=pct>=80?'good':'bad';
-      html+='<div class="att"><div class="when">'+when(r.t)+'</div>'
-        +'<div class="sc '+cls+'">'+ar(r.score)+' من '+ar(r.total)+' · '+ar(pct)+'٪</div>'
-        +(r.missed&&r.missed.length?'<div class="wr">أسئلة محتاجة مراجعة: '+ar(r.missed.join('، '))+'</div>':'<div class="wr">كل الأسئلة صح</div>')
-        +(r.secs?'<div class="wr">الوقت: '+ar(r.secs)+' ثانية</div>':'')
-        +'</div>';
+      html+='<div class="row"><div><div class="when">'+when(r.created_at)+'</div>'
+        +(r.missed?'<div class="wr">أسئلة محتاجة مراجعة: '+ar(r.missed)+'</div>':'')
+        +(r.seconds?'<div class="wr">الوقت: '+ar(r.seconds)+' ثانية</div>':'')
+        +'</div><div class="sc '+cls+'">'+ar(r.score)+' من '+ar(r.total||'')+'<br><small class="wr">'+ar(pct)+'٪</small></div></div>';
     });
     html+='</div>';
   });
   list.innerHTML=html;
 }
+
+function drawDevice(why){
+  const all=deviceRows().slice().reverse();
+  document.getElementById('src').textContent='نسخة التليفون · مش قادر أوصل للسيرفر دلوقتي';
+  document.getElementById('warnbox').innerHTML='<div class="warn">مفيش اتصال بالسيرفر، دي النتائج المحفوظة على التليفون ده بس.</div>';
+  const sum=document.getElementById('sum'), list=document.getElementById('list');
+  if(!all.length){
+    sum.innerHTML='<b>لسه مفيش نتايج.</b>';
+    list.innerHTML='<div class="empty">افتحي أي درس، خدي التمرين لآخره، وهتلاقي نتيجتك هنا.</div>';
+    return;
+  }
+  sum.innerHTML='<b>'+ar(all.length)+'</b> محاولة على التليفون · آخر محاولة: '+when(all[0].t);
+  let html='';
+  all.slice(0,20).forEach(r=>{
+    const pct=r.total?Math.round(r.score/r.total*100):0;
+    html+='<div class="row"><div><div class="when">'+when(r.t)+' · '+lname(r.lesson)+'</div></div><div class="sc '+(pct>=80?'good':'bad')+'">'+ar(r.score)+' من '+ar(r.total||'')+'</div></div>';
+  });
+  list.innerHTML=html;
+}
+
+async function load(){
+  try{
+    const u=SB+'?select=lesson,event,percent,score,total,missed,seconds,created_at&student=eq.'+encodeURIComponent(STUDENT)+'&order=created_at.desc&limit=1000';
+    const r=await fetch(u,{headers:{apikey:KEY,Authorization:'Bearer '+KEY},cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const rows=await r.json();
+    if(!Array.isArray(rows)) throw new Error('bad body');
+    drawServer(rows);
+  }catch(e){
+    drawDevice(String(e&&e.message||e));
+  }
+}
 document.getElementById('clr').onclick=function(){
-  if(!confirm('تمسحي كل النتائج المحفوظة على التليفون؟'))return;
+  if(!confirm('تمسحي النسخة المحفوظة على التليفون؟ السجلات على السيرفر مش بتتمسح.'))return;
   try{localStorage.removeItem('m6_hist')}catch(e){}
-  render();
+  load();
 };
-render();
+load();
 </script>
 <script>
-(function(){var B='20261205-1510';
+(function(){var B='20261205-1840';
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('../sw.js',{updateViaCache:'none'}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});}
 function chk(){fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==B){var k='upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v));}}).catch(function(){});}
 chk();setTimeout(chk,4000);})();
