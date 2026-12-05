@@ -98,7 +98,10 @@ function quiz(boxId,Q,opt){
   try{window.onQuizDone&&window.onQuizDone(label,score,Q.length,missed.slice(),Math.round((Date.now()-t0)/1000));}catch(e){}
   setBar();
   const hi=score>=Q.length*0.8;
-  box.innerHTML=`<div class="say">${guide(score>=Q.length*0.6?'cheer':'happy')}<div class="bub">${hi?'برافو! شاطرة جدًا!':score>=Q.length*0.6?'حلو أوي! كرري مرة كمان وهتبقي ممتازة.':'مفيش مشكلة، ارجعي للملخص فوق وجربي تاني، هتتحسني.'}</div></div><div class="starsvg">${[1,2,3].map(i=>star(i<=n)).join('')}</div><p class="center big">جبتي ${ar(score)} من ${ar(Q.length)}</p>${missed.length?`<p class="center"><small>الأسئلة اللي محتاجة مراجعة: ${ar(missed.join('، '))}</small></p>`:''}<p class="center"><button id="again">ابدئي من جديد</button></p>`;
+  const secs=Math.round((Date.now()-t0)/1000);
+  const wrongHtml=missed.map(function(nn){var q=Q[nn-1]||{};var ans=Array.isArray(q.a)?q.a[0]:(q.a===true?'صح':q.a===false?'خطأ':(q.a==null?'':q.a));return '<li><b>سؤال '+ar(nn)+'</b><div class="wq">'+isoMath(q.q||'')+'</div><div class="wa">الإجابة الصحيحة: '+isoMath(String(ans))+'</div><div class="we">'+isoMath(q.e||'')+'</div></li>';}).join('');
+  try{m6save({t:new Date().toISOString(),lesson:(typeof LESSON!=='undefined'?LESSON:''),key:key||'',label:label||'',score:score,total:Q.length,missed:missed.slice(),secs:secs});}catch(e){}
+  box.innerHTML=`<div class="say">${guide(score>=Q.length*0.6?'cheer':'happy')}<div class="bub">${hi?'برافو! شاطرة جدًا!':score>=Q.length*0.6?'حلو أوي! كرري مرة كمان وهتبقي ممتازة.':'مفيش مشكلة، ارجعي للملخص فوق وجربي تاني، هتتحسني.'}</div></div><div class="starsvg">${[1,2,3].map(i=>star(i<=n)).join('')}</div><p class="center big">جبتي ${ar(score)} من ${ar(Q.length)}</p><p class="center"><small>النسبة ${ar(Math.round(score/Q.length*100))}٪ · الوقت ${ar(secs)} ثانية</small></p>${wrongHtml?'<p class="center"><small>الأسئلة اللي محتاجة مراجعة:</small></p><ul class="wrongs">'+wrongHtml+'</ul>':'<p class="center"><small>كل الأسئلة صح. برافو!</small></p>'}<p class="center"><small>النتيجة اتحفظت في «نتائج سارة».</small></p><p class="center"><button id="again">ابدئي من جديد</button></p>`;
   document.getElementById('again').onclick=()=>{qi=0;score=0;missed=[];t0=Date.now();show();};
  }
  function feedback(ok,q){
@@ -144,7 +147,7 @@ if(document.readyState!='loading')start();else document.addEventListener('DOMCon
 
 /* build + update plumbing (added 2026-12-05) */
 (function(){
- var B='20261205-1440';try{window.SITEV=B;}catch(e){}
+ var B='20261205-1510';try{window.SITEV=B;}catch(e){}
  var src=(document.currentScript&&document.currentScript.src)||location.href;
  try{
   if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
@@ -169,3 +172,8 @@ if(document.readyState!='loading')start();else document.addEventListener('DOMCon
   chk();setTimeout(chk,5000);
  }catch(e){}
 })();
+
+/* attempt history for the results page */
+function m6hist(){try{return JSON.parse(localStorage.getItem('m6_hist')||'[]')}catch(e){return []}}
+function m6save(r){try{var a=m6hist();a.push(r);localStorage.setItem('m6_hist',JSON.stringify(a.slice(-300)))}catch(e){}}
+try{var st=document.createElement('style');st.textContent='.wrongs{list-style:none;padding:0;margin:8px 0}.wrongs li{background:#fff;border:2px solid #ffd7d7;border-radius:14px;padding:10px 12px;margin:8px 0}.wrongs .wq{font-weight:700;margin:4px 0}.wrongs .wa{color:#1fa971;font-weight:700}.wrongs .we{color:#6b6490;font-size:16px}';document.head.appendChild(st);}catch(e){}
