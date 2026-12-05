@@ -135,7 +135,7 @@ function quiz(boxId,Q,opt){
   setBar();
   const hi=score>=Q.length*0.8;
   const secs=Math.round((Date.now()-t0)/1000);
-  const wrongHtml=missed.map(function(nn){var q=Q[nn-1]||{};var ans=Array.isArray(q.a)?q.a[0]:(q.a===true?'صح':q.a===false?'خطأ':(q.a==null?'':q.a));return '<li><b>سؤال '+ar(nn)+'</b><div class="wq">'+isoMath(q.q||'')+'</div><div class="wa">الإجابة الصحيحة: '+isoMath(String(ans))+'</div><div class="we">'+isoMath(q.e||'')+'</div></li>';}).join('');
+  const wrongHtml=missed.map(function(nn){var q=Q[nn-1]||{};var ans=Array.isArray(q.a)?q.a[0]:(q.a===true?'صح':q.a===false?'خطأ':(q.a==null?'':q.a));return '<li data-k="'+m6k(q.q,q.a)+'"><b>سؤال '+ar(nn)+'</b><div class="wq">'+isoMath(q.q||'')+'</div><div class="wa">الإجابة الصحيحة: '+isoMath(String(ans))+'</div><div class="we">'+isoMath(q.e||'')+'</div></li>';}).join('');
   try{m6save({t:new Date().toISOString(),lesson:(typeof LESSON!=='undefined'?LESSON:''),key:key||'',label:label||'',score:score,total:Q.length,missed:missed.slice(),secs:secs});}catch(e){}
   box.innerHTML=`<div class="say">${guide(score>=Q.length*0.6?'cheer':'happy')}<div class="bub">${hi?'برافو! شاطرة جدًا!':score>=Q.length*0.6?'حلو أوي! كرري مرة كمان وهتبقي ممتازة.':'مفيش مشكلة، ارجعي للملخص فوق وجربي تاني، هتتحسني.'}</div></div><div class="starsvg">${[1,2,3].map(i=>star(i<=n)).join('')}</div><p class="center big">جبتي ${ar(score)} من ${ar(Q.length)}</p><p class="center"><small>النسبة ${ar(Math.round(score/Q.length*100))}٪ · الوقت ${ar(secs)} ثانية</small></p>${wrongHtml?'<p class="center"><small>الأسئلة اللي محتاجة مراجعة:</small></p><ul class="wrongs">'+wrongHtml+'</ul>':'<p class="center"><small>كل الأسئلة صح. برافو!</small></p>'}<p class="center"><small>النتيجة اتحفظت في «نتائج سارة».</small></p><p class="center"><button id="again">ابدئي من جديد</button></p>`;
   document.getElementById('again').onclick=()=>{qi=0;score=0;missed=[];t0=Date.now();show();};
@@ -183,7 +183,7 @@ if(document.readyState!='loading')start();else document.addEventListener('DOMCon
 
 /* build + update plumbing (added 2026-12-05) */
 (function(){
- var B='20261205-1530';try{window.SITEV=B;}catch(e){}
+ var B='20261205-1600';try{window.SITEV=B;}catch(e){}
  var src=(document.currentScript&&document.currentScript.src)||location.href;
  try{
   if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
@@ -212,4 +212,13 @@ if(document.readyState!='loading')start();else document.addEventListener('DOMCon
 /* attempt history for the results page */
 function m6hist(){try{return JSON.parse(localStorage.getItem('m6_hist')||'[]')}catch(e){return []}}
 function m6save(r){try{var a=m6hist();a.push(r);localStorage.setItem('m6_hist',JSON.stringify(a.slice(-300)))}catch(e){}}
-try{var st=document.createElement('style');st.textContent='.wrongs{list-style:none;padding:0;margin:8px 0}.wrongs li{background:#fff;border:2px solid #ffd7d7;border-radius:14px;padding:10px 12px;margin:8px 0}.wrongs .wq{font-weight:700;margin:4px 0}.wrongs .wa{color:#1fa971;font-weight:700}.wrongs .we{color:#6b6490;font-size:16px}.starsvg{display:flex;gap:8px;justify-content:center;align-items:center;margin:8px 0}.starsvg svg{width:54px;height:54px;flex:0 0 54px}';document.head.appendChild(st);}catch(e){}
+try{var st=document.createElement('style');st.textContent='.wrongs{list-style:none;padding:0;margin:8px 0}.wrongs li{background:#fff;border:2px solid #ffd7d7;border-radius:14px;padding:10px 12px;margin:8px 0}.wrongs .wq{font-weight:700;margin:4px 0}.wrongs .wa{color:#1fa971;font-weight:700}.wrongs .we{color:#6b6490;font-size:16px}.wrongs .m6x{margin-top:8px}.wrongs .m6x summary{cursor:pointer;font-weight:700;color:#3b2f8f;background:#f1eeff;border-radius:10px;padding:6px 10px}.wrongs .m6xt{margin-top:6px;color:#2b2450;font-size:17px;line-height:1.7;background:#fbfaff;border-radius:10px;padding:8px 10px}.starsvg{display:flex;gap:8px;justify-content:center;align-items:center;margin:8px 0}.starsvg svg{width:54px;height:54px;flex:0 0 54px}';document.head.appendChild(st);}catch(e){}
+
+/* simple explanations under wrong answers (data: explain.json) */
+function m6k(q,a){var s=String(q||'')+'|'+(a===true?'True':a===false?'False':(a==null?'':String(a)));var h=5381;for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(16);}
+function m6exApply(map){if(!map)return;try{var ls=document.querySelectorAll('.wrongs li[data-k]');for(var i=0;i<ls.length;i++){var li=ls[i];if(li.querySelector('.m6x'))continue;var t=map[li.getAttribute('data-k')];if(!t)continue;var d=document.createElement('details');d.className='m6x';var sm=document.createElement('summary');sm.textContent='اشرحيها لي ببساطة';var dv=document.createElement('div');dv.className='m6xt';dv.textContent=t;d.appendChild(sm);d.appendChild(dv);li.appendChild(d);}}catch(e){}}
+(function(){var map=null;try{var c=localStorage.getItem('m6_exd');if(c)map=JSON.parse(c);}catch(e){}
+ if(!map){try{fetch('../explain.json?v='+(window.SITEV||'0'),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){map=j;try{localStorage.setItem('m6_exd',JSON.stringify(j))}catch(e){}m6exApply(map);}).catch(function(){});}catch(e){}}
+ try{var mo=new MutationObserver(function(){if(map)m6exApply(map);});mo.observe(document.body,{childList:true,subtree:true});}catch(e){}
+ if(map)m6exApply(map);
+})();
