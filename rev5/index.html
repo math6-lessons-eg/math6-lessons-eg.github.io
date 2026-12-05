@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · مراجعة الوحدة ٥</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.ok{background:#dcf7ea;border:3px solid var(--g);border-radius:18px;padding:12px 14px;margin:10px 0}
+.no{background:#ffe3e3;border:3px solid var(--r);border-radius:18px;padding:12px 14px;margin:10px 0}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.center{text-align:center}
+small{color:#6b6490}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350}
+.hero .bub{color:#2b2350}
+.top .st{display:inline-flex;align-items:center;gap:4px}
+.top .st svg{width:22px;height:22px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:19px}
+td,th{border:2px solid #e3ddf7;padding:6px 8px;text-align:center}
+th{background:#f2eeff}
+.av{font-family:Arial,sans-serif;direction:ltr;unicode-bidi:isolate;display:inline-block}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say"><div class="bub">أهلاً يا ساره! أنا <b>ميمي</b>. النهارده مراجعة الوحدة ٥ كلها: المتغيرات المستقلة والتابعة، والجدول والمعادلة والرسم البياني. خدي نفس عميق، وهنفتكر كل حاجة مع بعض.</div></div>
+  <span class="tag">مراجعة الوحدة ٥</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">مراجعة المتغيرات المستقلة والتابعة</h1>
+  <p>أربع دروس في صفحة واحدة: نفتكر القواعد، وبعدين نجرّب ٢٠ سؤال و٦ أسئلة على نمط الوزارة.</p>
+</section>
+<section>
+  <h2>١ · خريطة الوحدة</h2>
+  <div class="say"><div class="bub">دي الدروس اللي هنراجعها. اقرأي السطر بتاع كل درس بسرعة.</div></div>
+  <table>
+    <tr><th>الدرس</th><th>الفكرة في سطر</th></tr>
+    <tr><td>العلاقة بين المتغير المستقل والتابع</td><td>المستقل بنعطيه أي قيمة، والتابع بيتغير حسبه</td></tr>
+    <tr><td>تطبيقات على المتغيرات</td><td>بنكتب معادلة تربط المتغيرين، زي t = 6r</td></tr>
+    <tr><td>تحليل العلاقة (المدخلات والمخرجات)</td><td>من الجدول نلاقي القاعدة اللي بتوصل من إكس لواي</td></tr>
+    <tr><td>التمثيل البياني</td><td>جدول + معادلة + رسم بمحورين وعنوان</td></tr>
+  </table>
+</section>
+<section>
+  <h2>٢ · القواعد اللي محتاجينها</h2>
+  <div class="say"><div class="bub">القواعد دي هي الزتونة. لو حفظتيها، الأسئلة كلها هتبقى سهلة.</div></div>
+  <div class="ok"><b>المتغير المستقل:</b> متغير مش بيتحدد بمتغير تاني، فممكن نديه أي قيمة.</div>
+  <div class="ok"><b>المتغير التابع:</b> متغير قيمته بتتغير حسب قيمة المتغير المستقل.</div>
+  <div class="ok"><b>مثال مدينة الملاهي:</b> عدد التذاكر <span class="av">t</span> يعتمد على عدد مرات ركوب الأفعوانية <span class="av">r</span>، فـ r مستقل و t تابع. ولو كل مرة بتحتاج ٦ تذاكر، فركوبها ٨ مرات: <span class="av">t = 6 &times; 8 = 48</span> تذكرة.</div>
+  <div class="ok"><b>بنكتب المعادلة:</b> كل مرة ٦ تذاكر معناها <span class="av">t = 6r</span>. ولعبة الفايكنج ٥ تذاكر معناها <span class="av">t = 5r</span>، وركوبها ١٥ مرة: <span class="av">t = 5 &times; 15 = 75</span>. والدولاب ٣ تذاكر: <span class="av">t = 3r</span>، وركوبه ١٢ مرة: ٣٦ تذكرة.</div>
+  <div class="ok"><b>خدي بالك:</b> في <span class="av">t = 5r</span> الصح إن t تعتمد على r، مش العكس.</div>
+  <div class="ok"><b>تحليل العلاقة:</b> في <span class="av">y = 3x</span> إكس هو المدخل (المستقل) وواي هو المخرج (التابع). «اضرب في ٢» معناها <span class="av">y = 2x</span>، ولو إكس = ٢٫٣ يبقى واي = ٤٫٦. «أضف ٦» معناها <span class="av">y = x + 6</span>. «اضرب في ٣ ثم أضف ٤» معناها <span class="av">y = 3x + 4</span>.</div>
+  <div class="ok"><b>قيمة واحدة مش كفاية:</b> زوج واحد ممكن يطلع بأكتر من قاعدة، فبنشوف جدول فيه أكتر من زوج ونقارن، وبعدها نتحقق بالتعويض.</div>
+  <div class="ok"><b>التمثيل البياني:</b> بنعمل جدول بقيم إكس وقيم واي، ونكتب المعادلة، وبعدها نرسم: المتغير المستقل إكس على المحور الأفقي، والتابع واي على المحور الرأسي، والرسم له عنوان واسم لكل محور.</div>
+  <div class="ok"><b>مثال الحلقات:</b> ٤ حلقات بـ ٥ عملات، يعني الحلقة بعملة وربع، فالمعادلة <span class="av">y = 1.25x</span>.</div>
+  <div class="ok"><b>مثال تاني:</b> لو بتركبي ٣ ألعاب أقل من صاحبتك، وإكس عدد ألعاب صاحبتك، فعدد ألعابك <span class="av">y = x - 3</span>، والرسم بيبدأ أقل بتلاتة.</div>
+</section>
+<section>
+  <h2>٣ · جرّبي بنفسك</h2>
+  <div class="say"><div class="bub">اكتبي القاعدة: اضربي إكس في رقم، وزوّدي عليه رقم، وأنا أحسب واي وأرسم النقطة.</div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <input type="text" id="va" inputmode="numeric" placeholder="اضربي في (مثال 2)" style="flex:1">
+    <input type="text" id="vb" inputmode="numeric" placeholder="أضيفي (مثال 6)" style="flex:1">
+    <input type="text" id="vx" inputmode="decimal" placeholder="قيمة إكس (مثال 3)" style="flex:1">
+  </div>
+  <p class="center"><button id="vgo">احسبي</button></p>
+  <div id="vres"></div>
+</section>
+<section id="quiz">
+  <h2>٤ · وقت التمرين (٢٠ سؤال)</h2>
+  <div id="qbox"></div>
+</section>
+<section id="quiz2" class="minis">
+  <h2>٥ · أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+</main>
+<script src="../engine.js"></script>
+<script>
+const QQ=[
+{lv:'سهل',t:'mc',q:'المتغير اللي ممكن نديه أي قيمة بنفسنا اسمه:',a:'المتغير المستقل',w:['المتغير التابع', 'الرقم الثابت', 'المعادلة'],e:'المستقل مش بيتحدد بمتغير تاني.'},
+{lv:'سهل',t:'mc',q:'المتغير اللي قيمته بتتغير حسب متغير تاني اسمه:',a:'المتغير التابع',w:['المتغير المستقل', 'الرقم الثابت', 'الجدول'],e:'التابع بيتبع المستقل.'},
+{lv:'سهل',t:'tf',q:'عدد التذاكر t يعتمد على عدد المرات r، فـ r هو المتغير المستقل.',a:true,w:[],e:'t تابع و r مستقل.'},
+{lv:'سهل',t:'num',q:'لو كل مرة ركوب تحتاج ٦ تذاكر، فركوب ٨ مرات يحتاج ..... تذكرة',a:['48','٤٨'],w:[],e:'٦ × ٨ = ٤٨ تذكرة.'},
+{lv:'سهل',t:'mc',q:'المعادلة اللي تعبّر عن «كل مرة ٦ تذاكر» هي:',a:'t = 6r',w:['r = 6t', 't = r + 6', 't = 6'],e:'كل مرة ٦، يبقى نضرب عدد المرات في ٦.'},
+{lv:'سهل',t:'mc',q:'لعبة الفايكنج تحتاج ٥ تذاكر للمرة. ركبتيها ١٥ مرة، فعدد التذاكر:',a:'75',w:['20', '10', '50'],e:'t = 5 × 15 = 75.'},
+{lv:'سهل',t:'mc',q:'في المعادلة t = 3r، لو r = 12 فإن t تساوي:',a:'36',w:['15', '9', '4'],e:'3 × 12 = 36.'},
+{lv:'سهل',t:'tf',q:'في المعادلة t = 5r الصح إن t تعتمد على r، مش العكس.',a:true,w:[],e:'r هو المستقل.'},
+{lv:'سهل',t:'mc',q:'في المعادلة y = 3x المتغير المستقل هو:',a:'x',w:['y', '3', 'الاتنين'],e:'إكس مدخل، وواي مخرج.'},
+{lv:'سهل',t:'num',q:'لو y = 2x و إكس = 2.3 فإن واي = .....',a:['4.6','٤٫٦','4,6'],w:[],e:'2 × 2.3 = 4.6.'},
+{lv:'متوسط',t:'mc',q:'قاعدة «أضف ٦» بتتكتب:',a:'y = x + 6',w:['y = 6x', 'y = x − 6', 'y = 6 − x'],e:'بنضيف ٦ على إكس.'},
+{lv:'متوسط',t:'mc',q:'قاعدة «اضرب في ٣ ثم أضف ٤» بتتكتب:',a:'y = 3x + 4',w:['y = 3(x + 4)', 'y = 4x + 3', 'y = x + 12'],e:'الضرب الأول، وبعدين الجمع.'},
+{lv:'متوسط',t:'mc',q:'لو y = 3x + 4 و إكس = 2 فإن واي تساوي:',a:'10',w:['9', '14', '6'],e:'3 × 2 = 6، و 6 + 4 = 10.'},
+{lv:'متوسط',t:'tf',q:'ممكن نعرف القاعدة من زوج واحد بس فيه إكس وواي.',a:false,w:[],e:'زوج واحد مش كفاية، لازم جدول.'},
+{lv:'متوسط',t:'mc',q:'في الرسم البياني بنحط المتغير المستقل على:',a:'المحور الأفقي',w:['المحور الرأسي', 'أي محور', 'مش بنحطه'],e:'إكس أفقي، وواي رأسي.'},
+{lv:'متوسط',t:'mc',q:'لعبة الحلقات: ٤ حلقات بـ ٥ عملات، فالمعادلة هي:',a:'y = 1.25x',w:['y = 4x', 'y = 5x', 'y = x + 1.25'],e:'٥ ÷ ٤ = ١٫٢٥ عملة للحلقة.'},
+{lv:'متوسط',t:'mc',q:'لو y = 1.25x و إكس = 8 فإن واي تساوي:',a:'10',w:['9.25', '12', '8'],e:'1.25 × 8 = 10.'},
+{lv:'صعب',t:'mc',q:'بتركبي ٣ ألعاب أقل من صاحبتك، و إكس عدد ألعاب صاحبتك، فعدد ألعابك:',a:'y = x − 3',w:['y = 3x', 'y = x + 3', 'y = 3 − x'],e:'أقل بتلاتة معناها ناقص ٣.'},
+{lv:'صعب',t:'mc',q:'جدول فيه إكس: ١، ٢، ٣ و واي: ٥، ١٠، ١٥. القاعدة هي:',a:'y = 5x',w:['y = x + 4', 'y = 5 + x', 'y = x ÷ 5'],e:'كل مخرج ٥ أضعاف المدخل.'},
+{lv:'صعب',t:'tf',q:'الرسم البياني لازم يكون له عنوان واسم لكل محور.',a:true,w:[],e:'كده أي حد يفهمه من غير ما نسأله.'}
+];
+const QQM=[
+{lv:'سهل',t:'mc',q:'اشترت ساره ٣ أقلام، سعر القلم ٤ جنيهات. التكلفة الكلية:',a:'12 جنيه',w:['7 جنيه', '34 جنيه', '4 جنيه'],e:'3 × 4 = 12.'},
+{lv:'سهل',t:'mc',q:'معادلة تربط عدد الحلقات إكس بالتكلفة واي، لو الحلقة بـ ٢ جنيه:',a:'y = 2x',w:['y = x + 2', 'y = x ÷ 2', 'y = 2 + x'],e:'التكلفة = ٢ × عدد الحلقات.'},
+{lv:'متوسط',t:'tf',q:'لو كل لعبة بـ ٣ تذاكر، فـ ٧ ألعاب تحتاج ٢١ تذكرة.',a:true,w:[],e:'3 × 7 = 21.'},
+{lv:'متوسط',t:'mc',q:'جدول فيه إكس: ٢، ٤، ٦ و واي: ٧، ٩، ١١. القاعدة هي:',a:'y = x + 5',w:['y = 2x', 'y = x − 5', 'y = 5x'],e:'٥ + ٢ = ٧، و ٥ + ٤ = ٩.'},
+{lv:'متوسط',t:'mc',q:'النقطة (٤، ٦) على الرسم معناها:',a:'إكس = ٤ و واي = ٦',w:['إكس = ٦ و واي = ٤', 'إكس = ١٠ و واي = ٢', 'إكس = ٢٤ و واي = ٢٤'],e:'الزوج مكتوب (إكس، واي).'},
+{lv:'صعب',t:'mc',q:'في المعادلة y = 2x + 1، لو واي = ٩ فإن إكس تساوي:',a:'4',w:['5', '8', '17'],e:'٩ − ١ = ٨، و ٨ ÷ ٢ = ٤.'}
+];
+function num(s){s=(s||'').replace(/[\u2066\u2069\s]/g,'').replace(/\u2212/g,'-').replace(/[\u0660-\u0669]/g,function(d){return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d);});return s===''?NaN:+s;}
+document.getElementById('vgo').onclick=function(){
+ var a=num(document.getElementById('va').value), b=num(document.getElementById('vb').value), x=num(document.getElementById('vx').value);
+ var box=document.getElementById('vres');
+ if(isNaN(a)||isNaN(x)){box.innerHTML='<div class="no"><b>اكتبي الرقم اللي بتضربي فيه وقيمة إكس.</b> مثال: اضربي في ٢، أضيفي ٦، إكس = ٣</div>';return;}
+ if(isNaN(b))b=0;
+ var y=Math.round((a*x+b)*1000)/1000;
+ var eq='y = '+ar(a)+'x'+(b?(b>0?' + '+ar(b):' - '+ar(-b)):'');
+ var s='<div class="ok"><b>القاعدة:</b> <span class="av">'+eq+'</span><br><b>التعويض:</b> واي = '+ar(a)+' × '+ar(x)+(b?(b>0?' + '+ar(b):' - '+ar(-b)):'')+'<br><b>النتيجة:</b> <span class="av">واي = '+ar(y)+'</span>';
+ if(x>=0&&x<=10&&y>=0&&y<=10){
+   var GX=function(v){return 40+v*44},GY=function(v){return 480-v*44};
+   s+='<svg viewBox="0 0 520 520" style="width:100%;max-width:320px;display:block;margin:10px auto" xmlns="http://www.w3.org/2000/svg">';
+   for(var i=0;i<=10;i++){s+='<line x1="'+GX(i)+'" y1="'+GY(0)+'" x2="'+GX(i)+'" y2="'+GY(10)+'" stroke="#cfd6ff" stroke-width="1"/>';s+='<line x1="'+GX(0)+'" y1="'+GY(i)+'" x2="'+GX(10)+'" y2="'+GY(i)+'" stroke="#cfd6ff" stroke-width="1"/>';}
+   s+='<line x1="'+GX(0)+'" y1="'+GY(0)+'" x2="'+(GX(10)+20)+'" y2="'+GY(0)+'" stroke="#2b2350" stroke-width="4"/><line x1="'+GX(0)+'" y1="'+GY(0)+'" x2="'+GX(0)+'" y2="'+(GY(10)-20)+'" stroke="#2b2350" stroke-width="4"/>';
+   s+='<line x1="'+GX(0)+'" y1="'+GY(y)+'" x2="'+GX(x)+'" y2="'+GY(y)+'" stroke="#e5484d" stroke-width="2" stroke-dasharray="6 5"/><line x1="'+GX(x)+'" y1="'+GY(0)+'" x2="'+GX(x)+'" y2="'+GY(y)+'" stroke="#e5484d" stroke-width="2" stroke-dasharray="6 5"/>';
+   s+='<circle cx="'+GX(x)+'" cy="'+GY(y)+'" r="8" fill="#e5484d" stroke="#2b2350" stroke-width="3"/>';
+   s+='<text x="'+GX(x)+'" y="'+(GY(0)+28)+'" font-size="16" text-anchor="middle" font-family="Arial">'+ar(x)+'</text>';
+   s+='<text x="'+(GX(0)-20)+'" y="'+(GY(y)+6)+'" font-size="16" text-anchor="middle" font-family="Arial">'+ar(y)+'</text>';
+   s+='</svg><b>النقطة:</b> ('+ar(x)+'، '+ar(y)+') على الرسم';
+ } else {
+   s+='<br><b>ملاحظة:</b> النقطة ('+ar(x)+'، '+ar(y)+') بره الشبكة اللي من ٠ لـ ١٠، فمش هنقدر نرسمها هنا.';
+ }
+ box.innerHTML=s+'</div>';
+};
+quiz('qbox',QQ,{key:'m6_bestr5',label:'م٥',main:true});
+quiz('qbox2',QQM,{key:'m6_bestm5r',label:'م٥م'});
+</script>
+
+</body></html>
