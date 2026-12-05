@@ -11,7 +11,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
 .top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
-.top b{font-size:19px;flex:1}
+.top b{font-size:20px;flex:1;font-weight:800}
+.top b .num{font-size:27px;font-weight:900;line-height:1;display:inline-block;margin-inline-start:2px}
 .bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
 main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
@@ -71,7 +72,7 @@ small{color:#6b6490}
 </style>
 </head>
 <body>
-<div class="top"><a href="../exams/index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الامتحانات</a><b>نموذج ٣</b><div class="bar"><i id="pb"></i></div><span class="tm" id="tm">٤٥:٠٠</span></div>
+<div class="top"><a href="../exams/index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الامتحانات</a><b>نموذج <span class="num">٣</span></b><div class="bar"><i id="pb"></i></div><span class="tm" id="tm">٤٥:٠٠</span></div>
 <main>
  <section class="hero">
    <span class="tag">الترم الأول · الوحدات ١ إلى ٧</span>
@@ -192,7 +193,7 @@ el('go').onclick=function(){
  el('start').style.display='none';el('quiz').style.display='block';var hh=document.querySelector('.hero');if(hh)hh.style.display='none';
  t0=Date.now();iv=setInterval(tick,1000);show();post({event:'opened'});
 };
-(function(){var B='20261205-1730';
+(function(){var B='20261205-1800';
  try{navigator.serviceWorker.register('../sw.js');}catch(e){}
  fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!j.v||j.v===B)return;var k='upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
