@@ -145,7 +145,7 @@ document.getElementById('clr').onclick=function(){
 load();
 </script>
 <script>
-(function(){var B='20261205-1955';
+(function(){var B='20261205-2310';
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('../sw.js',{updateViaCache:'none'}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});}
 function chk(){fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==B){var k='upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v));}}).catch(function(){});}
 chk();setTimeout(chk,4000);})();
