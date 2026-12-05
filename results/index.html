@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<title>رياضيات ساره · نتائج سارة</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:19px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top a{color:#fff;text-decoration:none;background:rgba(255,255,255,.18);border-radius:14px;padding:6px 14px;font-weight:700}
+.top h1{font-size:20px;margin:0;flex:1}
+main{padding:14px 14px 40px;max-width:720px;margin:0 auto}
+.sum{background:#fff;border:3px solid #e0d4ff;border-radius:18px;padding:12px 14px;margin-bottom:14px}
+.sum b{color:var(--p)}
+.lesson{background:#fff;border:3px solid #e0d4ff;border-radius:18px;padding:12px 14px;margin:12px 0}
+.lesson h2{font-size:19px;margin:0 0 8px;color:var(--p)}
+.att{border-top:2px dashed #eee;padding:10px 0}
+.att:first-of-type{border-top:0}
+.when{color:#6b6490;font-size:15px}
+.sc{font-weight:800;font-size:20px}
+.sc.good{color:var(--g)}
+.sc.bad{color:var(--r)}
+.wr{color:#6b6490;font-size:16px}
+.empty{background:#fff;border:3px dashed #cfc3f7;border-radius:18px;padding:18px;text-align:center;color:#6b6490}
+button{font:inherit;background:var(--p);color:#fff;border:0;border-radius:14px;padding:10px 18px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html">الدروس</a><h1>نتائج سارة</h1></div>
+<main>
+<div id="sum" class="sum"></div>
+<div id="list"></div>
+<p style="text-align:center;margin-top:18px"><button id="clr">مسح كل النتائج</button></p>
+<p style="text-align:center"><small>النتائج محفوظة على التليفون ده بس.</small></p>
+</main>
+<script>
+const ar=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
+const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function when(iso){
+  try{
+    const d=new Date(iso);
+    let h=d.getHours(),m=d.getMinutes();
+    const ap=h<12?'صباحًا':'مساءً';
+    let hh=h%12; if(hh===0)hh=12;
+    return ar(d.getDate())+' '+MON[d.getMonth()]+' · '+ar(hh)+':'+ar(String(m).padStart(2,'0'))+' '+ap;
+  }catch(e){return ''}
+}
+function lname(n){
+  n=+n;
+  if(!n) return 'تمرين';
+  if(n>=100) return 'مراجعة الوحدة '+ar(n-100);
+  return 'الدرس '+ar(n);
+}
+function load(){try{return JSON.parse(localStorage.getItem('m6_hist')||'[]')}catch(e){return []}}
+function render(){
+  const all=load().slice().reverse();
+  const sum=document.getElementById('sum'), list=document.getElementById('list');
+  if(!all.length){
+    sum.innerHTML='<b>لسه مفيش نتايج.</b><br>أول ما تخلصي تمرين أي درس، النتيجة هتظهر هنا.';
+    list.innerHTML='<div class="empty">افتحي أي درس، خدي التمرين لآخره، وهتلاقي نتيجتك محفوظة هنا.</div>';
+    return;
+  }
+  const byLesson={};
+  all.forEach(r=>{(byLesson[r.lesson]=byLesson[r.lesson]||[]).push(r)});
+  const best={}; all.forEach(r=>{if(!best[r.lesson]||r.score>best[r.lesson])best[r.lesson]=r.score});
+  sum.innerHTML='<b>'+ar(all.length)+'</b> محاولة محفوظة · آخر محاولة: '+when(all[0].t);
+  let html='';
+  Object.keys(byLesson).sort((a,b)=>b-a).forEach(k=>{
+    const rs=byLesson[k];
+    html+='<div class="lesson"><h2>'+lname(k)+' <small style="color:#6b6490;font-weight:400">· أفضل نتيجة '+ar(best[k])+'</small></h2>';
+    rs.forEach(r=>{
+      const pct=r.total?Math.round(r.score/r.total*100):0;
+      const cls=pct>=80?'good':'bad';
+      html+='<div class="att"><div class="when">'+when(r.t)+'</div>'
+        +'<div class="sc '+cls+'">'+ar(r.score)+' من '+ar(r.total)+' · '+ar(pct)+'٪</div>'
+        +(r.missed&&r.missed.length?'<div class="wr">أسئلة محتاجة مراجعة: '+ar(r.missed.join('، '))+'</div>':'<div class="wr">كل الأسئلة صح</div>')
+        +(r.secs?'<div class="wr">الوقت: '+ar(r.secs)+' ثانية</div>':'')
+        +'</div>';
+    });
+    html+='</div>';
+  });
+  list.innerHTML=html;
+}
+document.getElementById('clr').onclick=function(){
+  if(!confirm('تمسحي كل النتائج المحفوظة على التليفون؟'))return;
+  try{localStorage.removeItem('m6_hist')}catch(e){}
+  render();
+};
+render();
+</script>
+<script>
+(function(){var B='20261205-1510';
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('../sw.js',{updateViaCache:'none'}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});}
+function chk(){fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==B){var k='upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v));}}).catch(function(){});}
+chk();setTimeout(chk,4000);})();
+</script>
+</body>
+</html>
