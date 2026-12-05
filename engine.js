@@ -205,7 +205,7 @@ if(document.readyState!='loading')start();else document.addEventListener('DOMCon
 
 /* build + update plumbing (added 2026-12-05) */
 (function(){
- var B='20261205-1950';try{window.SITEV=B;}catch(e){}
+ var B='20261205-1955';try{window.SITEV=B;}catch(e){}
  var src=(document.currentScript&&document.currentScript.src)||location.href;
  try{
   if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
