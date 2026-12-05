@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · مقارنة القيم المطلقة</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.eq{display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.box{border-radius:18px;padding:12px 14px;flex:1;min-width:130px;text-align:center}
+.ok{background:#dcf7ea;border:3px solid var(--g)}
+.no{background:#ffe3e3;border:3px solid var(--r)}
+.rules{display:grid;gap:12px}
+.rule{border-radius:20px;padding:12px 14px;color:#2b2350;border:3px solid #0000001a}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+button.alt{background:#ffd23f;color:#2b2350;box-shadow:0 5px 0 #c9a227}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.hero .em{width:100px;height:100px;border-radius:50%;background:#ffd23f;color:#6c4bd8;font-weight:800;line-height:96px;margin:0 auto 6px}
+.center{text-align:center}
+small{color:#6b6490}
+.lvl{border-radius:10px;padding:1px 10px;color:#fff;font-size:16px}.l1{background:#1fa971}.l2{background:#f59f00}.l3{background:#e5484d}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350;transform:rotate(0)}
+.hero .bub{color:#2b2350}
+.sv{display:block;margin:6px auto;max-width:100%}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700}
+.term{border-radius:16px;border:3px solid #2b2350;padding:6px 14px;margin:4px;font-size:24px;font-weight:800;background:#f2eeff;display:inline-block}
+.term .hot{border-bottom:4px solid var(--r)}
+.chip{display:inline-flex;min-width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;font-weight:800;font-size:24px;border:3px solid #2b2350;padding:0 10px;margin:3px}
+.chip.p{background:#bff0d8}
+.chip.c{cursor:pointer;background:#f2eeff}
+.chip.sel{background:#ffd23f}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say" id="s0"></div>
+  <span class="tag">الوحدة ٢ · الدرس ٦</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">مقارنة القيم المطلقة</h1>
+  <p>هنقارن القيم المطلقة بالرموز ونستخدمها في الحياة.</p>
+</section>
+<section>
+  <h2>شاهدي الفيديو</h2>
+  <p>فيديو الدرس ده لسه مش جاهز. اقري الملخص اللي تحت وحلّي الأسئلة، والفيديو هيتضاف هنا قريب.</p>
+</section>
+<section>
+  <h2>١ · هدف الدرس</h2>
+  <div class="say" id="s1"></div>
+<p>١ · نقارن القيم المطلقة <b>باستخدام الرموز</b> (&gt; و &lt; و =).</p>
+<p>٢ · نفسّر استخدام القيمة المطلقة في مواقف من حياتنا، زي النقود ودرجات الحرارة.</p>
+</section>
+<section>
+  <h2>٢ · استكشفي</h2>
+  <div class="say" id="s2"></div>
+<p>فكري في قيم بنقارنها زي <span class="ltr">−5/6</span> و <span class="ltr">2/3</span>. القيمة المطلقة بتاعتهم:</p>
+<p class="center big"><span class="ltr">|−5/6| = 5/6</span> &nbsp; و &nbsp; <span class="ltr">|2/3| = 2/3</span></p>
+<p>سؤال الكتاب: لو قارنا القيمة المطلقة لأعداد نسبية زي دي، هل المقارنات هتكون <b>متشابهة</b> ولا <b>مختلفة</b> عن مقارنة الأعداد نفسها؟ (هنشوف الإجابة في الأمثلة اللي جاية.)</p>
+</section>
+<section>
+  <h2>٣ · الجزء (أ): مقارنة القيم المطلقة</h2>
+  <div class="say" id="s3"></div>
+<p>الخطوة: نحسب القيمة المطلقة لكل طرف (نشيل الإشارة)، وبعدين نقارن الأعداد الموجبة.</p>
+<p>أمثلة الكتاب:</p>
+<p>١ · <span class="ltr">|−4| ___ |−3|</span> : ٤ و ٣، يبقى <b><span class="ltr">|−4| &gt; |−3|</span></b></p>
+<p>٢ · <span class="ltr">|−8.2| ___ −7.9</span> : ٨٫٢ موجب و <span class="ltr">−7.9</span> سالب، يبقى <b><span class="ltr">|−8.2| &gt; −7.9</span></b></p>
+<p>٣ · <span class="ltr">−1.4 ___ |−1.4|</span> : الطرف التاني = ١٫٤ موجب، يبقى <b><span class="ltr">−1.4 &lt; |−1.4|</span></b></p>
+<p>٤ · <span class="ltr">5 5/6 ___ |−35/6|</span> : ٣٥/٦ = ٥ و٥/٦، يبقى <b>=</b> (نفس العدد)</p>
+<p>٥ · <span class="ltr">|9 3/5| ___ |−9 3/4|</span> : ٣/٥ = ٠٫٦ و ٣/٤ = ٠٫٧٥، يبقى <b><span class="ltr">|9 3/5| &lt; |−9 3/4|</span></b></p>
+<p>٦ · <span class="ltr">|−2.71| ___ 2.7</span> : ٢٫٧١ أكبر من ٢٫٧، يبقى <b><span class="ltr">|−2.71| &gt; 2.7</span></b></p>
+</section>
+<section>
+  <h2>٤ · رموز مهمة: |2| = |−2|</h2>
+  <div class="say" id="s4"></div>
+<p>الكتاب بيستخدم العبارة <span class="ltr">|2| = |−2|</span> عشان نفهم الرموز:</p>
+<p>أ · الرمز | | (<b>القيمة المطلقة</b>) في <span class="ltr">|2|</span> بيشير إلى <b>المسافة</b> من ٠ إلى ٢.</p>
+<p>ب · الرمز | | في <span class="ltr">|−2|</span> بيشير إلى <b>المسافة</b> من ٠ إلى <span class="ltr">−2</span>.</p>
+<p>ج · علامة <b>=</b> (يساوي) بتوضح إن الجانبين ليهم نفس القيمة، والعددين على <b>نفس المسافة</b> من ٠. الفرق الوحيد هو <b>الاتجاه</b>: ٢ موجب (يمين)، و <span class="ltr">−2</span> سالب (شمال).</p>
+<p><small>كل رمز في العبارة له معنى ويساهم في معنى الجملة الرياضية.</small></p>
+</section>
+<section>
+  <h2>٥ · اذكري السبب والاستنتاج</h2>
+  <div class="say" id="s5"></div>
+<p><b>معتز قال:</b> القيم المطلقة لا تكون سالبة أبدًا. هل هو محق؟ <b>أيوه</b>، لأن القيمة المطلقة مسافة، والمسافة ما بتبقاش سالبة.</p>
+<p>استنتاجات الكتاب:</p>
+<p>أ · العدد السالب بقيمة مطلقة أكبر من ١٦ هو مثلًا <span class="ltr">−17</span> أو <span class="ltr">−20</span> (أي سالب أبعد من ١٦ عن الصفر).</p>
+<p>ب · القيم المطلقة للأعداد المتعاكسة <b>متساوية</b>.</p>
+<p>ج · كل ما كان العدد <b>أبعد</b> عن الصفر، كانت القيمة المطلقة <b>أكبر</b>.</p>
+<p>د · كل ما كانت القيمة المطلقة <b>أصغر</b>، كان العدد <b>أقرب</b> إلى الصفر.</p>
+</section>
+<section>
+  <h2>٦ · الجزء (ب): الفلوس في حياتنا</h2>
+  <div class="say" id="s6"></div>
+<p>في يوم حار، اقترضت مريم ٦٫٥٠ جنيه من نجلاء لشراء زجاجة مياه كبيرة. وبعدها اقترضت ٣٫٢٥ جنيه من روان لشراء زجاجة مياه صغيرة.</p>
+<p>الدَّين بنكتبه بالسالب: <span class="ltr">−6.50</span> و <span class="ltr">−3.25</span>. على خط الأعداد <span class="ltr">−3.25</span> أكبر من <span class="ltr">−6.50</span>، لكن <b>مقدار الدَّين</b> بنقارنه بالقيمة المطلقة: <span class="ltr">|−6.50| = 6.50</span> و <span class="ltr">|−3.25| = 3.25</span>. يبقى مريم مدينة لنجلاء بمبلغ أكبر.</p>
+<p>روان قالت إن مريم ممكن تمثّل المبلغين بالعددين ٦٫٥٠ و <span class="ltr">−3.25</span>، ومن إن <span class="ltr">6.50 &gt; −3.25</span> قالت إنها مدينة لها بأكتر. <b>حكمها على الدين مش صح بالطريقة دي</b>: الاتنين دَين فلازم ناخد قيمتهم المطلقة ونقارن ٦٫٥٠ مع ٣٫٢٥. الحقيقة إن مريم مدينة لنجلاء بأكتر، لكن لازم نبرر بالقيمة المطلقة مش بمقارنة موجب بسالب.</p>
+</section>
+<section>
+  <h2>٧ · درجات الحرارة والمسافات</h2>
+  <div class="say" id="s7"></div>
+<p>في المعمل فيه مُجمّدان بدرجتين مختلفتين: المُجمّد (أ) على <span class="ltr">−17</span> درجة سيليزية، والمُجمّد (ب) على <span class="ltr">−33</span> درجة.</p>
+<p>أ · العدد الأكبر: <b><span class="ltr">−17</span></b> (الأقرب للصفر).</p>
+<p>ب · الأبرد هو <b>المجمّد (ب)</b> لأنه أبعد تحت الصفر، <span class="ltr">|−33| &gt; |−17|</span>.</p>
+<p><b>تمثيل العبارات (الكتاب):</b></p>
+<p>• مجمّدان: أ على <span class="ltr">−5</span> وب على <span class="ltr">−22</span>. الأبرد (ب): <span class="ltr">−22 &lt; −5</span>.</p>
+<p>• بحيرتان: بُعد أ عن مستوى سطح البحر <span class="ltr">−16</span> م، وب <span class="ltr">−6</span> م. الأبعد تحت سطح البحر (أ): <span class="ltr">−16 &lt; −6</span>.</p>
+<p>• عددان نسيبان: <span class="ltr">−4.8</span> و <span class="ltr">−4.88</span>. الأكبر: <b><span class="ltr">−4.8 &gt; −4.88</span></b>.</p>
+<p><b>ترتيب أبعاد البِرك عن مستوى سطح البحر:</b> أ <span class="ltr">−28</span> ، ب <span class="ltr">−430</span> ، ج <span class="ltr">33</span> ، د <span class="ltr">89</span> ، هـ <span class="ltr">−214</span>.</p>
+<p>الأبعد عن مستوى سطح البحر ← الأقرب: <b>ب (٤٣٠) ← هـ (٢١٤) ← د (٨٩) ← ج (٣٣) ← أ (٢٨)</b>.</p>
+</section>
+<section>
+  <h2>٨ · جرّبي بنفسك: قارني القيمتين المطلقتين</h2>
+  <div class="say" id="s8"></div>
+<p>اكتبي عددين وأنا أقارن بُعدهم عن الصفر:</p>
+<div style="display:flex;gap:10px"><input type="text" id="ga" inputmode="text" placeholder="العدد الأول" autocomplete="off"><input type="text" id="gb" inputmode="text" placeholder="العدد التاني" autocomplete="off"></div>
+<div id="gres"></div>
+</section>
+<p class="center"><small>خدي وقتك، ومتحلّيش كل الأسئلة مرة واحدة. لو غلطتي في سؤال، ده مش مشكلة: الشرح اللي بعده هو اللي بيعلمك.</small></p>
+<section id="quiz">
+  <h2>وقت التمرين</h2>
+  <div id="qbox"></div>
+</section>
+<section id="quiz2" class="minis">
+  <h2>أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان: اختاري، أكملي، صح وخطأ، ومسألة. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+</main>
+<script src="../engine.js"></script>
+<script>
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنقارن القيم المطلقة، وهنشوف إزاي بنستخدمها في الفلوس والحرارة.');
+say('s1','happy','هدفنا نقارن بالرموز ونفسّر المواقف.');
+say('s2','think','هل المقارنة زي مقارنة الأعداد نفسها؟');
+say('s3','happy','شيلي الإشارة وقارني.');
+say('s4','think','كل رمز ليه معنى.');
+say('s5','cheer','القيمة المطلقة مسافة، فمش بتبقى سالبة.');
+say('s6','think','الدين بالسالب لكن نقارن مقداره بالقيمة المطلقة.');
+say('s7','happy','الأبعد عن الصفر ليه القيمة المطلقة الأكبر.');
+say('s8','cheer','جربي عددين!');
+const sg=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[٫,]/g,'.').replace(/−/g,'-').replace(/\s/g,'');
+const ga=document.getElementById('ga'),gb=document.getElementById('gb'),gres=document.getElementById('gres');
+function gupd(){
+ const x=parseFloat(sg(ga.value)),y=parseFloat(sg(gb.value));
+ if(isNaN(x)||isNaN(y)){gres.innerHTML='<p><small>اكتبي رقمين، ممكن يكونوا سالبين.</small></p>';return;}
+ const a=Math.abs(x),b=Math.abs(y);const d=v=>String(v).replace(/[0-9]/g,c=>AR[+c]).replace('.','٫').replace('-','−');
+ const sym=a>b?'>':a<b?'<':'=';
+ gres.innerHTML='<p class="center big"><span class="ltr">|'+d(x)+'| '+sym+' |'+d(y)+'|</span></p><p class="center"><span class="ltr">'+d(a)+' '+sym+' '+d(b)+'</span></p>';
+}
+ga.addEventListener('input',gupd);gb.addEventListener('input',gupd);
+const Q=[
+{
+"t": "mc",
+"q": "|−4| ___ |−3| (اختاري العلامة)",
+"a": ">",
+"w": [
+"<",
+"=",
+"لا يمكن المقارنة"
+],
+"e": "|−٤| = ٤ و|−٣| = ٣ و٤ أكبر من ٣.",
+"lv": "سهل"
+},
+{
+"t": "tf",
+"q": "|2| = |−2|",
+"a": true,
+"e": "العددان متقابلان ولهما نفس البُعد عن الصفر.",
+"lv": "سهل"
+},
+{
+"t": "tf",
+"q": "القيمة المطلقة ممكن تكون سالبة.",
+"a": false,
+"e": "القيمة المطلقة مسافة، والمسافة ما بتبقاش سالبة.",
+"lv": "سهل"
+},
+{
+"t": "mc",
+"q": "|−6| ___ |6|",
+"a": "=",
+"w": [
+">",
+"<",
+"لا يمكن المقارنة"
+],
+"e": "الاتنين بُعدهم ٦ عن الصفر.",
+"lv": "سهل"
+},
+{
+"t": "mc",
+"q": "−1.4 ___ |−1.4|",
+"a": "<",
+"w": [
+">",
+"=",
+"لا يمكن المقارنة"
+],
+"e": "|−١٫٤| = ١٫٤ موجب، و−١٫٤ سالب، والسالب أصغر.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "|−2.71| ___ 2.7",
+"a": ">",
+"w": [
+"<",
+"=",
+"لا يمكن المقارنة"
+],
+"e": "٢٫٧١ أكبر من ٢٫٧.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "عندي مُجمّد على −5 °C وتاني على −22 °C. أيهما أبرد؟",
+"a": "الثاني (−22)",
+"w": [
+"الأول (−5)",
+"الاتنين زي بعض",
+"لا يمكن المعرفة"
+],
+"e": "−٢٢ أبعد تحت الصفر، وقيمته المطلقة ٢٢ أكبر من ٥.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "أي علاقة صحيحة؟",
+"a": "|−16| > |−6|",
+"w": [
+"|−16| < |−6|",
+"|−16| = |−6|",
+"−16 > −6"
+],
+"e": "١٦ أكبر من ٦. أما −١٦ فهو أصغر من −٦ على خط الأعداد.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "أي العددين أكبر: −4.8 أم −4.88؟",
+"a": "−4.8",
+"w": [
+"−4.88",
+"متساويان",
+"لا يمكن المعرفة"
+],
+"e": "−٤٫٨ أقرب للصفر من −٤٫٨٨ فهو الأكبر.",
+"lv": "صعب"
+},
+{
+"t": "mc",
+"q": "رتبي من الأبعد عن سطح البحر للأقرب: −28 ، −430 ، 33",
+"a": "−430 ثم 33 ثم −28",
+"w": [
+"−28 ثم 33 ثم −430",
+"33 ثم −28 ثم −430",
+"−430 ثم −28 ثم 33"
+],
+"e": "القيم المطلقة: ٤٣٠ ثم ٣٣ ثم ٢٨. نرتب من الأكبر قيمة مطلقة.",
+"lv": "صعب"
+}
+];
+const QM=[
+{
+"t": "mc",
+"q": "|−9| ___ |4|",
+"a": ">",
+"w": [
+"<",
+"=",
+"لا يمكن المقارنة"
+],
+"e": "٩ أكبر من ٤.",
+"h": "اختاري الإجابة الصحيحة:"
+},
+{
+"t": "tf",
+"q": "|−7| = −7",
+"a": false,
+"e": "|−٧| = ٧ ، مش −٧.",
+"h": "ضعي علامة (صح) أو (خطأ):"
+},
+{
+"t": "mc",
+"q": "أي مما يأتي أكبر؟",
+"a": "|−12|",
+"w": [
+"|−3|",
+"|5|",
+"|0|"
+],
+"e": "|−١٢| = ١٢ وهو الأكبر.",
+"h": "اختاري الإجابة الصحيحة:"
+},
+{
+"t": "num",
+"q": "|−8| − |−5| = ....... (اكتبي الرقم)",
+"a": "3",
+"e": "٨ − ٥ = ٣.",
+"h": "أكملي:"
+},
+{
+"t": "tf",
+"q": "إذا كان العدد أبعد عن الصفر فقيمته المطلقة أكبر.",
+"a": true,
+"e": "القيمة المطلقة = البُعد عن الصفر.",
+"h": "ضعي علامة (صح) أو (خطأ):"
+},
+{
+"t": "mc",
+"q": "مسألة: على ريم دين 8 جنيه وعلى ليلى دين 12 جنيه. أي دين أكبر مبلغًا؟",
+"a": "دين ليلى",
+"w": [
+"دين ريم",
+"متساويان",
+"لا يمكن المعرفة"
+],
+"e": "|−١٢| = ١٢ أكبر من |−٨| = ٨.",
+"h": "مسألة:"
+}
+];
+quiz('qbox',Q,{key:'m6_best31',label:'31',main:true});
+quiz('qbox2',QM,{key:'m6_bestm31',label:'31م'});
+</script>
+</body></html>
