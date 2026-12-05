@@ -161,7 +161,7 @@ document.getElementById('list').innerHTML=U.map(un=>`<div class="unit">${un.t}</
  if(!l.u)return `<div class="card soon"><div class="num" style="background:#eee">${ar(cnt)}</div><div class="t"><b>${l.t}</b><small>${l.d} · قريبًا</small></div></div>`;
  const b=get(l.k);const n=b>=8?3:b>=6?2:b>0?1:0;
  return `<a class="card" href="${l.u}"><div class="num" style="background:${l.c}">${ar(cnt)}</div><div class="t"><b>${l.t}</b><small>${l.d}</small><div class="st2">${[1,2,3].map(i=>star(i<=n)).join('')}</div></div></a>`;}).join('')).join('');
-(function(){var B='20261205-1810';
+(function(){var B='20261205-1820';
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});}
 function chk(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==B){var k='upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v));}}).catch(function(){});}
 chk();setTimeout(chk,4000);})();
