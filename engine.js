@@ -104,6 +104,7 @@ function quiz(boxId,Q,opt){
  function feedback(ok,q){
   document.getElementById('fb').innerHTML=`<div class="fbrow">${guide(ok?'cheer':'sad')}<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح! برافو! كمّلي بنفس الحماس.':'مش مشكلة خالص، المحاولة نفسها خطوة. بصي على الشرح، والسؤال اللي بعده ليكي.'}</b><br>${isoMath(q.e)}</div></div><p class="center"><button class="alt" id="nx">${qi==Q.length-1?'شوفي نتيجتك':'السؤال اللي بعده'}</button></p>`;
   document.getElementById('nx').onclick=()=>{qi++;done=0;show();};
+  try{setTimeout(function(){var b=document.getElementById('nx');if(b&&b.scrollIntoView)b.scrollIntoView({block:'center',behavior:'smooth'});},60);}catch(e){}
  }
  function result(ok,q){if(done)return false;done=1;if(ok)score++;else missed.push(qi+1);try{if(qi<Q.length-1)evSend({event:'quiz',score:score,total:Q.length,missed:missed.join(','),seconds:Math.round((Date.now()-t0)/1000)});}catch(e){}feedback(ok,q);return true;}
  function show(){
@@ -131,6 +132,7 @@ function quiz(boxId,Q,opt){
    document.getElementById('oclr').onclick=()=>{if(done)return;picked=[];draw();};
    draw();
   }
+  try{if(qi>0)setTimeout(function(){var el=box.querySelector('.bub')||box;if(el&&el.scrollIntoView)el.scrollIntoView({block:'center',behavior:'smooth'});},60);}catch(e){}
  }
  show();
 }
@@ -142,7 +144,7 @@ if(document.readyState!='loading')start();else document.addEventListener('DOMCon
 
 /* build + update plumbing (added 2026-12-05) */
 (function(){
- var B='20261205-1430';try{window.SITEV=B;}catch(e){}
+ var B='20261205-1440';try{window.SITEV=B;}catch(e){}
  var src=(document.currentScript&&document.currentScript.src)||location.href;
  try{
   if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
