@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · تحليل التعبيرات الرياضية</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.eq{display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.box{border-radius:18px;padding:12px 14px;flex:1;min-width:130px;text-align:center}
+.ok{background:#dcf7ea;border:3px solid var(--g)}
+.no{background:#ffe3e3;border:3px solid var(--r)}
+.rules{display:grid;gap:12px}
+.rule{border-radius:20px;padding:12px 14px;color:#2b2350;border:3px solid #0000001a}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+button.alt{background:#ffd23f;color:#2b2350;box-shadow:0 5px 0 #c9a227}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.hero .em{width:100px;height:100px;border-radius:50%;background:#ffd23f;color:#6c4bd8;font-weight:800;line-height:96px;margin:0 auto 6px}
+.center{text-align:center}
+small{color:#6b6490}
+.lvl{border-radius:10px;padding:1px 10px;color:#fff;font-size:16px}.l1{background:#1fa971}.l2{background:#f59f00}.l3{background:#e5484d}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350;transform:rotate(0)}
+.hero .bub{color:#2b2350}
+.sv{display:block;margin:6px auto;max-width:100%}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700}
+.term{border-radius:16px;border:3px solid #2b2350;padding:6px 14px;margin:4px;font-size:24px;font-weight:800;background:#f2eeff;display:inline-block}
+.term .hot{border-bottom:4px solid var(--r)}
+.chip{display:inline-flex;min-width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;font-weight:800;font-size:24px;border:3px solid #2b2350;padding:0 10px;margin:3px}
+.chip.p{background:#bff0d8}
+.chip.c{cursor:pointer;background:#f2eeff}
+.chip.sel{background:#ffd23f}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say" id="s0"></div>
+  <span class="tag">الوحدة ٣ · الدرس ٢</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">تحليل التعبيرات الرياضية</h1>
+  <p>هنتعرف على الحدود والثوابت والمعاملات.</p>
+</section>
+<section>
+  <h2>شاهدي الفيديو</h2>
+  <p>فيديو الدرس ده لسه مش جاهز. اقري الملخص اللي تحت وحلّي الأسئلة، والفيديو هيتضاف هنا قريب.</p>
+</section>
+<section>
+  <h2>١ · هدف الدرس</h2>
+  <div class="say" id="s1"></div>
+<p>نحدد عناصر المقادير الجبرية: <b>الحدود</b> و<b>الحدود المتشابهة</b> و<b>الثوابت</b> و<b>المعاملات</b>.</p>
+<p><small>ممارسة صفّية: نبحث عن أنماط أو خواص مشتركة ونستفيد منها.</small></p>
+</section>
+<section>
+  <h2>٢ · استكشفي: لغة الكون</h2>
+  <div class="say" id="s2"></div>
+<p>قيل إن الرياضيات هي «لغة الكون». أسئلة للنقاش مع زميلك: إزاي تكون العبارة صحيحة؟ إزاي تصف الرياضيات العالم؟ إزاي تكتسب الطلاقة في اللغة دي؟</p>
+<p><b>لغة المقادير الجبرية:</b> هنبدأ بإننا نشوف أوجه التشابه والاختلاف بين <b>المقادير الجبرية</b> و<b>المعادلات</b>. المقدار الجبري ما فيهوش علامة يساوي، أما المعادلة ففيها علامة يساوي: يعني مقدار = مقدار.</p>
+<p>أمثلة للنقاش: صفي موقف حياتي يتمثّل بمقدار جبري. وإزاي يتغير الموقف عشان يتمثل بمعادلة؟</p>
+</section>
+<section>
+  <h2>٣ · الحدود والحدود المتشابهة</h2>
+  <div class="say" id="s3"></div>
+<p>كل مقدار جبري ليه <b>حدود</b>: الحدود هي الأجزاء اللي بتتجمع أو بتتطرح. وبعض الحدود <b>متشابهة</b>: يعني نفس الحرف بنفس الأس (أو أعداد من غير حرف).</p>
+<table><tr><th>التعبير</th><th>عدد الحدود</th><th>الحدود المتشابهة</th></tr>
+<tr><td class="ltr">5</td><td>١</td><td>لا شيء</td></tr>
+<tr><td class="ltr">8 + 2</td><td>٢</td><td class="ltr">2 , 8</td></tr>
+<tr><td class="ltr">x + 12</td><td>٢</td><td>لا شيء</td></tr>
+<tr><td class="ltr">4n + 2n + 2</td><td>٣</td><td class="ltr">4n , 2n</td></tr>
+<tr><td class="ltr">6 + 3x + 3</td><td>٣</td><td class="ltr">6 , 3</td></tr>
+<tr><td class="ltr">m + 3 + 2n + 2</td><td>٤</td><td class="ltr">3 , 2</td></tr>
+<tr><td class="ltr">16x + 2x</td><td>٢</td><td class="ltr">16x , 2x</td></tr>
+<tr><td class="ltr">8z + 3z + 9</td><td>٣</td><td class="ltr">8z , 3z</td></tr>
+<tr><td class="ltr">7x + 7x + 1 + 2x</td><td>٤</td><td class="ltr">7x , 7x , 2x</td></tr></table>
+<p>أول ٥ صفوف هي أمثلة الكتاب، وباقي الصفوف (اللي كانت فاضية في الكتاب) إجاباتنا بنفس الطريقة. <b>طريقة العد:</b> الحدود بتتفصل بعلامة + أو −. والحدود المتشابهة هي اللي ليها نفس الجزء الحرفي، والأعداد من غير حروف كلها متشابهة مع بعض.</p>
+</section>
+<section>
+  <h2>٤ · الثوابت والمعاملات</h2>
+  <div class="say" id="s4"></div>
+<p><b>الثابت:</b> حد من غير حرف، قيمته ثابتة. <b>المعامل:</b> العدد اللي بيتضرب في الحرف. لو الحرف من غير عدد قدامه فمعامله <b>١</b>.</p>
+<table><tr><th>التعبير</th><th>الثوابت</th><th>المعاملات</th></tr>
+<tr><td class="ltr">2a + 7 + 4a</td><td class="ltr">7</td><td class="ltr">4 , 2</td></tr>
+<tr><td class="ltr">17 + 5 + x</td><td class="ltr">5 , 17</td><td class="ltr">1</td></tr>
+<tr><td class="ltr">4x + 7x + 9</td><td class="ltr">9</td><td class="ltr">7 , 4</td></tr>
+<tr><td class="ltr">22 + (1/3)z + 2y</td><td class="ltr">22</td><td class="ltr">1/3 , 2</td></tr>
+<tr><td class="ltr">0.2q + 0.6r + 0.8s</td><td>لا شيء</td><td class="ltr">0.8 , 0.6 , 0.2</td></tr>
+<tr><td class="ltr">4a</td><td>لا شيء</td><td class="ltr">4</td></tr>
+<tr><td class="ltr">3</td><td class="ltr">3</td><td>لا شيء</td></tr></table>
+</section>
+<section>
+  <h2>٥ · مين على صواب؟</h2>
+  <div class="say" id="s5"></div>
+<p>في المقدار <span class="ltr">2 + x + 3x + x + 5</span> : وردة بتقول إن ٣ و١ هما <b>معاملان</b>، و٢ و٥ هما <b>ثابتان</b>. رضا بيقول إن فيه معامل واحد بس وهو ٣، لكنه موافق إن ٢ و٥ ثابتان.</p>
+<div class="ok"><b>وردة على صواب.</b> الحد <span class="ltr">x</span> معناه <span class="ltr">1x</span> فمعامله ١. فالمعاملات هي ٣ و١ (والحد x التاني كمان معامله ١). والثوابت ٢ و٥. رضا غلط لأنه نسي إن الحرف لوحده معامله ١.</div>
+<p>أسئلة للنقاش في الكتاب: ما تعريف الثابت؟ ما تعريف المعامل؟ هل المتغيرات اللي تكون بمفردها ليها معاملات؟ <b>أيوه، معاملها ١.</b></p>
+</section>
+<section>
+  <h2>٦ · مقدار جبري من الحياة: العملات والتذاكر</h2>
+  <div class="say" id="s6"></div>
+<p>صالة ألعاب فيديو بتستخدم التذاكر والعملات المعدنية بفئات مختلفة. معاكي عملات فئة <b>١٠</b> وعملات فئة <b>٢٠</b> وعددهم متساوي (<span class="ltr">x</span> عملة من كل فئة). وبعدها خدتي <b>٢٥٠ تذكرة</b>، كل واحدة بقيمة ١.</p>
+<p class="center big"><span class="ltr">250 + 20x + 10x</span></p>
+<p>• <b>الحدود:</b> <span class="ltr">250</span> ، <span class="ltr">20x</span> ، <span class="ltr">10x</span> (٣ حدود).</p>
+<p>• <b>الحدود المتشابهة:</b> <span class="ltr">20x</span> و <span class="ltr">10x</span> (نفس الحرف x).</p>
+<p>• <b>الثوابت:</b> <span class="ltr">250</span> (قيمة التذاكر، رقم ثابت ما بيتغيرش).</p>
+<p>• <b>المعاملات:</b> <span class="ltr">20</span> و <span class="ltr">10</span> (قيمة كل عملة).</p>
+<p>• <b>معنى كل حد:</b> <span class="ltr">250</span> = قيمة ٢٥٠ تذكرة. <span class="ltr">20x</span> = قيمة عملات فئة ٢٠ (عددها x). <span class="ltr">10x</span> = قيمة عملات فئة ١٠.</p>
+</section>
+<section>
+  <h2>٧ · جرّبي بنفسك</h2>
+  <div class="say" id="s7"></div>
+<p>اكتبي قيمة <span class="ltr">x</span> (عدد العملات) وأنا أحسب <span class="ltr">250 + 20x + 10x</span>:</p>
+<input type="text" id="ga" inputmode="decimal" placeholder="قيمة x" autocomplete="off">
+<div id="gres"></div>
+</section>
+<p class="center"><small>خدي وقتك، ومتحلّيش كل الأسئلة مرة واحدة. لو غلطتي في سؤال، ده مش مشكلة: الشرح اللي بعده هو اللي بيعلمك.</small></p>
+<section id="quiz">
+  <h2>وقت التمرين</h2>
+  <div id="qbox"></div>
+</section>
+<section id="quiz2" class="minis">
+  <h2>أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان: اختاري، أكملي، صح وخطأ، ومسألة. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+</main>
+<script src="../engine.js"></script>
+<script>
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنتعلم لغة المقادير: الحدود والثوابت والمعاملات.');
+say('s1','happy','نبدأ بالأهداف.');
+say('s2','think','المقدار من غير يساوي، والمعادلة بيساوي.');
+say('s3','happy','عدي الحدود بين + و −.');
+say('s4','think','الثابت من غير حرف، والمعامل جنب الحرف.');
+say('s5','cheer','تذكري: الحرف لوحده معامله ١.');
+say('s6','happy','جمعنا عملات وتذاكر!');
+say('s7','cheer','جربي أي رقم!');
+const sg=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/٫/g,'.');
+const ga=document.getElementById('ga'),gres=document.getElementById('gres');
+function gupd(){
+ const x=parseFloat(sg(ga.value));
+ if(isNaN(x)||x<0||x>10000){gres.innerHTML='<p><small>اكتبي عدد العملات.</small></p>';return;}
+ gres.innerHTML='<p class="center big"><span class="ltr">250 + 20×'+sg(ga.value)+' + 10×'+sg(ga.value)+' = '+(250+30*x)+'</span></p>';
+}
+ga.addEventListener('input',gupd);
+const Q=[
+{
+"t": "mc",
+"q": "عدد حدود التعبير 4n + 2n + 2 هو:",
+"a": "3",
+"w": [
+"1",
+"2",
+"4"
+],
+"e": "الحدود: 4n و 2n و 2.",
+"lv": "سهل"
+},
+{
+"t": "mc",
+"q": "المعامل في الحد 7x هو:",
+"a": "7",
+"w": [
+"x",
+"1",
+"0"
+],
+"e": "المعامل هو العدد اللي بيتضرب في الحرف.",
+"lv": "سهل"
+},
+{
+"t": "mc",
+"q": "الثابت في التعبير 2a + 7 + 4a هو:",
+"a": "7",
+"w": [
+"2",
+"4",
+"a"
+],
+"e": "الثابت حد من غير حرف.",
+"lv": "سهل"
+},
+{
+"t": "tf",
+"q": "الحد x وحده معامله 1.",
+"a": true,
+"e": "x معناها 1x.",
+"lv": "سهل"
+},
+{
+"t": "mc",
+"q": "الحدود المتشابهة في 4n + 2n + 2 هي:",
+"a": "4n و 2n",
+"w": [
+"4n و 2",
+"2n و 2",
+"لا يوجد"
+],
+"e": "نفس الحرف n.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "عدد حدود 7x + 7x + 1 + 2x هو:",
+"a": "4",
+"w": [
+"3",
+"2",
+"5"
+],
+"e": "7x و7x و1 و2x.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "معاملات التعبير 22 + (1/3)z + 2y هي:",
+"a": "1/3 و 2",
+"w": [
+"22 و 2",
+"22 و 1/3",
+"لا يوجد"
+],
+"e": "المعامل هو العدد جنب الحرف.",
+"lv": "متوسط"
+},
+{
+"t": "tf",
+"q": "الحدان 3x و 3y حدان متشابهان.",
+"a": false,
+"e": "لأن الحرفين مختلفين (x و y).",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "في التعبير 250 + 20x + 10x ، الثابت هو:",
+"a": "250",
+"w": [
+"20",
+"10",
+"x"
+],
+"e": "250 حد من غير حرف.",
+"lv": "صعب"
+},
+{
+"t": "mc",
+"q": "وردة قالت في 2 + x + 3x + x + 5 إن المعاملين هما 3 و1. المعاملات الصحيحة:",
+"a": "3 و 1",
+"w": [
+"3 فقط",
+"2 و 5",
+"لا يوجد"
+],
+"e": "الحرف x لوحده معامله ١، والحد 3x معامله ٣.",
+"lv": "صعب"
+}
+];
+const QM=[
+{
+"t": "mc",
+"q": "عدد حدود 5x + 2 هو ......",
+"a": "2",
+"w": [
+"1",
+"3",
+"5"
+],
+"e": "5x و 2.",
+"h": "اختاري الإجابة الصحيحة:"
+},
+{
+"t": "tf",
+"q": "الثابت هو حد من غير متغير.",
+"a": true,
+"e": "ده تعريف الثابت.",
+"h": "ضعي علامة (صح) أو (خطأ):"
+},
+{
+"t": "mc",
+"q": "الحدان المتشابهان في 3a + 5a + 7 هما ......",
+"a": "3a و 5a",
+"w": [
+"3a و 7",
+"5a و 7",
+"لا يوجد"
+],
+"e": "نفس الحرف a.",
+"h": "اختاري الإجابة الصحيحة:"
+},
+{
+"t": "num",
+"q": "معامل الحد 9y هو ....... (اكتبي الرقم)",
+"a": "9",
+"e": "العدد جنب الحرف.",
+"h": "أكملي:"
+},
+{
+"t": "tf",
+"q": "معامل المتغير x وحده هو 0.",
+"a": false,
+"e": "معامله ١.",
+"h": "ضعي علامة (صح) أو (خطأ):"
+},
+{
+"t": "mc",
+"q": "مسألة: معاك x عملة من فئة 10 و x عملة من فئة 20، و250 تذكرة قيمة كل واحدة 1. الحد الذي يمثل قيمة عملات فئة 20 هو ......",
+"a": "20x",
+"w": [
+"10x",
+"250",
+"x"
+],
+"e": "قيمة العملات = ٢٠ × عددها.",
+"h": "مسألة:"
+}
+];
+quiz('qbox',Q,{key:'m6_best33',label:'33',main:true});
+quiz('qbox2',QM,{key:'m6_bestm33',label:'33م'});
+</script>
+</body></html>
