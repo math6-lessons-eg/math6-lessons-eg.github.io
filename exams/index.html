@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · امتحانات الترم</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.hero .em{font-size:70px}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.eq{display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.box{border-radius:18px;padding:12px 14px;flex:1;min-width:130px;text-align:center}
+.ok{background:#dcf7ea;border:3px solid var(--g)}
+.no{background:#ffe3e3;border:3px solid var(--r)}
+.dots{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.grp{background:#fff;border-radius:12px;padding:4px 6px;display:flex;flex-wrap:wrap;width:64px;justify-content:center;gap:2px;font-size:16px}
+.rules{display:grid;gap:12px}
+.rule{border-radius:20px;padding:12px 14px;color:#2b2350;border:3px solid #0000001a}
+.rule .n{display:inline-flex;width:46px;height:46px;border-radius:50%;background:#fff;align-items:center;justify-content:center;font-weight:800;font-size:26px;margin-inline-end:8px;vertical-align:middle}
+.rule .x{background:#ffffffb0;border-radius:12px;padding:4px 10px;margin-top:6px;font-size:18px}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+.chk{display:grid;gap:8px;margin-top:10px}
+.chk div{padding:8px 12px;border-radius:14px;font-size:18px}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+button.alt{background:#ffd23f;color:#2b2350;box-shadow:0 5px 0 #c9a227}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.ap{display:inline-block;width:12px;height:12px;border-radius:50%;background:#e5484d;margin:1px}.ap.g{background:#1fa971}.bt,.bf{display:inline-block;border-radius:10px;padding:0 8px;font-size:15px;color:#fff;background:#1fa971}.bf{background:#e5484d}.hero .em{width:100px;height:100px;border-radius:50%;background:#ffd23f;color:#6c4bd8;font-weight:800;line-height:96px;margin:0 auto 6px}.stars{color:#f5b301;font-size:48px;text-align:center}
+.center{text-align:center}
+small{color:#6b6490}
+
+.lvl{border-radius:10px;padding:1px 10px;color:#fff;font-size:16px}.l1{background:#1fa971}.l2{background:#f59f00}.l3{background:#e5484d}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350;transform:rotate(0)}
+.hero .bub{color:#2b2350}
+.mon{display:flex;gap:10px;align-items:center}
+.mon svg{flex:0 0 74px;width:74px;height:84px}
+.sv{display:block;margin:6px auto;max-width:100%}
+.starsvg{display:flex;justify-content:center;gap:6px}
+.starsvg svg{width:54px;height:54px}
+.top .st{display:inline-flex;align-items:center;gap:4px}
+.top .st svg{width:22px;height:22px}
+.fbrow{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
+.fbrow svg{flex:0 0 84px;width:84px;height:84px}
+.fbrow .fb{flex:1;margin:0}
+
+.examcard{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 4px 0 #0000000d;border:3px solid #ffd23f}
+.examcard.soon{border-color:#e6e0f5;opacity:.65}
+.examcard b{display:block;font-size:23px;margin-bottom:4px}
+.examcard span{color:#6b6490;font-size:17px}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>امتحانات الترم</b></div>
+<main>
+ <section class="hero">
+   <span class="tag">الترم الأول · الوحدات ١ إلى ٧</span>
+   <h1 style="font-size:28px">امتحانات الترم</h1>
+   <p>كل نموذج على الترم كله، بمؤقت ودرجة، وبعد التسليم مراجعة كل سؤال.</p>
+ </section>
+ <a class="examcard" href="../exam1/index.html"><b>نموذج امتحان ١</b><span>١٦ سؤال · ٣٠ درجة · ٤٥ دقيقة</span></a>
+ <div class="examcard soon"><b>نموذج امتحان ٢</b><span>قريبًا</span></div>
+ <div class="examcard soon"><b>نموذج امتحان ٣</b><span>قريبًا</span></div>
+ <section><p><small>النماذج على نمط ورقة الوزارة: ٩ أسئلة اختيار من متعدد بدرجة لكل سؤال، و٧ مسائل بثلاث درجات لكل مسألة، والمجموع ٣٠ درجة.</small></p></section>
+</main>
+</body>
+</html>
