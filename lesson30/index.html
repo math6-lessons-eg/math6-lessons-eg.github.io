@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · القيمة المطلقة</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.eq{display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.box{border-radius:18px;padding:12px 14px;flex:1;min-width:130px;text-align:center}
+.ok{background:#dcf7ea;border:3px solid var(--g)}
+.no{background:#ffe3e3;border:3px solid var(--r)}
+.rules{display:grid;gap:12px}
+.rule{border-radius:20px;padding:12px 14px;color:#2b2350;border:3px solid #0000001a}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+button.alt{background:#ffd23f;color:#2b2350;box-shadow:0 5px 0 #c9a227}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.hero .em{width:100px;height:100px;border-radius:50%;background:#ffd23f;color:#6c4bd8;font-weight:800;line-height:96px;margin:0 auto 6px}
+.center{text-align:center}
+small{color:#6b6490}
+.lvl{border-radius:10px;padding:1px 10px;color:#fff;font-size:16px}.l1{background:#1fa971}.l2{background:#f59f00}.l3{background:#e5484d}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350;transform:rotate(0)}
+.hero .bub{color:#2b2350}
+.sv{display:block;margin:6px auto;max-width:100%}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700}
+.term{border-radius:16px;border:3px solid #2b2350;padding:6px 14px;margin:4px;font-size:24px;font-weight:800;background:#f2eeff;display:inline-block}
+.term .hot{border-bottom:4px solid var(--r)}
+.chip{display:inline-flex;min-width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;font-weight:800;font-size:24px;border:3px solid #2b2350;padding:0 10px;margin:3px}
+.chip.p{background:#bff0d8}
+.chip.c{cursor:pointer;background:#f2eeff}
+.chip.sel{background:#ffd23f}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say" id="s0"></div>
+  <span class="tag">الوحدة ٢ · الدرس ٥</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">استكشاف القيمة المطلقة</h1>
+  <p>يعني إيه القيمة المطلقة، خطوة خطوة.</p>
+</section>
+<section>
+  <h2>شاهدي الفيديو</h2>
+  <p>فيديو الدرس ده لسه مش جاهز. اقري الملخص اللي تحت وحلّي الأسئلة، والفيديو هيتضاف هنا قريب.</p>
+</section>
+<section>
+  <h2>١ · هدف الدرس</h2>
+  <div class="say" id="s1"></div>
+<p>الكتاب بيحدد هدفين:</p>
+<p>١ · نقدر نمثّل <b>المسافة</b> في مواقف من الحياة، زي قفزات الأسماك ومقابلة صديق عند حوض الأسماك.</p>
+<p>٢ · نفهم يعني إيه <b>القيمة المطلقة</b> على خط الأعداد.</p>
+<p><small>تفكير وممارسة: نفكر بشكل مجرد وكمي، نقدم براهين، ونستخدم الأداة المناسبة.</small></p>
+</section>
+<section>
+  <h2>٢ · استكشفي: رحلة مدرسية لمركز علوم الطبيعة</h2>
+  <div class="say" id="s2"></div>
+<p>فصل ساره راح رحلة لمركز علوم الطبيعة. المرشد السياحي حكى عن نوع من الأسماك بيقدر <b>يغوص تحت سطح الماء</b> و<b>يقفز فوق سطح الماء</b>. وهو سجل مرات الغوص والقفز في الجدول:</p>
+<table><tr><th>الملاحظة</th><th>الغوص (بالأمتار)</th><th>مستوى الماء</th><th>القفز (بالأمتار)</th></tr>
+<tr><td>أ</td><td>٣</td><td>٠</td><td>٣</td></tr><tr><td>ب</td><td>٢</td><td>٠</td><td>٢</td></tr><tr><td>ج</td><td>٤</td><td>٠</td><td>٤</td></tr></table>
+<p>صديقك فكر إن المرشد لازم يستخدم <b>الأعداد السالبة</b> للغوص. وبيسأل: ليه استخدم أعداد <b>موجبة</b> لمرات الغوص والقفز، وليه مستوى الماء بيتمثل بالعدد <b>٠</b>؟</p>
+<p><b>الفكرة:</b> الصفر هو نقطة البداية، يعني سطح الماء. هنا المرشد كان بيقيس <b>المسافة</b> بس، يعني كام متر بعيد عن سطح الماء، والمسافة بتكون دايمًا موجبة (أو صفر). لو عايزين نوضح الاتجاه (فوق ولا تحت) نستخدم الأعداد السالبة للتحت زي <span class="ltr">−3</span> والموجبة للفوق زي <span class="ltr">3</span>.</p>
+</section>
+<section>
+  <h2>٣ · الجزء (أ): تحليل البيانات على خط الأعداد</h2>
+  <div class="say" id="s3"></div>
+<p>الكتاب بيقول: اعرضي بيانات الأسماك كأعداد صحيحة على خط الأعداد. اكتبي اسم لكل نقطة (حرف الملاحظة) واشرحي اللي لاحظتيه.</p>
+<p>نقطة أ تبعد ٣ عن الصفر، ونقطة ب تبعد ٢، ونقطة ج تبعد ٤. لو كانت الأعداد موجبة نحطها يمين الصفر، ولو سالبة نحطها شمال الصفر بنفس البعد.</p>
+<p class="center big"><span class="ltr">−4 −3 −2 −1 0 1 2 3 4</span></p>
+<p><b>موقف تاني: ميعاد عند حوض الأسماك.</b> صديقك عايز يقابلك الساعة <b>٢:٣٠</b> مساءً. إنتي بتوصلي الساعة <b>٢:٢٥</b> وصديقك بيوصل الساعة <b>٢:٣٥</b>.</p>
+<p>بدل ما نستخدم الأوقات نفسها، نخلي الصفر هو وقت الميعاد (٢:٣٠). إنتي وصلتي <b>قبله بـ ٥ دقايق</b> فرقمك <span class="ltr">−5</span>. وصديقك وصل <b>بعده بـ ٥ دقايق</b> فرقمه <span class="ltr">5</span>.</p>
+<p>العبارات الصحيحة من الكتاب (على فرض إن الصفر هو وقت الميعاد):</p>
+<p>✔ وقت وصولك يتمثل بالعدد <span class="ltr">−5</span>.</p>
+<p>✔ وقت وصولك يتمثل بنقطة تبعد ٥ وحدات عن الصفر.</p>
+<p>✔ وقت وصول صديقك يتمثل بالعدد <span class="ltr">5</span>.</p>
+<p>✔ وقت وصول صديقك يتمثل بنقطة تبعد ٥ وحدات عن الصفر.</p>
+<p>✘ وقت وصولك بالعدد ٥ (غلط، إنتي وصلتي بدري يعني −٥). ✘ وقت وصول صديقك بالعدد <span class="ltr">−5</span> (غلط، هو اتأخر).</p>
+<p><b>لاحظي:</b> إنتي وصديقك بعدكم عن الصفر واحد (٥ وحدات)، لكن إنتي في ناحية الشمال وهو في ناحية اليمين.</p>
+</section>
+<section>
+  <h2>٤ · الجزء (ب): يعني إيه القيمة المطلقة؟</h2>
+  <div class="say" id="s4"></div>
+<p>الكتاب بيعرّفها كده: <b>القيمة المطلقة هي المسافة بين موضع أي عدد وموضع الصفر على خط الأعداد، وهي دايمًا موجبة أو مساوية للصفر.</b></p>
+<p>مثال الكتاب: العدد <span class="ltr">−2</span> بعيد عن الصفر خطوتين، والعدد <span class="ltr">2</span> بعيد عن الصفر خطوتين كمان:</p>
+<p class="center big"><span class="ltr">|−2| = 2</span> &nbsp; و &nbsp; <span class="ltr">|2| = 2</span></p>
+<p>وبنكتب القيمة المطلقة بوضع العدد بين خطين رأسيين: <span class="ltr">|3| = 3</span> و <span class="ltr">|−3| = 3</span>.</p>
+<p>معنى <span class="ltr">|−3| = 3</span> : العدد <span class="ltr">−3</span> بيبعد ٣ خطوات عن الصفر، فقيمته المطلقة ٣.</p>
+</section>
+<section>
+  <h2>٥ · قصة التذاكر في الملاهي</h2>
+  <div class="say" id="s5"></div>
+<p>راح الإخوة صالح وعمر ونور وطارق مع والدهم للملاهي. اشترى لهم الأب نفس العدد من تذاكر الألعاب، لكن بعضهم لعب أكتر من إخوته، فاضطروا يستعيروا تذاكر من إخوتهم ليكملوا اللعب. الجدول بيوضح عدد التذاكر مع كل واحد في آخر اليوم:</p>
+<table><tr><th>الاسم</th><th>عدد التذاكر في نهاية اليوم</th></tr>
+<tr><td>صالح</td><td class="ltr">10</td></tr><tr><td>عمر</td><td class="ltr">−8</td></tr><tr><td>نور</td><td class="ltr">−2</td></tr><tr><td>طارق</td><td class="ltr">8</td></tr></table>
+<p>الرقم السالب معناه إنه <b>استلف</b> تذاكر، يعني عليه تذاكر. على خط الأعداد (من <span class="ltr">−10</span> لحد <span class="ltr">10</span>):</p>
+<p>• صالح عند ١٠ وبُعده عن الصفر ١٠ وهو أبعد واحد.</p>
+<p>• عمر عند <span class="ltr">−8</span> وطارق عند ٨، وبُعدهم عن الصفر واحد (٨) لكن واحد في الشمال وواحد في اليمين.</p>
+<p>• نور عند <span class="ltr">−2</span> وهو أقرب واحد للصفر (٢ بس).</p>
+<p>أسئلة الكتاب: أي شخص كان الأبعد عن الصفر؟ <b>صالح</b>. هل في أشخاص على مسافة متساوية من الصفر؟ <b>أيوه: عمر وطارق، وكل واحد ٨ بعيد عن الصفر.</b></p>
+</section>
+<section>
+  <h2>٦ · استراتيجية القيمة المطلقة</h2>
+  <div class="say" id="s6"></div>
+<p>الكتاب بيطلب نسجل العبارات الصحيحة. دي الصح وليه:</p>
+<div class="ok">✔ لو كان للأعداد معكوس جمعي على خط الأعداد (زي ٥ و −٥)، يكون ليهم <b>نفس القيمة المطلقة</b>.</div>
+<div class="ok">✔ أعلى قيمة مطلقة ممكنة هي للعدد <b>الأبعد عن الصفر</b>.</div>
+<div class="ok">✔ كل ما كانت القيمة المطلقة <b>أصغر</b>، كان العدد <b>أقرب</b> للصفر.</div>
+<div class="no">✘ «كل ما كانت القيمة المطلقة أكبر كان العدد أقرب للصفر»: غلط، العكس هو الصح. الأكبر يعني أبعد.</div>
+</section>
+<section>
+  <h2>٧ · جرّبي بنفسك: بُعد العدد عن الصفر</h2>
+  <div class="say" id="s7"></div>
+<p>اكتبي أي عدد (موجب أو سالب، أو كسر عشري) وأنا أقولك قيمته المطلقة:</p>
+  <input type="text" id="vin" inputmode="text" placeholder="مثال: −٤" autocomplete="off">
+  <div id="vres"></div>
+</section>
+<p class="center"><small>خدي وقتك، ومتحلّيش كل الأسئلة مرة واحدة. لو غلطتي في سؤال، ده مش مشكلة: الشرح اللي بعده هو اللي بيعلمك.</small></p>
+<section id="quiz">
+  <h2>وقت التمرين</h2>
+  <div id="qbox"></div>
+</section>
+<section id="quiz2" class="minis">
+  <h2>أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان: اختاري، أكملي، صح وخطأ، ومسألة. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+</main>
+<script src="../engine.js"></script>
+<script>
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنفهم يعني إيه القيمة المطلقة، وهنمشي خطوة خطوة ومعانا سمك وملاهي.');
+say('s1','happy','الدرس ده بيعلمك إن المسافة بتكون موجبة.');
+say('s2','think','الصفر هو سطح الماء، ونقيس البعد عنه.');
+say('s3','happy','الصفر هنا هو وقت الميعاد.');
+say('s4','cheer','القيمة المطلقة هي البُعد عن الصفر.');
+say('s5','think','لاحظي مين الأبعد ومين بنفس البعد.');
+say('s6','happy','أربع جمل، تلاتة صح وواحدة غلط.');
+say('s7','cheer','جربي أي عدد!');
+const vin=document.getElementById('vin'),vres=document.getElementById('vres');
+const vsg=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[٫.,]/g,'.').replace(/−/g,'-').replace(/\s/g,'');
+function vupd(){
+  const raw=vsg(vin.value);
+  if(!/^-?\d+(\.\d+)?$/.test(raw)||raw===''){vres.innerHTML='<p><small>اكتبي عدد زي ٤ أو −٤.</small></p>';return;}
+  const n=parseFloat(raw),a=Math.abs(n);
+  const vdig=x=>String(x).replace(/[0-9]/g,d=>AR[+d]);
+  const shown=vdig(raw.replace(/\./g,'٫').replace(/-/g,'−'));
+  const ash=vdig(String(a).replace('.', '٫'));
+  vres.innerHTML='<p class="center big"><span class="ltr">|'+shown+'| = '+ash+'</span></p><p class="center">'+shown+' بعيد عن الصفر '+ash+' خطوة'+(n<0?' (ناحية الشمال)':n>0?' (ناحية اليمين)':'')+'.</p>';
+}
+vin.addEventListener('input',vupd);
+const Q=[
+{
+"t": "mc",
+"q": "|−7| =",
+"a": "7",
+"w": [
+"−7",
+"0",
+"14"
+],
+"e": "القيمة المطلقة هي البُعد عن الصفر: −٧ بعيد ٧ خطوات، فالناتج ٧.",
+"lv": "سهل"
+},
+{
+"t": "tf",
+"q": "القيمة المطلقة هي المسافة بين العدد والصفر على خط الأعداد.",
+"a": true,
+"e": "ده تعريف الكتاب بالظبط.",
+"lv": "سهل"
+},
+{
+"t": "tf",
+"q": "القيمة المطلقة ممكن تكون عدد سالب.",
+"a": false,
+"e": "المسافة دايمًا موجبة أو صفر، فالقيمة المطلقة عمرها ما تبقى سالبة.",
+"lv": "سهل"
+},
+{
+"t": "mc",
+"q": "|0| =",
+"a": "0",
+"w": [
+"1",
+"−1",
+"لا يوجد"
+],
+"e": "الصفر بعيد عن نفسه صفر خطوات.",
+"lv": "سهل"
+},
+{
+"t": "num",
+"q": "|−12| = ....... (اكتبي الرقم)",
+"a": "12",
+"e": "−١٢ بعيد عن الصفر ١٢ خطوة.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "أي عددين لهم نفس القيمة المطلقة؟",
+"a": "5 و −5",
+"w": [
+"5 و 6",
+"−5 و −6",
+"5 و 0"
+],
+"e": "العددان المتقابلان بنفس البعد عن الصفر، فقيمتهم المطلقة ٥.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "صالح معاه 10 تذاكر وعمر معاه −8 وطارق معاه 8 ونور −2. مين الأقرب للصفر؟",
+"a": "نور",
+"w": [
+"صالح",
+"عمر",
+"طارق"
+],
+"e": "|−٢| = ٢ وهي أصغر قيمة مطلقة، يبقى نور هو الأقرب.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "وصلتي قبل الميعاد بـ 5 دقايق. لو الصفر هو الميعاد، وقت وصولك بيمثل العدد:",
+"a": "−5",
+"w": [
+"5",
+"0",
+"−10"
+],
+"e": "قبل الميعاد يعني ناحية الشمال، فالعدد −٥ وبُعده ٥.",
+"lv": "متوسط"
+},
+{
+"t": "tf",
+"q": "كل ما كانت القيمة المطلقة أكبر، كان العدد أقرب للصفر.",
+"a": false,
+"e": "العكس هو الصح: القيمة المطلقة الأكبر معناها أبعد عن الصفر.",
+"lv": "صعب"
+},
+{
+"t": "num",
+"q": "|−3| + |4| = ....... (اكتبي الرقم)",
+"a": "7",
+"e": "|−٣| = ٣ و|٤| = ٤، والمجموع ٧.",
+"lv": "صعب"
+}
+];
+const QM=[
+{
+"t": "mc",
+"q": "|−15| = ......",
+"a": "15",
+"w": [
+"−15",
+"0",
+"30"
+],
+"e": "البُعد عن الصفر ١٥.",
+"h": "اختاري الإجابة الصحيحة:"
+},
+{
+"t": "tf",
+"q": "|8| = |−8|",
+"a": true,
+"e": "العددان متقابلان وبُعدهم عن الصفر ٨.",
+"h": "ضعي علامة (صح) أو (خطأ):"
+},
+{
+"t": "mc",
+"q": "العدد الذي قيمته المطلقة 9 هو ......",
+"a": "9 أو −9",
+"w": [
+"9 فقط",
+"−9 فقط",
+"0"
+],
+"e": "العددان المتقابلان ٩ و−٩ بُعدهم ٩.",
+"h": "اختاري الإجابة الصحيحة:"
+},
+{
+"t": "num",
+"q": "|−20| − |5| = ....... (اكتبي الرقم)",
+"a": "15",
+"e": "٢٠ − ٥ = ١٥.",
+"h": "أكملي:"
+},
+{
+"t": "tf",
+"q": "القيمة المطلقة لأي عدد تساوي صفر أو أكبر.",
+"a": true,
+"e": "المسافة ما تبقاش سالبة.",
+"h": "ضعي علامة (صح) أو (خطأ):"
+},
+{
+"t": "mc",
+"q": "مسألة: سمكة غاصت 6 أمتار تحت سطح الماء. قيمة المسافة (القيمة المطلقة) هي ......",
+"a": "6 أمتار",
+"w": [
+"−6 متر",
+"0 متر",
+"12 متر"
+],
+"e": "مسافة الغوص ٦ أمتار، والمسافة موجبة.",
+"h": "مسألة:"
+}
+];
+quiz('qbox',Q,{key:'m6_best30',label:'30',main:true});
+quiz('qbox2',QM,{key:'m6_bestm30',label:'30م'});
+</script>
+</body></html>
