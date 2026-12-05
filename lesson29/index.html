@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · تطبيقات على المتغيرات التابعة والمستقلة</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.eq{display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.box{border-radius:18px;padding:12px 14px;flex:1;min-width:130px;text-align:center}
+.ok{background:#dcf7ea;border:3px solid var(--g)}
+.no{background:#ffe3e3;border:3px solid var(--r)}
+.rules{display:grid;gap:12px}
+.rule{border-radius:20px;padding:12px 14px;color:#2b2350;border:3px solid #0000001a}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+button.alt{background:#ffd23f;color:#2b2350;box-shadow:0 5px 0 #c9a227}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.hero .em{width:100px;height:100px;border-radius:50%;background:#ffd23f;color:#6c4bd8;font-weight:800;line-height:96px;margin:0 auto 6px}
+.center{text-align:center}
+small{color:#6b6490}
+.lvl{border-radius:10px;padding:1px 10px;color:#fff;font-size:16px}.l1{background:#1fa971}.l2{background:#f59f00}.l3{background:#e5484d}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350;transform:rotate(0)}
+.hero .bub{color:#2b2350}
+.sv{display:block;margin:6px auto;max-width:100%}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700}
+.term{border-radius:16px;border:3px solid #2b2350;padding:6px 14px;margin:4px;font-size:24px;font-weight:800;background:#f2eeff;display:inline-block}
+.term .hot{border-bottom:4px solid var(--r)}
+.chip{display:inline-flex;min-width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;font-weight:800;font-size:24px;border:3px solid #2b2350;padding:0 10px;margin:3px}
+.chip.p{background:#bff0d8}
+.chip.c{cursor:pointer;background:#f2eeff}
+.chip.sel{background:#ffd23f}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say" id="s0"></div>
+  <span class="tag">الوحدة ٥ · الدرس ٢</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">تطبيقات على المتغيرات التابعة والمستقلة</h1>
+  <p>هنكتب معادلات من مدينة الملاهي ونفهم المتغير التابع والمستقل.</p>
+</section>
+<section>
+  <h2>شاهدي الفيديو</h2>
+  <p>فيديو الدرس ده لسه مش جاهز. اقري الملخص اللي تحت وحلّي الأسئلة، والفيديو هيتضاف هنا قريب.</p>
+</section>
+<section>
+  <h2>١ · الهدف من الدرس</h2>
+  <div class="say" id="s1"></div>
+<p>هنستكشف <b>المعادلات الجبرية</b> ونكتبها عشان تمثّل مواقف من الحياة.</p>
+</section>
+<section>
+  <h2>٢ · استكشفي: قطار الملاهي</h2>
+  <div class="say" id="s2"></div>
+<p>في مدينة الملاهي، قطار الملاهي بياخد <b>٦ تذاكر</b> في الركوبة الواحدة. المعادلة اللي بتمثل العلاقة:</p>
+  <p class="center big"><span class="ltr">6r = t</span></p>
+  <p><span class="ltr">r</span> : <b>عدد المرات</b> اللي عايزة تركب فيها القطار.</p>
+  <p><span class="ltr">t</span> : <b>مجموع عدد التذاكر</b> اللي محتاجاها.</p>
+  <p><span class="ltr">6</span> : <b>عدد التذاكر</b> اللي محتاجاها لركوب القطار مرة واحدة.</p>
+</section>
+<section>
+  <h2>٣ · جدول الألعاب</h2>
+  <div class="say" id="s3"></div>
+<p>عدد التذاكر لركوبة واحدة في كل لعبة (من الكتاب):</p>
+  <p>العجلة الدوارة: <b>٣</b> تذاكر · قطار الملاهي: <b>٦</b> تذاكر · السيارات الدوارة: <b>٨</b> تذاكر · الأرجوحة: <b>٤</b> تذاكر · السفينة: <b>٥</b> تذاكر.</p>
+  <p>يعني لو اللعبة بـ ٥ تذاكر (السفينة): <span class="ltr">5r = t</span></p>
+</section>
+<section>
+  <h2>٤ · اكتبي معادلة واستخدميها</h2>
+  <div class="say" id="s4"></div>
+<p>الكتاب بيقول: لو تلميذة اختارت لعبة محتاجة ٥ تذاكر، وعدد المرات <span class="ltr">r</span> وعدد التذاكر <span class="ltr">t</span> ، تبقى المعادلة <span class="ltr">5r = t</span>.</p>
+  <p>لو عايزة تركب ١٥ مرة: <span class="ltr">5 × 15 = 75</span> ، يعني <b>٧٥ تذكرة</b>.</p>
+  <p>والتلميذة لاحظت إن قيمة <span class="ltr">t</span> <b>تابعة</b> لقيمة <span class="ltr">r</span>. يعني <span class="ltr">t</span> هو المتغير <b>التابع</b> و <span class="ltr">r</span> هو المتغير <b>المستقل</b>.</p>
+</section>
+<section>
+  <h2>٥ · كشك الطعام (معادلة الفيشار)</h2>
+  <div class="say" id="s5"></div>
+<p>في كشك الطعام فيه عملات معدنية بتشتري بيها. لو عايزة تكتبي معادلة لمجموع العملات اللي هتدفعيها، اختاري <b>متغيرين</b> واشرحي كل جزء.</p>
+  <p>مثال على الفكرة: لو ثمن علبة فيشار ٣ عملات، وعدد العلب <span class="ltr">b</span> ، ومجموع العملات <span class="ltr">c</span> ، المعادلة: <span class="ltr">3b = c</span>.</p>
+  <p><span class="ltr">b</span> هنا هو المتغير المستقل (إنتي اللي بتختاري كام علبة)، و <span class="ltr">c</span> التابع (بيتحدد بعدد العلب).</p>
+  <p><small>الأسعار الحقيقية في كشك الكتاب لم تظهر لي واضحة في الصورة المطبوعة، فالمثال ده من تأليفنا.</small></p>
+</section>
+<section>
+  <h2>٦ · جرّبي بنفسك: حاسبة التذاكر</h2>
+  <div class="say" id="s6"></div>
+<p>اكتبي عدد المرات <span class="ltr">r</span> وأنا أحسب التذاكر لكل لعبة:</p>
+  <input type="text" id="ga" inputmode="decimal" placeholder="عدد المرات r" autocomplete="off">
+  <div id="gres"></div>
+</section>
+<section>
+  <h2>٧ · لعبة: وصّلي الحرف بمعناه</h2>
+  <div class="say" id="s7"></div>
+<p>في المعادلة <span class="ltr">6r = t</span> ، دوسي على المعاني بالترتيب: أولاً معنى <span class="ltr">r</span> ، وبعدين معنى <span class="ltr">t</span> ، وبعدين معنى <span class="ltr">6</span>.</p>
+  <p class="center" id="mrow"></p>
+  <div id="mres"></div>
+</section>
+<p class="center"><small>خدي وقتك، ومتحلّيش كل الأسئلة مرة واحدة. لو غلطتي في سؤال، ده مش مشكلة: الشرح اللي بعده هو اللي بيعلمك.</small></p>
+<section id="quiz">
+  <h2>وقت التمرين</h2>
+  <div id="qbox"></div>
+</section>
+<section id="quiz2" class="minis">
+  <h2>أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان: اختاري، أكملي، صح وخطأ، ومسألة. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+</main>
+<script src="../engine.js"></script>
+<script>
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنكتب معادلات من مدينة الملاهي.');
+say('s1','happy','هدفنا نكتب معادلة تمثل موقف من الحياة.');
+say('s2','think','٦ تذاكر في كل مرة، يعني ٦ × عدد المرات.');
+say('s3','happy','كل لعبة ليها عدد تذاكر.');
+say('s4','happy','المتغير التابع بيتحدد من المستقل.');
+say('s5','think','نختار متغيرين ونكتب المعادلة.');
+say('s6','happy','جربي أي عدد مرات.');
+say('s7','cheer','وصّلي كل حرف بمعناه!');
+const sg=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/٫/g,'.');
+const ga=document.getElementById('ga'),gres=document.getElementById('gres');
+function gupd(){
+ const r=parseFloat(sg(ga.value));let h='';
+ if(!isNaN(r)&&r>=0&&r<1000){
+  [['العجلة الدوارة',3],['قطار الملاهي',6],['السيارات الدوارة',8],['الأرجوحة',4],['السفينة',5]].forEach(function(g){h+=`<p>${g[0]}: <span class="ltr">${g[1]}r = ${g[1]} × ${sg(ga.value)}</span> = <b>${ar(Math.round(g[1]*r*100)/100)}</b> تذكرة</p>`;});
+ }
+ gres.innerHTML=h||'<p><small>اكتبي عدد المرات (رقم زي ١٥).</small></p>';
+}
+ga.addEventListener('input',gupd);
+const ORD=['r = عدد المرات اللي هنركب فيها','t = مجموع عدد التذاكر','6 = عدد التذاكر لركوبة واحدة'];
+let picked=[];
+const mrow=document.getElementById('mrow'),mres=document.getElementById('mres');
+const pool=ORD.map((w,i)=>({w,i})).sort(()=>Math.random()-.5);
+pool.forEach(p=>{
+ const b=document.createElement('button');b.className='chip c';b.style.minWidth='130px';b.style.height='64px';b.style.fontSize='18px';b.textContent=p.w;
+ b.onclick=()=>{
+  if(b.classList.contains('sel'))return;
+  b.classList.add('sel');picked.push(p.i);
+  if(picked.length===3){
+   const ok=picked.every((v,k)=>v===k);
+   if(ok)mres.innerHTML='<p class="fb ok"><b>برافو يا ساره!</b> r عدد المرات، t مجموع التذاكر، و٦ تذاكر في الركوبة.</p>';
+   else{mres.innerHTML='<p class="fb no">الترتيب ده مش صح. ابدئي بمعنى r، وبعدها t، وبعدها ٦. جربي تاني!</p>';setTimeout(()=>{picked=[];mrow.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));},1200);}
+  }};
+ mrow.appendChild(b);});
+const Q=[
+{
+"t": "mc",
+"q": "في المعادلة 6r = t، الرقم 6 معناه:",
+"a": "عدد التذاكر لركوبة واحدة",
+"w": [
+"عدد المرات",
+"مجموع التذاكر",
+"عدد الألعاب"
+],
+"e": "في الكتاب: ٦ هي عدد التذاكر اللازمة لركوب قطار الملاهي مرة واحدة.",
+"lv": "سهل"
+},
+{
+"t": "mc",
+"q": "في المعادلة 6r = t، الحرف r معناه:",
+"a": "عدد المرات",
+"w": [
+"مجموع التذاكر",
+"سعر التذكرة",
+"عدد الأيام"
+],
+"e": "r هو عدد المرات اللي هنركب فيها اللعبة.",
+"lv": "سهل"
+},
+{
+"t": "tf",
+"q": "في المعادلة 6r = t، الحرف t هو مجموع عدد التذاكر.",
+"a": true,
+"e": "t هو مجموع التذاكر اللي محتاجينها.",
+"lv": "سهل"
+},
+{
+"t": "tf",
+"q": "قيمة t لا تتغير لما نغير قيمة r.",
+"a": false,
+"e": "t تابعة لـ r: لما r تتغير، t بتتغير.",
+"lv": "سهل"
+},
+{
+"t": "num",
+"q": "لو r = 3 في المعادلة 6r = t، قيمة t هي ....... (اكتبي الرقم)",
+"a": "18",
+"e": "٦ × ٣ = ١٨.",
+"lv": "متوسط"
+},
+{
+"t": "num",
+"q": "لعبة بتحتاج ٥ تذاكر في المرة. لو هنركبها ١٥ مرة، عدد التذاكر ....... (اكتبي الرقم)",
+"a": "75",
+"e": "المعادلة 5r = t ، يعني ٥ × ١٥ = ٧٥.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "أي معادلة تمثل لعبة ثمن الركوبة فيها ٤ تذاكر (الأرجوحة)؟",
+"a": "4r = t",
+"w": [
+"r = 4t",
+"t + 4 = r",
+"4 + r = t"
+],
+"e": "٤ تذاكر × عدد المرات = المجموع: 4r = t.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "في المعادلة 5r = t ما هو المتغير المستقل؟",
+"a": "r",
+"w": [
+"t",
+"5",
+"5r"
+],
+"e": "المستقل هو اللي إحنا بنختاره (عدد المرات)، والتابع بيتحدد منه.",
+"lv": "متوسط"
+},
+{
+"t": "num",
+"q": "لو معانا ٢٤ تذكرة والعجلة الدوارة بـ ٣ تذاكر في المرة، نقدر نركبها ....... مرة (اكتبي الرقم)",
+"a": "8",
+"e": "3r = 24 ، يعني r = ٢٤ ÷ ٣ = ٨.",
+"lv": "صعب"
+},
+{
+"t": "mc",
+"q": "عايزة تركب السيارات الدوارة (٨ تذاكر) ١٢ مرة. محتاجة ......",
+"a": "96 تذكرة",
+"w": [
+"20 تذكرة",
+"84 تذكرة",
+"108 تذكرة"
+],
+"e": "8r = t ، يعني ٨ × ١٢ = ٩٦ تذكرة.",
+"lv": "صعب"
+}
+];
+const QM=[
+{
+"t": "mc",
+"q": "إذا كانت 4r = t فإن t تساوي عندما r = 5 ......",
+"a": "20",
+"w": [
+"9",
+"45",
+"1"
+],
+"e": "٤ × ٥ = ٢٠.",
+"h": "اختاري الإجابة الصحيحة:"
+},
+{
+"t": "tf",
+"q": "في المعادلة 3r = t ، المتغير التابع هو t.",
+"a": true,
+"e": "t تتحدد بقيمة r.",
+"h": "ضعي علامة (صح) أو (خطأ):"
+},
+{
+"t": "mc",
+"q": "كل ركوبة بـ ٥ تذاكر، وعدد المرات r والمجموع t. المعادلة هي ......",
+"a": "5r = t",
+"w": [
+"r + 5 = t",
+"5 + t = r",
+"t = r ÷ 5"
+],
+"e": "٥ تذاكر في كل مرة: 5r = t.",
+"h": "اختاري الإجابة الصحيحة:"
+},
+{
+"t": "num",
+"q": "إذا كانت 8r = t و r = 6 فإن t = ....... (اكتبي الرقم)",
+"a": "48",
+"e": "٨ × ٦ = ٤٨.",
+"h": "أكملي:"
+},
+{
+"t": "tf",
+"q": "إذا كانت 6r = t فعندما r = 2 تكون t = 12.",
+"a": true,
+"e": "٦ × ٢ = ١٢.",
+"h": "ضعي علامة (صح) أو (خطأ):"
+},
+{
+"t": "mc",
+"q": "مسألة: معانا ٣٠ تذكرة، وكل ركوبة في الأرجوحة بـ ٤ تذاكر. أقصى عدد مرات نركب هو ......",
+"a": "7 مرات",
+"w": [
+"8 مرات",
+"30 مرة",
+"120 مرة"
+],
+"e": "٤ × ٧ = ٢٨ وده أقل من ٣٠ ، لكن ٤ × ٨ = ٣٢ أكتر من ٣٠. يبقى ٧ مرات.",
+"h": "مسألة:"
+}
+];
+quiz('qbox',Q,{key:'m6_best29',label:'29',main:true});
+quiz('qbox2',QM,{key:'m6_bestm29',label:'29م'});
+</script>
+</body></html>
