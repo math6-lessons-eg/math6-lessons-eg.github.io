@@ -41,6 +41,7 @@ button{font:inherit;background:var(--p);color:#fff;border:0;border-radius:14px;p
 </main>
 <script>
 const ar=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
+const pctTxt=v=>'\u2066'+ar(v)+'٪'+'\u2069';
 const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const SB='https://vcsbvmatfwladerlmqoe.supabase.co/rest/v1/lesson_events';
 const KEY='sb_publishable_ZWbTlSNWe2DoVcG0Ib4BMg_92JCssch';
@@ -88,8 +89,8 @@ function drawServer(rows){
     const maxv=vs.reduce((m,r)=>Math.max(m,r.percent||0),-1);
     html+='<div class="lesson"><h2>'+lname(k)+'</h2>';
     html+='<div class="wr">آخر نشاط: '+(last?when(last):'—');
-    if(best>=0) html+=' · أفضل نتيجة: '+ar(best)+'٪';
-    if(maxv>=0) html+=' · أعلى نسبة فيديو: '+ar(maxv)+'٪';
+    if(best>=0) html+=' · أفضل نتيجة: '+pctTxt(best);
+    if(maxv>=0) html+=' · أعلى نسبة فيديو: '+pctTxt(maxv);
     html+='</div>';
     qs.slice(0,6).forEach(r=>{
       const pct=r.total?Math.round(r.score/r.total*100):0;
@@ -97,7 +98,7 @@ function drawServer(rows){
       html+='<div class="row"><div><div class="when">'+when(r.created_at)+'</div>'
         +(r.missed?'<div class="wr">أسئلة محتاجة مراجعة: '+ar(r.missed)+'</div>':'')
         +(r.seconds?'<div class="wr">الوقت: '+ar(r.seconds)+' ثانية</div>':'')
-        +'</div><div class="sc '+cls+'">'+ar(r.score)+' من '+ar(r.total||'')+'<br><small class="wr">'+ar(pct)+'٪</small></div></div>';
+        +'</div><div class="sc '+cls+'">'+ar(r.score)+' من '+ar(r.total||'')+'<br><small class="wr">'+pctTxt(pct)+'</small></div></div>';
     });
     html+='</div>';
   });
@@ -143,7 +144,7 @@ document.getElementById('clr').onclick=function(){
 load();
 </script>
 <script>
-(function(){var B='20261205-1840';
+(function(){var B='20261205-1850';
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('../sw.js',{updateViaCache:'none'}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});}
 function chk(){fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==B){var k='upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v));}}).catch(function(){});}
 chk();setTimeout(chk,4000);})();
