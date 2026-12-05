@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · إيجاد قيمة المقدار الجبري</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.eq{display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.box{border-radius:18px;padding:12px 14px;flex:1;min-width:130px;text-align:center}
+.ok{background:#dcf7ea;border:3px solid var(--g)}
+.no{background:#ffe3e3;border:3px solid var(--r)}
+.rules{display:grid;gap:12px}
+.rule{border-radius:20px;padding:12px 14px;color:#2b2350;border:3px solid #0000001a}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+button.alt{background:#ffd23f;color:#2b2350;box-shadow:0 5px 0 #c9a227}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.hero .em{width:100px;height:100px;border-radius:50%;background:#ffd23f;color:#6c4bd8;font-weight:800;line-height:96px;margin:0 auto 6px}
+.center{text-align:center}
+small{color:#6b6490}
+.lvl{border-radius:10px;padding:1px 10px;color:#fff;font-size:16px}.l1{background:#1fa971}.l2{background:#f59f00}.l3{background:#e5484d}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350;transform:rotate(0)}
+.hero .bub{color:#2b2350}
+.sv{display:block;margin:6px auto;max-width:100%}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700}
+.term{border-radius:16px;border:3px solid #2b2350;padding:6px 14px;margin:4px;font-size:24px;font-weight:800;background:#f2eeff;display:inline-block}
+.term .hot{border-bottom:4px solid var(--r)}
+.chip{display:inline-flex;min-width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;font-weight:800;font-size:24px;border:3px solid #2b2350;padding:0 10px;margin:3px}
+.chip.p{background:#bff0d8}
+.chip.c{cursor:pointer;background:#f2eeff}
+.chip.sel{background:#ffd23f}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say" id="s0"></div>
+  <span class="tag">الوحدة ٣ · الدرس ٥</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">إيجاد قيمة المقدار الجبري</h1>
+  <p>هنوجد قيمة مقدار جبري من موقف تسوق.</p>
+</section>
+<section>
+  <h2>شاهدي الفيديو</h2>
+  <p>فيديو الدرس ده لسه مش جاهز. اقري الملخص اللي تحت وحلّي الأسئلة، والفيديو هيتضاف هنا قريب.</p>
+</section>
+<section>
+  <h2>١ · هدف الدرس</h2>
+  <div class="say" id="s1"></div>
+<p>نوجد قيمة <b>المقادير الجبرية</b> المرتبطة بمواقف حياتية بوضع <b>قيمة مكان المتغير</b>.</p>
+<p><small>التفكير: نفكر بشكل مجرد وكمي، ونحدد الاستدلالات المنطقية المتكررة في خطوات الحل ونعبّر عنها.</small></p>
+</section>
+<section>
+  <h2>٢ · استكشفي: التسوق في المركز التجاري</h2>
+  <div class="say" id="s2"></div>
+<p>تريدي تشتري قمصان. كل قميص بـ <b>١٠٠ جنيه</b>، ومعاكي <b>قسيمة خصم</b> بقيمة <b>٤٠ جنيه</b> من قيمة جميع المشتريات.</p>
+<p>أسئلة للنقاش في الكتاب: هل كانت قسيمة الخصم لقطعة ملابس واحدة أم لأي عدد من القطع؟ (لأي عدد، هي ٤٠ جنيه على الإجمالي كله). كيف حددتي قيمة ما اشتريتيه بقسيمة الخصم؟ هل ينفع نفس الطريقة لشراء القمصان في السيناريو ده؟</p>
+</section>
+<section>
+  <h2>٣ · كتابة مقدار جبري</h2>
+  <div class="say" id="s3"></div>
+<p>١ · نسمي عدد القمصان <span class="ltr">x</span>. تمن القمصان = <span class="ltr">100 × x = 100x</span>. وبعد الخصم نطرح ٤٠. فالمقدار: <b><span class="ltr">100x − 40</span></b></p>
+<p>معنى كل رمز: <span class="ltr">x</span> = عدد القمصان (المتغير)، <span class="ltr">100</span> = تمن القميص (المعامل)، <span class="ltr">40</span> = قيمة القسيمة (الثابت).</p>
+<p>٢ · سعر <b>٤ قمصان</b>: نضع <span class="ltr">x = 4</span>: <span class="ltr">100 × 4 − 40 = 400 − 40 = 360</span> جنيه.</p>
+</section>
+<section>
+  <h2>٤ · إيجاد قيمة المقدار الجبري</h2>
+  <div class="say" id="s4"></div>
+<p>صديقك قال إنه «أوجد قيمة» المقدار اللي كتبه عشان يعرف سعر ٦ قمصان، وقال إنه ممكن يوجد قيمة المقدار عشان يعرف تكلفة شراء ٧ قمصان أو ٨ أو ٩.</p>
+<p><b>معنى «إيجاد القيمة»:</b> نحط عدد مكان المتغير وبعدين نحسب بترتيب العمليات.</p>
+<table><tr><th>عدد القمصان x</th><th>الحساب</th><th>السعر</th></tr>
+<tr><td>٤</td><td class="ltr">100×4 − 40</td><td>٣٦٠ جنيه</td></tr>
+<tr><td>٦</td><td class="ltr">100×6 − 40</td><td>٥٦٠ جنيه</td></tr>
+<tr><td>٧</td><td class="ltr">100×7 − 40</td><td>٦٦٠ جنيه</td></tr>
+<tr><td>٨</td><td class="ltr">100×8 − 40</td><td>٧٦٠ جنيه</td></tr>
+<tr><td>٩</td><td class="ltr">100×9 − 40</td><td>٨٦٠ جنيه</td></tr></table>
+<p>كل ما نغير قيمة المتغير <span class="ltr">x</span>، قيمة المقدار بتتغير.</p>
+</section>
+<section>
+  <h2>٥ · مثال الكتاب: مقدار فيه أقواس</h2>
+  <div class="say" id="s5"></div>
+<p>أوجدي قيمة المقدار الجبري <span class="ltr">6 + (8x − 3)</span> لما <span class="ltr">x = 0.5</span>:</p>
+<p>١ · نضع القيمة مكان المتغير: <span class="ltr">6 + (8 × 0.5 − 3)</span></p>
+<p>٢ · الضرب جوه القوس: <span class="ltr">8 × 0.5 = 4</span> فتبقى <span class="ltr">6 + (4 − 3)</span></p>
+<p>٣ · الطرح جوه القوس: <span class="ltr">4 − 3 = 1</span></p>
+<p>٤ · الجمع: <b><span class="ltr">6 + 1 = 7</span></b></p>
+<p>الخطوات اللي اتخذناها: (١) نعوّض بقيمة المتغير. (٢) نحسب اللي جوه القوس. (٣) نكمل الجمع والطرح والضرب بترتيب العمليات.</p>
+</section>
+<section>
+  <h2>٦ · جرّبي بنفسك: حاسبة القمصان</h2>
+  <div class="say" id="s6"></div>
+<p>اكتبي عدد القمصان <span class="ltr">x</span> وأنا أحسب <span class="ltr">100x − 40</span>:</p>
+<input type="text" id="ga" inputmode="decimal" placeholder="عدد القمصان x" autocomplete="off">
+<div id="gres"></div>
+</section>
+<p class="center"><small>خدي وقتك، ومتحلّيش كل الأسئلة مرة واحدة. لو غلطتي في سؤال، ده مش مشكلة: الشرح اللي بعده هو اللي بيعلمك.</small></p>
+<section id="quiz">
+  <h2>وقت التمرين</h2>
+  <div id="qbox"></div>
+</section>
+<section id="quiz2" class="minis">
+  <h2>أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان: اختاري، أكملي، صح وخطأ، ومسألة. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+</main>
+<script src="../engine.js"></script>
+<script>
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنوجد قيمة مقدار جبري من موقف تسوق.');
+say('s1','happy','هدفنا نضع قيمة مكان المتغير.');
+say('s2','think','القمصان بـ ١٠٠ جنيه وقسيمة ٤٠.');
+say('s3','happy','نكتب المقدار ونحسب.');
+say('s4','cheer','حطي القيمة وحاسبي.');
+say('s5','think','القوس الأول.');
+say('s6','cheer','جربي أي عدد!');
+const sg=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/٫/g,'.');
+const ga=document.getElementById('ga'),gres=document.getElementById('gres');
+function gupd(){
+ const x=parseFloat(sg(ga.value));
+ if(isNaN(x)||x<0||x>1000){gres.innerHTML='<p><small>اكتبي عدد القمصان.</small></p>';return;}
+ gres.innerHTML='<p class="center big"><span class="ltr">100×'+sg(ga.value)+' − 40 = '+(100*x-40)+'</span></p>';
+}
+ga.addEventListener('input',gupd);
+const Q=[
+{
+"t": "mc",
+"q": "قميص بـ 100 جنيه وقسيمة خصم 40 جنيه على الإجمالي. المقدار لـ x قميص:",
+"a": "100x − 40",
+"w": [
+"100 − 40x",
+"100x + 40",
+"40x − 100"
+],
+"e": "سعر القمصان ١٠٠x ثم نطرح الخصم ٤٠.",
+"lv": "سهل"
+},
+{
+"t": "mc",
+"q": "في المقدار 100x − 40 الرمز x يمثل:",
+"a": "عدد القمصان",
+"w": [
+"سعر القميص",
+"قيمة القسيمة",
+"الخصم"
+],
+"e": "x هو عدد القمصان (المتغير).",
+"lv": "سهل"
+},
+{
+"t": "tf",
+"q": "إيجاد قيمة المقدار يعني وضع عدد مكان المتغير ثم الحساب.",
+"a": true,
+"e": "ده معنى إيجاد القيمة.",
+"lv": "سهل"
+},
+{
+"t": "num",
+"q": "سعر 4 قمصان (جنيه) = 100 × 4 − 40 = ....... (اكتبي الرقم)",
+"a": "360",
+"e": "٤٠٠ − ٤٠ = ٣٦٠.",
+"lv": "متوسط"
+},
+{
+"t": "num",
+"q": "سعر 6 قمصان (جنيه) = ....... (اكتبي الرقم)",
+"a": "560",
+"e": "١٠٠×٦=٦٠٠ ثم ٦٠٠−٤٠=٥٦٠.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "سعر 8 قمصان بعد الخصم هو:",
+"a": "760 جنيه",
+"w": [
+"800 جنيه",
+"840 جنيه",
+"60 جنيه"
+],
+"e": "١٠٠×٨=٨٠٠ ثم ٨٠٠−٤٠=٧٦٠.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "قيمة 6 + (8x − 3) عندما x = 0.5 هي:",
+"a": "7",
+"w": [
+"4",
+"10",
+"6.5"
+],
+"e": "٨×٠٫٥=٤ ثم ٤−٣=١ ثم ٦+١=٧.",
+"lv": "متوسط"
+},
+{
+"t": "num",
+"q": "قيمة 5x + 2 عندما x = 4 هي ....... (اكتبي الرقم)",
+"a": "22",
+"e": "٥×٤=٢٠ ثم ٢٠+٢=٢٢.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "قيمة 3(x + 2) عندما x = 4 هي:",
+"a": "18",
+"w": [
+"14",
+"10",
+"24"
+],
+"e": "القوس الأول: ٤+٢=٦ ثم ٣×٦=١٨.",
+"lv": "صعب"
+},
+{
+"t": "num",
+"q": "قيمة 2x² − 3 عندما x = 3 هي ....... (اكتبي الرقم)",
+"a": "15",
+"e": "٣²=٩ ثم ٢×٩=١٨ ثم ١٨−٣=١٥.",
+"lv": "صعب"
+}
+];
+const QM=[
+{
+"t": "mc",
+"q": "قيمة 4x عندما x = 5 تساوي ......",
+"a": "20",
+"w": [
+"9",
+"45",
+"54"
+],
+"e": "٤ × ٥ = ٢٠.",
+"h": "اختاري الإجابة الصحيحة:"
+},
+{
+"t": "tf",
+"q": "قيمة المقدار 100x − 40 عندما x = 2 هي 160.",
+"a": true,
+"e": "٢٠٠ − ٤٠ = ١٦٠.",
+"h": "ضعي علامة (صح) أو (خطأ):"
+},
+{
+"t": "num",
+"q": "قيمة 3x + 5 عندما x = 6 هي ....... (اكتبي الرقم)",
+"a": "23",
+"e": "٣×٦=١٨ ثم ١٨+٥=٢٣.",
+"h": "أكملي:"
+},
+{
+"t": "mc",
+"q": "قيمة 10 − (2x) عندما x = 3 هي ......",
+"a": "4",
+"w": [
+"24",
+"1",
+"16"
+],
+"e": "٢×٣=٦ ثم ١٠−٦=٤.",
+"h": "اختاري الإجابة الصحيحة:"
+},
+{
+"t": "tf",
+"q": "نضع قيمة المتغير قبل أي حساب.",
+"a": true,
+"e": "نعوّض أولًا ثم نحسب.",
+"h": "ضعي علامة (صح) أو (خطأ):"
+},
+{
+"t": "mc",
+"q": "مسألة: كتاب بـ 30 جنيه وخصم 5 جنيه على الإجمالي. ثمن 4 كتب هو ......",
+"a": "115 جنيه",
+"w": [
+"120 جنيه",
+"125 جنيه",
+"25 جنيه"
+],
+"e": "٣٠×٤=١٢٠ ثم ١٢٠−٥=١١٥.",
+"h": "مسألة:"
+}
+];
+quiz('qbox',Q,{key:'m6_best35',label:'35',main:true});
+quiz('qbox2',QM,{key:'m6_bestm35',label:'35م'});
+</script>
+</body></html>
