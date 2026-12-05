@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · تمثيل البيانات بالمدرج التكراري</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:19px;flex:1}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.eq{display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.box{border-radius:18px;padding:12px 14px;flex:1;min-width:130px;text-align:center}
+.ok{background:#dcf7ea;border:3px solid var(--g)}
+.no{background:#ffe3e3;border:3px solid var(--r)}
+.rules{display:grid;gap:12px}
+.rule{border-radius:20px;padding:12px 14px;color:#2b2350;border:3px solid #0000001a}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+button.alt{background:#ffd23f;color:#2b2350;box-shadow:0 5px 0 #c9a227}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.hero .em{width:100px;height:100px;border-radius:50%;background:#ffd23f;color:#6c4bd8;font-weight:800;line-height:96px;margin:0 auto 6px}
+.center{text-align:center}
+small{color:#6b6490}
+.lvl{border-radius:10px;padding:1px 10px;color:#fff;font-size:16px}.l1{background:#1fa971}.l2{background:#f59f00}.l3{background:#e5484d}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350;transform:rotate(0)}
+.hero .bub{color:#2b2350}
+.sv{display:block;margin:6px auto;max-width:100%}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700}
+.term{border-radius:16px;border:3px solid #2b2350;padding:6px 14px;margin:4px;font-size:24px;font-weight:800;background:#f2eeff;display:inline-block}
+.term .hot{border-bottom:4px solid var(--r)}
+.chip{display:inline-flex;min-width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;font-weight:800;font-size:24px;border:3px solid #2b2350;padding:0 10px;margin:3px}
+.chip.p{background:#bff0d8}
+.chip.c{cursor:pointer;background:#f2eeff}
+.chip.sel{background:#ffd23f}
+</style>
+</head>
+<body>
+<div class="top"><a href="../index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الدروس</a><b>رياضيات ساره</b><div class="bar"><i id="pb"></i></div><span class="st" id="pc"></span></div>
+<main>
+<section class="hero">
+  <div class="say" id="s0"></div>
+  <span class="tag">الوحدة ٦ · الدرس ٣</span>
+  <h1>أهلاً يا ساره</h1>
+  <h1 style="font-size:32px">تمثيل البيانات بالمدرج التكراري</h1>
+  <p>هنرسم مدرج تكراري خطوة خطوة.</p>
+</section>
+<section>
+  <h2>شاهدي الفيديو</h2>
+  <p>فيديو الدرس ده لسه مش جاهز. اقري الملخص اللي تحت وحلّي الأسئلة، والفيديو هيتضاف هنا قريب.</p>
+</section>
+<section>
+  <h2>١ · هدف الدرس</h2>
+  <div class="say" id="s1"></div>
+<p>١ · نرسم <b>مدرجًا تكراريًا</b> لمجموعة بيانات محددة.</p>
+<p>٢ · نجمع بيانات بمكعبات الأعداد ونرسم مدرجًا تكراريًا لها.</p>
+<p><small>الممارسة: النماذج، وتحري الدقة.</small></p>
+</section>
+<section>
+  <h2>٢ · استكشفي: قياس شجرة</h2>
+  <div class="say" id="s2"></div>
+<p>فصل من فصول الصف السادس قرر يعتني بالأشجار في منطقتهم، وأرادوا يحددوا الأشجار اللي يقدروا يقيسوها باستخدام <b>طول الذراعين</b>.</p>
+<p>التلاميذ بدأوا بسؤال إحصائي: <b>«ما المسافة بين ذراعيك؟»</b>. ناقشي مع زميلك إزاي قاس التلاميذ المسافة بين ذراعيهم.</p>
+</section>
+<section>
+  <h2>٣ · بيانات الجدول التكراري</h2>
+  <div class="say" id="s3"></div>
+<p>الجدول التكراري بيقول كل قيمة اتكررت كام مرة. من الجدول في الكتاب: ١٢٧ سم (٢)، ١٣٢ (٣)، ١٣٥ (١)، ١٣٨ (١)، ١٤١ (١)، ١٤٢ (٢)، ١٤٣ (١)، ١٤٤ (٢)، ١٤٧ (٢)، ١٤٩ (٢)، ١٥٢ (٣)، ١٥٣ (٢)، ١٥٧ (٢)، ١٥٨ (٣)، ١٦٠ (١)، ١٦٦ (١).</p>
+<p>مجموع التكرارات = <span class="ltr">13 + 16 = 29</span> تلميذًا.</p>
+</section>
+<section>
+  <h2>٤ · نرسم المدرج التكراري: ١ · نختار مقياس</h2>
+  <div class="say" id="s4"></div>
+<p>المسافة بين الذراعين من ١٢٧ لـ ١٦٦. لو رسمنا عمود لكل قيمة هيبقى كتير. فنختار <b>فترات طول كل منها ١٠ سم</b> تغطي كل القيم، من ١٢٠ لـ ١٦٩:</p>
+<table><tr><th>الفترة (سم)</th><th>القيم اللي فيها</th><th>التكرار</th></tr>
+<tr><td>١٢٠-١٢٩</td><td>١٢٧ (٢)</td><td>٢</td></tr>
+<tr><td>١٣٠-١٣٩</td><td>١٣٢ (٣) + ١٣٥ + ١٣٨</td><td>٥</td></tr>
+<tr><td>١٤٠-١٤٩</td><td>١٤١ + ١٤٢ (٢) + ١٤٣ + ١٤٤ (٢) + ١٤٧ (٢) + ١٤٩ (٢)</td><td>١٠</td></tr>
+<tr><td>١٥٠-١٥٩</td><td>١٥٢ (٣) + ١٥٣ (٢) + ١٥٧ (٢) + ١٥٨ (٣)</td><td>١٠</td></tr>
+<tr><td>١٦٠-١٦٩</td><td>١٦٠ + ١٦٦</td><td>٢</td></tr></table>
+<p>مجموع التكرارات = <span class="ltr">2 + 5 + 10 + 10 + 2 = 29</span> ✔ (نفس العدد الأصلي، فمفيش قيمة ضاعت).</p>
+<p>٢ · نرسم محورين: الأفقي للفترات (المسافة بالسنتيمتر)، والرأسي للتكرار (عدد التلاميذ). ٣ · نرسم عمود لكل فترة، ارتفاعه = تكرارها، والأعمدة <b>متلاصقة</b>. ٤ · نكتب <b>العنوان</b> وتسمية المحورين.</p>
+<p>الكتاب بيطلب كمان: اشرحي سبب اختيارك للمقياس وقارني بمدرج زميلك. (مدرجات مختلفة ممكن تكون صح لو كل الفترات متساوية).</p>
+</section>
+<section>
+  <h2>٥ · قياس أشجار مختلفة</h2>
+  <div class="say" id="s5"></div>
+<p>الكتاب بيدّي أطوال محيط جذوع أشجار: ١٢٧ سم، ١٨٢٫٩ سم، ٩١٫٤ سم، ١٣٧٫٢ سم، ١٤٨٫٦ سم.</p>
+<p>الأشجار اللي تلاميذ الفصل يقدروا يقيسوها بذراعيهم هي اللي قيمتها بين ١٢٧ و ١٦٦ (حدود البيانات): ١٢٧ و ١٣٧٫٢ و ١٤٨٫٦ سم. الأكبر (١٨٢٫٩) والأصغر (٩١٫٤) برا المدى.</p>
+</section>
+<section>
+  <h2>٦ · النقاط على وجه زهر النرد</h2>
+  <div class="say" id="s6"></div>
+<p>نشاط عملي: تجمعي بيانات عن مجموع النقاط على الوجه العلوي لزهر النرد (بتحدفي زهرتين، مثلًا) وترسمي مدرجًا تكراريًا لها.</p>
+<p>أ · ليه الفصل يجمع بيانات عن مجموع النقط؟ للإجابة عن سؤال إحصائي زي: «ما أكثر مجموع بيظهر؟». ب · المدرجات التكرارية بتوضح الفترات اللي فيها أكبر تكرار والتوزيع كله.</p>
+<p><b>بيانات أخرى:</b> لو جمعتي بيانات فصلك كله، المدرج هيتغير لأن التكرارات والفترات هتتغير.</p>
+</section>
+<section>
+  <h2>٧ · جرّبي: التكرار في فترة</h2>
+  <div class="say" id="s7"></div>
+<p>اكتبي قيم من الجدول مفصولة بمسافة (مثلًا ١٤١ ١٤٢ ١٥٣) وأنا أحسب أنهي فترة:</p>
+<input type="text" id="ga" inputmode="numeric" placeholder="١٤١ ١٤٢ ١٥٣" autocomplete="off">
+<div id="gres"></div>
+</section>
+<p class="center"><small>خدي وقتك، ومتحلّيش كل الأسئلة مرة واحدة. لو غلطتي في سؤال، ده مش مشكلة: الشرح اللي بعده هو اللي بيعلمك.</small></p>
+<section id="quiz">
+  <h2>وقت التمرين</h2>
+  <div id="qbox"></div>
+</section>
+<section id="quiz2" class="minis">
+  <h2>أسئلة على نمط الوزارة</h2>
+  <p><small>نفس شكل أسئلة الامتحان: اختاري، أكملي، صح وخطأ، ومسألة. الأسئلة دي من تأليفنا مش من الامتحان نفسه.</small></p>
+  <div id="qbox2"></div>
+</section>
+</main>
+<script src="../engine.js"></script>
+<script>
+say('s0','cheer','أهلاً يا ساره! أنا <b>ميمي</b>. النهارده هنرسم مدرج تكراري.');
+say('s1','happy','نرسم المدرج للبيانات.');
+say('s2','think','قياس شجرة بالذراعين.');
+say('s3','happy','الجدول فيه ٢٩.');
+say('s4','cheer','نكوّن الفترات.');
+say('s5','think','الأشجار المناسبة.');
+say('s6','think','النرد.');
+say('s7','cheer','جربي!');
+const sg=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d));
+const ga=document.getElementById('ga'),gres=document.getElementById('gres');
+ga.addEventListener('input',()=>{const v=sg(ga.value).split(/\s+/).filter(Boolean).map(Number).filter(x=>!isNaN(x));
+ if(!v.length){gres.innerHTML='';return;}
+ const c={};v.forEach(x=>{const lo=Math.floor(x/10)*10;c[lo]=(c[lo]||0)+1;});
+ gres.innerHTML='<p class="center"><span class="ltr">'+Object.keys(c).sort().map(k=>k+'-'+(+k+9)+': '+c[k]).join(' | ')+'</span></p>';});
+const Q=[
+{
+"t": "mc",
+"q": "عدد التلاميذ في بيانات الكتاب (مجموع التكرارات):",
+"a": "29",
+"w": [
+"16",
+"13",
+"39"
+],
+"e": "١٣ + ١٦ = ٢٩.",
+"lv": "سهل"
+},
+{
+"t": "mc",
+"q": "الفترة اللي فيها ١٢٧ سم هي:",
+"a": "١٢٠-١٢٩",
+"w": [
+"١٣٠-١٣٩",
+"١٤٠-١٤٩",
+"١١٠-١١٩"
+],
+"e": "١٢٧ بين ١٢٠ و ١٢٩.",
+"lv": "سهل"
+},
+{
+"t": "tf",
+"q": "أعمدة المدرج التكراري متلاصقة.",
+"a": true,
+"e": "لا فجوات.",
+"lv": "سهل"
+},
+{
+"t": "num",
+"q": "عدد التلاميذ في الفترة ١٣٠-١٣٩ هو ....... (اكتبي الرقم)",
+"a": "5",
+"e": "٣+١+١ = ٥.",
+"lv": "متوسط"
+},
+{
+"t": "num",
+"q": "عدد التلاميذ في الفترة ١٤٠-١٤٩ هو ....... (اكتبي الرقم)",
+"a": "10",
+"e": "١+٢+١+٢+٢+٢ = ١٠.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "أكبر ارتفاع للأعمدة (أكبر تكرار) هو:",
+"a": "10",
+"w": [
+"5",
+"29",
+"2"
+],
+"e": "فترتين فيهم ١٠.",
+"lv": "متوسط"
+},
+{
+"t": "mc",
+"q": "أي شجرة يقدر التلاميذ يقيسوها بذراعيهم (من ١٢٧ لـ ١٦٦ سم)؟",
+"a": "١٤٨٫٦ سم",
+"w": [
+"١٨٢٫٩ سم",
+"٩١٫٤ سم",
+"٢٠٠ سم"
+],
+"e": "لازم تكون ضمن المدى.",
+"lv": "متوسط"
+},
+{
+"t": "tf",
+"q": "مجموع تكرارات الفترات لازم يساوي عدد القيم الأصلية.",
+"a": true,
+"e": "فمفيش قيمة ضاعت.",
+"lv": "صعب"
+},
+{
+"t": "mc",
+"q": "ترتيب خطوات الرسم الصحيح:",
+"a": "نختار فترات ثم نعد التكرار ثم نرسم أعمدة متلاصقة ثم العنوان",
+"w": [
+"نرسم ثم نختار الفترات",
+"العنوان فقط",
+"نعد النقط فقط"
+],
+"e": "تنظيم ثم رسم.",
+"lv": "صعب"
+},
+{
+"t": "num",
+"q": "فترات طول ١٠ من ١٢٠ لحد ١٦٩ عددها ....... (اكتبي الرقم)",
+"a": "5",
+"e": "١٢٠ ١٣٠ ١٤٠ ١٥٠ ١٦٠ = ٥ فترات.",
+"lv": "صعب"
+}
+];
+const QM=[
+{
+"t": "mc",
+"q": "في فترات طولها ١٠ العدد ٣٤ يقع في الفترة ......",
+"a": "٣٠-٣٩",
+"w": [
+"٢٠-٢٩",
+"٤٠-٤٩",
+"٣٤-٤٣"
+],
+"e": "٣٤ بين ٣٠ و ٣٩.",
+"h": "اختاري الإجابة الصحيحة:"
+},
+{
+"t": "num",
+"q": "مجموع التكرارات ٢ + ٤ + ٣ = ....... (اكتبي الرقم)",
+"a": "9",
+"e": "٢+٤+٣=٩.",
+"h": "أكملي:"
+},
+{
+"t": "tf",
+"q": "المدرج التكراري يرسم لكل قيمة عمود منفصل.",
+"a": false,
+"e": "عمود لكل فترة.",
+"h": "ضعي علامة (صح) أو (خطأ):"
+},
+{
+"t": "mc",
+"q": "الأفقي في المدرج يوضح ......",
+"a": "الفترات",
+"w": [
+"التكرار",
+"العنوان",
+"المتوسط"
+],
+"e": "الرأسي هو التكرار.",
+"h": "اختاري الإجابة الصحيحة:"
+},
+{
+"t": "tf",
+"q": "نكتب عنوانًا وتسمية للمحورين.",
+"a": true,
+"e": "صح.",
+"h": "ضعي علامة (صح) أو (خطأ):"
+},
+{
+"t": "num",
+"q": "مسألة: ٥ لاعبين في فترة و٧ في أخرى. المجموع ....... (اكتبي الرقم)",
+"a": "12",
+"e": "٥+٧=١٢.",
+"h": "مسألة:"
+}
+];
+quiz('qbox',Q,{key:'m6_best37',label:'37',main:true});
+quiz('qbox2',QM,{key:'m6_bestm37',label:'37م'});
+</script>
+</body></html>
