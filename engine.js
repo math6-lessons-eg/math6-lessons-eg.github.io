@@ -31,6 +31,28 @@ function evFlush(){
     return;
    }
    if(r.status===409){evSet(evQueue().slice(batch.length));return;}
+   if(r.status===400||r.status===422){
+    /* one rejected row must not block the queue: retry row by row, drop what the server refuses */
+    var left=batch.slice(),dropped=0;
+    (function step(){
+     if(!left.length){
+      try{localStorage.removeItem('m6_e_try');localStorage.removeItem('m6_e_next');}catch(e){}
+      m6warn(dropped?('النتيجة محفوظة على التليفون · '+dropped+' سجل اترفض من السيرفر'):'',!!dropped);
+      if(evQueue().length)setTimeout(evFlush,300);
+      return;
+     }
+     var it=left.shift();
+     fetch(EV_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,Prefer:'return=minimal'},body:JSON.stringify([it])})
+      .then(function(rr){
+       if(!(rr.ok||rr.status===409)){dropped++;try{console.warn('[m6] row dropped',rr.status,JSON.stringify(it).slice(0,200));}catch(e){}}
+       var cur=evQueue(),k=-1;for(var z=0;z<cur.length;z++){if(JSON.stringify(cur[z])===JSON.stringify(it)){k=z;break;}}
+       if(k>=0){cur.splice(k,1);evSet(cur);}
+       step();
+      })
+      .catch(function(){});
+    })();
+    return;
+   }
    var tries=0;try{tries=+(localStorage.getItem('m6_e_try')||0)}catch(e){}
    tries++;
    try{localStorage.setItem('m6_e_try',String(tries));localStorage.setItem('m6_e_next',String(Date.now()+Math.min(600000,60000*tries)));}catch(e){}
@@ -183,7 +205,7 @@ if(document.readyState!='loading')start();else document.addEventListener('DOMCon
 
 /* build + update plumbing (added 2026-12-05) */
 (function(){
- var B='20261205-1640';try{window.SITEV=B;}catch(e){}
+ var B='20261205-1650';try{window.SITEV=B;}catch(e){}
  var src=(document.currentScript&&document.currentScript.src)||location.href;
  try{
   if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
