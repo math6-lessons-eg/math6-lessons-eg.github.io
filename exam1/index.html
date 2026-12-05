@@ -108,7 +108,7 @@ var Q=[
 {u:'الوحدة ٦',m:3,t:'num',q:'الوسط الحسابي للبيانات ١٢، ١٥، ١٨، ٢٠، ٢٥ =',a:['١٨'],ph:'اكتبي الوسط',e:'٩٠ ÷ ٥ = ١٨.',s:'الوسط الحسابي = المجموع ÷ العدد. المجموع: ١٢+١٥=٢٧، و+١٨=٤٥، و+٢٠=٦٥، و+٢٥=٩٠. عندنا ٥ قيم، يبقى ٩٠ ÷ ٥ = ١٨.'},
 {u:'الوحدة ٧',m:3,t:'num',q:'مدى البيانات ٤، ٩، ٩، ١٥، ٣٠ =',a:['٢٦'],ph:'اكتبي المدى',e:'٣٠ − ٤ = ٢٦.',s:'المدى = العظمى − الصغرى. أكبر قيمة ٣٠ وأصغر قيمة ٤، يبقى ٣٠ − ٤ = ٢٦. العدد ٩ المكرر مش بيفرق في المدى.'}
 ];
-var LESSON=201, SB='sb_publishable_ZWbTlSNWe2DoVcG0Ib4BMg_92JCssch', EVURL='https://vcsbvmatfwladerlmqoe.supabase.co/rest/v1/lesson_events';
+var LESSON=190, SB='sb_publishable_ZWbTlSNWe2DoVcG0Ib4BMg_92JCssch', EVURL='https://vcsbvmatfwladerlmqoe.supabase.co/rest/v1/lesson_events';
 var N=Q.length, i=0, A=new Array(N), t0=0, secs=0, done=false, left=45*60, iv=null;
 function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
 function norm(s){return String(s==null?'':s).replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d));}).replace(/[\s،,]/g,'').replace(/[×xX*]/g,'×').replace(/[−–—]/g,'-');}
@@ -123,6 +123,19 @@ function flush(){if(busy)return;var q=queue();if(!q.length){warn('');return;}
  fetch(EVURL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:SB,Authorization:'Bearer '+SB,Prefer:'return=minimal'},body:JSON.stringify(batch)}).then(function(r){
   busy=0;
   if(r.ok||r.status===409){var rest=q.slice(batch.length);try{if(rest.length){localStorage.setItem('m6_e',JSON.stringify(rest));}else{localStorage.removeItem('m6_e');}localStorage.removeItem('m6_e_next');localStorage.removeItem('m6_e_try');}catch(e){}warn('');if(rest.length)setTimeout(flush,300);}
+  else if(r.status===400||r.status===422){
+   var left=batch.slice(),dropped=0;
+   (function step(){
+    if(!left.length){try{localStorage.removeItem('m6_e_try');localStorage.removeItem('m6_e_next');}catch(e){}warn(dropped?('النتيجة محفوظة على التليفون · '+dropped+' سجل اترفض من السيرفر'):'');if(queue().length)setTimeout(flush,300);return;}
+    var it=left.shift();
+    fetch(EVURL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:SB,Authorization:'Bearer '+SB,Prefer:'return=minimal'},body:JSON.stringify([it])}).then(function(rr){
+     if(!(rr.ok||rr.status===409)){dropped++;try{console.warn('row dropped',rr.status,JSON.stringify(it).slice(0,200));}catch(e){}}
+     var cur=queue(),k=-1;for(var z=0;z<cur.length;z++){if(JSON.stringify(cur[z])===JSON.stringify(it)){k=z;break;}}
+     if(k>=0){cur.splice(k,1);try{cur.length?localStorage.setItem('m6_e',JSON.stringify(cur)):localStorage.removeItem('m6_e');}catch(e){}}
+     step();
+    }).catch(function(){});
+   })();
+  }
   else{var t=+(localStorage.getItem('m6_e_try')||0)+1;try{localStorage.setItem('m6_e_try',t);localStorage.setItem('m6_e_next',Date.now()+Math.min(600000,60000*t));}catch(e){}warn('النتيجة محفوظة على التليفون وهتتبعت لوحدها · تعذّر الإرسال ('+r.status+')');console.warn('send failed',r.status);}
  }).catch(function(){busy=0;var t=+(localStorage.getItem('m6_e_try')||0)+1;try{localStorage.setItem('m6_e_try',t);localStorage.setItem('m6_e_next',Date.now()+Math.min(600000,60000*t));}catch(e){}warn('النتيجة محفوظة على التليفون وهتتبعت لوحدها · مفيش نت');});
 }
@@ -170,16 +183,16 @@ function submit(auto){
   '<section><h2>مراجعة كل سؤال</h2><ul class="rev">'+rev+'</ul><p class="center"><button id="again">حل النموذج تاني</button></p><p class="center"><small>النتيجة اتحفظت في «نتائج سارة».</small></p></section>';
  el('res').style.display='block';
  el('pb').style.width='100%';
- try{var h=JSON.parse(localStorage.getItem('m6_hist')||'[]');h.push({t:new Date().toISOString(),lesson:LESSON,key:'m6_best201',label:'نموذج ١',score:score,total:tot,missed:missed.join(','),secs:secs});localStorage.setItem('m6_hist',JSON.stringify(h.slice(-300)));}catch(e){}
+ try{var h=JSON.parse(localStorage.getItem('m6_hist')||'[]');h.push({t:new Date().toISOString(),lesson:LESSON,key:'m6_best190',label:'نموذج ١',score:score,total:tot,missed:missed.join(','),secs:secs});localStorage.setItem('m6_hist',JSON.stringify(h.slice(-300)));}catch(e){}
  post({event:'quiz',score:score,total:tot,missed:missed.join(','),seconds:secs});
  el('again').onclick=function(){location.reload();};
  window.scrollTo(0,0);
 }
 el('go').onclick=function(){
- el('start').style.display='none';el('quiz').style.display='block';
+ el('start').style.display='none';el('quiz').style.display='block';var hh=document.querySelector('.hero');if(hh)hh.style.display='none';
  t0=Date.now();iv=setInterval(tick,1000);show();post({event:'opened'});
 };
-(function(){var B='20261205-1640';
+(function(){var B='20261205-1650';
  try{navigator.serviceWorker.register('../sw.js');}catch(e){}
  fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j||!j.v||j.v===B)return;var k='upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
