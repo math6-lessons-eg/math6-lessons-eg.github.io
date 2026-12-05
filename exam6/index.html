@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c4bd8">
+<link rel="icon" href="../4-icon-192.png">
+<title>رياضيات ساره · نموذج وزارة ٣</title>
+<style>
+:root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:20px;line-height:1.7}
+.top{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px}
+.top b{font-size:20px;flex:1;font-weight:800}
+.top b .num{font-size:27px;font-weight:900;line-height:1;display:inline-block;margin-inline-start:2px}
+.bar{height:10px;background:#ffffff40;border-radius:9px;flex:1.2;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+section{background:#fff;border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 4px 0 #0000000d}
+h1{font-size:30px;margin:6px 0;line-height:1.3}
+h2{font-size:25px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,#6c4bd8,#9b6bff);color:#fff;text-align:center}
+.tag{display:inline-block;background:#ffd23f;color:#2b2350;border-radius:20px;padding:2px 14px;font-weight:700;font-size:16px}
+.big{font-size:26px;font-weight:700}
+.eq{display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.box{border-radius:18px;padding:12px 14px;flex:1;min-width:130px;text-align:center}
+.ok{background:#dcf7ea;border:3px solid var(--g)}
+.no{background:#ffe3e3;border:3px solid var(--r)}
+.rules{display:grid;gap:12px}
+.rule{border-radius:20px;padding:12px 14px;color:#2b2350;border:3px solid #0000001a}
+input[type=text]{width:100%;font-size:32px;text-align:center;padding:10px;border-radius:16px;border:3px solid var(--p);font-family:inherit}
+button{font-family:inherit;font-size:21px;font-weight:700;border:0;border-radius:18px;padding:12px 18px;background:var(--p);color:#fff;box-shadow:0 5px 0 #4a2fa8;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a2fa8}
+button.alt{background:#ffd23f;color:#2b2350;box-shadow:0 5px 0 #c9a227}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{background:#f2eeff;color:var(--ink);box-shadow:0 4px 0 #cfc3f7;text-align:start;font-size:22px}
+.opts button.right{background:#bff0d8;box-shadow:0 4px 0 var(--g)}
+.opts button.wrong{background:#ffc9c9;box-shadow:0 4px 0 var(--r)}
+.fb{border-radius:16px;padding:10px 14px;margin-top:8px;font-size:19px}
+.hero .em{width:100px;height:100px;border-radius:50%;background:#ffd23f;color:#6c4bd8;font-weight:800;line-height:96px;margin:0 auto 6px}
+.center{text-align:center}
+small{color:#6b6490}
+.lvl{border-radius:10px;padding:1px 10px;color:#fff;font-size:16px}.l1{background:#1fa971}.l2{background:#f59f00}.l3{background:#e5484d}
+.say{display:flex;align-items:flex-end;gap:8px;margin:6px 0 12px}
+.say svg{flex:0 0 96px;width:96px;height:96px}
+.bub{position:relative;background:#fff;border:3px solid #2b2350;border-radius:20px;padding:10px 14px;flex:1;font-size:19px;line-height:1.6}
+.bub:before{content:"";position:absolute;bottom:18px;right:-14px;border:9px solid transparent;border-left-color:#2b2350;transform:rotate(0)}
+.hero .bub{color:#2b2350}
+.sv{display:block;margin:6px auto;max-width:100%}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700}
+.term{border-radius:16px;border:3px solid #2b2350;padding:6px 14px;margin:4px;font-size:24px;font-weight:800;background:#f2eeff;display:inline-block}
+.term .hot{border-bottom:4px solid var(--r)}
+.chip{display:inline-flex;min-width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;font-weight:800;font-size:24px;border:3px solid #2b2350;padding:0 10px;margin:3px}
+.chip.p{background:#bff0d8}
+.chip.c{cursor:pointer;background:#f2eeff}
+.chip.sel{background:#ffd23f}
+
+.tm{background:#ffd23f;color:#2b2350;border-radius:14px;padding:2px 12px;font-weight:800;font-size:17px}
+.tm.low{background:#e5484d;color:#fff}
+.mk{background:#e9e4ff;color:#3b2f8f;border-radius:10px;padding:1px 10px;font-size:15px;font-weight:700}
+.qbox{background:#fff;border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 4px 0 #0000000d}
+.rev{list-style:none;padding:0;margin:8px 0}
+.rev li{background:#fff;border-radius:18px;padding:12px 14px;margin:10px 0;border:2px solid #ffd7d7}
+.rev li.ok{border-color:#bff0d8}
+.rev .a{color:#1fa971;font-weight:700}
+.rev .b{color:#e5484d;font-weight:700}
+.rev details{margin-top:8px}
+.rev summary{cursor:pointer;font-weight:700;color:#3b2f8f;background:#f1eeff;border-radius:10px;padding:6px 10px}
+.rev .xt{margin-top:6px;background:#fbfaff;border-radius:10px;padding:8px 10px;font-size:17px;line-height:1.7}
+.numrow input{width:100%;font-size:30px;text-align:center;padding:10px;border-radius:16px;border:3px solid #6c4bd8;font-family:inherit}
+#warn{position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff3cd;color:#7a5b00;border:2px solid #ffd23f;border-radius:14px;padding:8px 12px;font:15px Tahoma,Arial;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.15);display:none}
+</style>
+</head>
+<body>
+<div class="top"><a href="../exams/index.html" style="color:#fff;text-decoration:none;font-weight:800;background:#ffffff30;border-radius:14px;padding:2px 12px">الامتحانات</a><b>نموذج <span class="num">٣</span></b><div class="bar"><i id="pb"></i></div><span class="tm" id="tm">٢٨:٠٠</span></div>
+<main>
+ <section class="hero">
+   <span class="tag">الترم الأول · الوحدات ١ إلى ٧</span>
+   <h1 style="font-size:30px">نموذج وزارة ٣</h1>
+   <p>٧ أسئلة · ٧ درجات · الزمن ٢٨ دقيقة</p>
+   <p><small>على شكل نماذج الوزارة الاسترشادية: كل الأسئلة اختيار من متعدد بأربع اختيارات، ودرجة لكل سؤال</small></p>
+ </section>
+ <section id="start">
+   <h2>قبل ما تبدئي</h2>
+   <p>جاوبي على كل الأسئلة. مفيش تصحيح قبل ما تسلّمي، وفي الآخر هتشوفي درجة كل سؤال والشرح.</p>
+   <p>المؤقت بيبدأ لما تدوسي ابدأي، ولو الوقت خلص الامتحان بيتسلّم لوحده.</p>
+   <p class="center"><button id="go">ابدأي الامتحان</button></p>
+ </section>
+ <div id="quiz" style="display:none"><div id="q"></div></div>
+ <div id="res" style="display:none"></div>
+</main>
+<div id="warn"></div>
+<script>
+var Q=[
+{u:'الوحدة ١',m:1,t:'mc',q:"أي عدد من الأعداد الآتية يقبل القسمة على ٤؟",a:"٣١٦",w:["٣١٤", "٣١٨", "٣١٥"],e:"آخر رقمين ١٦ يقبل ٤.",s:"العدد يقبل القسمة على ٤ لو آخر رقمين فيه يقبلوا ٤. ١٦ ÷ ٤ = ٤ صح. أما ١٤ و١٨ و١٥ مفيش واحد فيهم يقبل القسمة على ٤."},
+{u:'الوحدة ١',m:1,t:'mc',q:"العامل المشترك الأكبر (ع.م.أ) للعددين ٣٠ و٤٥ هو:",a:"١٥",w:["٥", "٣٠", "٩"],e:"١٥ أكبر عدد يقسم ٣٠ و٤٥.",s:"٣٠ = ٢×٣×٥ و٤٥ = ٣×٣×٥. المشترك بينهم ٣×٥ = ١٥. العدد ٥ عامل مشترك لكنه مش الأكبر، و٣٠ مش بيقسم ٤٥."},
+{u:'الوحدة ٢',m:1,t:'mc',q:"أي علاقة من العلاقات الآتية صحيحة؟",a:"|⁦−٦⁩| > |٢|",w:["⁦−٦⁩ > ٢", "|⁦−٢⁩| = ⁦−٢⁩", "⁦−٦⁩ > ⁦−٢⁩"],e:"|−٦| = ٦ وهو أكبر من |٢| = ٢.",s:"القيمة المطلقة مسافة عن الصفر. |⁦−٦⁩| = ٦ و|٢| = ٢ و٦ > ٢ صح. أما ⁦−٦⁩ أصغر من ٢ وأصغر من ⁦−٢⁩، و|⁦−٢⁩| = ٢ مش ⁦−٢⁩."},
+{u:'الوحدة ٣',m:1,t:'mc',q:"قيمة المقدار ٥ + ٣(y² − ٢) عندما y = ٣ تساوي:",a:"٢٦",w:["٢١", "٥٦", "٣٠"],e:"٣² = ٩ ، ٩−٢ = ٧ ، ٣×٧ = ٢١ ، ٥+٢١ = ٢٦.",s:"نعوض بـ ٣: ٥ + ٣(٣² − ٢). القوس الأول: ٣² = ٩ ثم ٩ − ٢ = ٧. بعدين الضرب: ٣ × ٧ = ٢١. وفي الآخر الجمع: ٥ + ٢١ = ٢٦."},
+{u:'الوحدة ٤',m:1,t:'mc',q:"حل المعادلة ٢x = ١٨ هو:",a:"٩",w:["٣٦", "١٦", "٢٠"],e:"نقسم على ٢: ١٨ ÷ ٢ = ٩.",s:"٢x معناها ٢ × x. عشان نخلي x لوحده نقسم الطرفين على ٢: x = ١٨ ÷ ٢ = ٩. نتأكد: ٢ × ٩ = ١٨ صح."},
+{u:'الوحدة ٥',m:1,t:'mc',q:"لعبة بتحتاج ٥ تذاكر في المرة الواحدة. عدد التذاكر لركوبها ٨ مرات هو:",a:"٤٠",w:["١٣", "٣", "٤٥"],e:"٥ × ٨ = ٤٠.",s:"المعادلة t = ٥r. نعوض r = ٨: t = ٥ × ٨ = ٤٠. الجمع ٥ + ٨ = ١٣ مش هو المطلوب."},
+{u:'الوحدة ٧',m:1,t:'mc',q:"مدى البيانات ٦، ١٤، ٩، ٢١ هو:",a:"١٥",w:["٢١", "٦", "١٢"],e:"٢١ − ٦ = ١٥.",s:"المدى = أكبر قيمة − أصغر قيمة = ٢١ − ٦ = ١٥. الرقم ١٢ قريب من الوسط الحسابي مش المدى."}
+];
+var LESSON=195, SB='sb_publishable_ZWbTlSNWe2DoVcG0Ib4BMg_92JCssch', EVURL='https://vcsbvmatfwladerlmqoe.supabase.co/rest/v1/lesson_events';
+var N=Q.length, i=0, A=new Array(N), t0=0, secs=0, done=false, left=28*60, iv=null;
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+function norm(s){return String(s==null?'':s).replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d));}).replace(/[\s،,]/g,'').replace(/[×xX*]/g,'×').replace(/[−–—]/g,'-');}
+function el(x){return document.getElementById(x);}
+function warn(msg){var w=el('warn');if(!msg){w.style.display='none';return;}w.textContent=msg;w.style.display='block';}
+function queue(){try{return JSON.parse(localStorage.getItem('m6_e')||'[]')}catch(e){return []}}
+function post(o){o.student='ساره';o.lesson=LESSON;var q=queue();q.push(o);try{localStorage.setItem('m6_e',JSON.stringify(q.slice(-200)))}catch(e){}flush();}
+var busy=0;
+function flush(){if(busy)return;var q=queue();if(!q.length){warn('');return;}
+ var nx=0;try{nx=+(localStorage.getItem('m6_e_next')||0)}catch(e){}
+ if(nx>Date.now())return;var batch=q.slice(0,20);busy=1;
+ fetch(EVURL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:SB,Authorization:'Bearer '+SB,Prefer:'return=minimal'},body:JSON.stringify(batch)}).then(function(r){
+  busy=0;
+  if(r.ok||r.status===409){var rest=q.slice(batch.length);try{if(rest.length){localStorage.setItem('m6_e',JSON.stringify(rest));}else{localStorage.removeItem('m6_e');}localStorage.removeItem('m6_e_next');localStorage.removeItem('m6_e_try');}catch(e){}warn('');if(rest.length)setTimeout(flush,300);}
+  else if(r.status===400||r.status===422){
+   var left=batch.slice(),dropped=0;
+   (function step(){
+    if(!left.length){try{localStorage.removeItem('m6_e_try');localStorage.removeItem('m6_e_next');}catch(e){}warn(dropped?('النتيجة محفوظة على التليفون · '+dropped+' سجل اترفض من السيرفر'):'');if(queue().length)setTimeout(flush,300);return;}
+    var it=left.shift();
+    fetch(EVURL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:SB,Authorization:'Bearer '+SB,Prefer:'return=minimal'},body:JSON.stringify([it])}).then(function(rr){
+     if(!(rr.ok||rr.status===409)){dropped++;try{console.warn('row dropped',rr.status,JSON.stringify(it).slice(0,200));}catch(e){}}
+     var cur=queue(),k=-1;for(var z=0;z<cur.length;z++){if(JSON.stringify(cur[z])===JSON.stringify(it)){k=z;break;}}
+     if(k>=0){cur.splice(k,1);try{cur.length?localStorage.setItem('m6_e',JSON.stringify(cur)):localStorage.removeItem('m6_e');}catch(e){}}
+     step();
+    }).catch(function(){});
+   })();
+  }
+  else{var t=+(localStorage.getItem('m6_e_try')||0)+1;try{localStorage.setItem('m6_e_try',t);localStorage.setItem('m6_e_next',Date.now()+Math.min(600000,60000*t));}catch(e){}warn('النتيجة محفوظة على التليفون وهتتبعت لوحدها · تعذّر الإرسال ('+r.status+')');console.warn('send failed',r.status);}
+ }).catch(function(){busy=0;var t=+(localStorage.getItem('m6_e_try')||0)+1;try{localStorage.setItem('m6_e_try',t);localStorage.setItem('m6_e_next',Date.now()+Math.min(600000,60000*t));}catch(e){}warn('النتيجة محفوظة على التليفون وهتتبعت لوحدها · مفيش نت');});
+}
+function tick(){left--;var m=Math.floor(left/60),s=left%60;el('tm').textContent=ar(('0'+m).slice(-2))+':'+ar(('0'+s).slice(-2));if(left<=300)el('tm').classList.add('low');if(left<=0){clearInterval(iv);submit(true);}}
+function show(){
+ if(done)return;
+ var q=Q[i],h='<div class="qbox"><small>سؤال '+ar(i+1)+' من '+ar(N)+' · '+q.u+'</small> <span class="mk">'+ar(q.m)+' درجة</span><div class="bub big" style="font-size:21px;margin-top:8px">'+q.q+'</div>';
+ if(q.t==='mc'){
+   var opts=q.w.concat([q.a]).sort(function(){return Math.random()-.5});
+   h+='<div class="opts">'+opts.map(function(o){return '<button data-v="'+o+'">'+o+'</button>';}).join('')+'</div>';
+ }else{
+   h+='<div class="numrow"><input type="text" id="ans" inputmode="text" autocomplete="off" placeholder="'+(q.ph||'اكتبي الإجابة')+'" value="'+(A[i]!=null?A[i]:'')+'"></div>';
+ }
+ h+='<p class="center"><button class="alt" id="nx">'+(i===N-1?'سلّمي الامتحان':'السؤال اللي بعده')+'</button></p></div>';
+ el('q').innerHTML=h;
+ el('pb').style.width=((i)/N*100)+'%';
+ var bs=el('q').querySelectorAll('.opts button');
+ Array.prototype.forEach.call(bs,function(b){b.onclick=function(){Array.prototype.forEach.call(bs,function(x){x.style.outline=''});b.style.outline='4px solid #6c4bd8';A[i]=b.getAttribute('data-v');};});
+ el('nx').onclick=function(){
+   if(q.t==='num'){var v=el('ans');if(!v.value.trim()){v.style.borderColor='#e5484d';return;}A[i]=v.value.trim();}
+   if(A[i]==null){warn('اختاري إجابة الأول');setTimeout(function(){warn('')},1500);return;}
+   if(i===N-1){submit(false);}else{i++;show();}
+ };
+ window.scrollTo(0,0);
+}
+function submit(auto){
+ if(done)return;done=true;if(iv)clearInterval(iv);
+ secs=Math.round((Date.now()-t0)/1000);
+ var score=0,missed=[],tot=0;
+ Q.forEach(function(q,k){tot+=q.m;var ok=false;
+   if(q.t==='mc')ok=norm(A[k])===norm(q.a);
+   else ok=(q.a||[]).some(function(x){return norm(x)===norm(A[k]);});
+   if(ok)score+=q.m;else missed.push(k+1);
+ });
+ el('quiz').style.display='none';
+ var rev=Q.map(function(q,k){
+   var ok=false;
+   if(q.t==='mc')ok=norm(A[k])===norm(q.a);
+   else ok=(q.a||[]).some(function(x){return norm(x)===norm(A[k]);});
+   var correct=(q.t==='mc')?q.a:(q.a||[]).join(' أو ');
+   return '<li class="'+(ok?'ok':'')+'"><b>سؤال '+ar(k+1)+'</b> <small>'+q.u+' · '+ar(q.m)+' درجة</small><div class="wq">'+q.q+'</div><div class="'+(ok?'a':'b')+'">إجابتك: '+((A[k]==null)?'—':A[k])+'</div>'+(ok?'':'<div class="a">الإجابة الصحيحة: '+correct+'</div>')+'<details><summary>اشرحيها لي ببساطة</summary><div class="xt">'+q.s+'</div></details></li>';
+ }).join('');
+ var pct=Math.round(score/tot*100);
+ el('res').innerHTML='<section class="hero"><h1 style="font-size:28px">'+(auto?'خلص الوقت':'تم التسليم')+'</h1><p class="big">درجتك '+ar(score)+' من '+ar(tot)+'</p><p>النسبة '+ar(pct)+'٪ · الوقت '+ar(secs)+' ثانية</p></section>'+
+  '<section><h2>مراجعة كل سؤال</h2><ul class="rev">'+rev+'</ul><p class="center"><button id="again">حل النموذج تاني</button></p><p class="center"><small>النتيجة اتحفظت في «نتائج سارة».</small></p></section>';
+ el('res').style.display='block';
+ el('pb').style.width='100%';
+ try{var h=JSON.parse(localStorage.getItem('m6_hist')||'[]');h.push({t:new Date().toISOString(),lesson:LESSON,key:'m6_best195',label:'نموذج وزارة ٣',score:score,total:tot,missed:missed.join(','),secs:secs});localStorage.setItem('m6_hist',JSON.stringify(h.slice(-300)));}catch(e){}
+ post({event:'quiz',score:score,total:tot,missed:missed.join(','),seconds:secs});
+ el('again').onclick=function(){location.reload();};
+ window.scrollTo(0,0);
+}
+el('go').onclick=function(){
+ el('start').style.display='none';el('quiz').style.display='block';var hh=document.querySelector('.hero');if(hh)hh.style.display='none';
+ t0=Date.now();iv=setInterval(tick,1000);show();post({event:'opened'});
+};
+(function(){var B='20261205-1800';
+ try{navigator.serviceWorker.register('../sw.js');}catch(e){}
+ fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+  if(!j||!j.v||j.v===B)return;var k='upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
+  location.replace(location.href.split('?')[0].split('#')[0]+'?v='+encodeURIComponent(j.v));
+ }).catch(function(){});
+ window.addEventListener('online',flush);window.addEventListener('load',function(){setTimeout(flush,1200);});
+})();
+</script>
+</body>
+</html>
