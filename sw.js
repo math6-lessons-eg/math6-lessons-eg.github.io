@@ -1,4 +1,4 @@
-const V='v13';
+const V='v14';
 const C='math-sara-'+V;
 const CORE=['./','./index.html','./engine.js','./manifest.json','./4-icon-192.png'];
 self.addEventListener('install',e=>{
@@ -9,7 +9,7 @@ self.addEventListener('install',e=>{
 });
 self.addEventListener('activate',e=>{
   e.waitUntil((async()=>{
-    try{const ks=await caches.keys();await Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)));}catch(_){}
+    try{const ks=await caches.keys();await Promise.all(ks.filter(k=>k.startsWith('math-sara-')&&k!==C).map(k=>caches.delete(k)));}catch(_){}
     try{await self.clients.claim();}catch(_){}
     try{
       const cs=await self.clients.matchAll({type:'window'});
