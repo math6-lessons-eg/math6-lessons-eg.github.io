@@ -1,4 +1,4 @@
-const V='v12';
+const V='v13';
 const C='math-sara-'+V;
 const CORE=['./','./index.html','./engine.js','./manifest.json','./4-icon-192.png'];
 self.addEventListener('install',e=>{

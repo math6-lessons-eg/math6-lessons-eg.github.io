@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#6c4bd8">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="4-icon-192.png">
+<link rel="apple-touch-icon" href="4-icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="رياضيات ساره">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
 <title>رياضيات ساره</title>
 <style>
 :root{--p:#6c4bd8;--bg:#fff7e6;--ink:#2b2350;--g:#1fa971;--r:#e5484d}
@@ -165,6 +170,33 @@ document.getElementById('list').innerHTML=U.map(un=>`<div class="unit">${un.t}</
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});}
 function chk(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==B){var k='upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v));}}).catch(function(){});}
 chk();setTimeout(chk,4000);})();
+</script>
+<script>
+(function(){
+  var BIP=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();BIP=e;show();});
+  window.addEventListener('appinstalled',function(){hide();});
+  function standalone(){return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;}
+  function ios(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
+  function seen(){try{return localStorage.getItem('sinst')||'';}catch(e){return '';}}
+  function set(v){try{localStorage.setItem('sinst',v);}catch(e){}}
+  function hide(){var el=document.getElementById('sinstbar');if(el)el.remove();}
+  function show(){
+    if(standalone()||seen()==='off'){hide();return;}
+    var is=ios();
+    if(!BIP&&!is){hide();return;}
+    var el=document.getElementById('sinstbar');
+    if(!el){el=document.createElement('div');el.id='sinstbar';document.body.appendChild(el);}
+    el.style.cssText='position:fixed;left:10px;right:10px;bottom:16px;z-index:9999;background:#fff;border:2px solid #6c4bd8;border-radius:18px;box-shadow:0 8px 24px rgba(43,35,80,.18);padding:12px 14px;font-family:inherit;font-size:15px;line-height:1.7;color:#2b2350;display:flex;align-items:center;gap:10px';
+    el.innerHTML='<div style="flex:1"><b style="display:block;font-size:15px">ثبّت التطبيق على الموبايل</b><span style="font-size:13px;color:#5a5480">'+(is?'آيفون: زرار «مشاركة» ← «إضافة إلى الشاشة الرئيسية».<br><em style="font-style:normal;color:#8b86a8;font-size:12px">iPhone: Share → Add to Home Screen</em>':'يفتح من الأيقونة زي أي تطبيق، ويشتغل من غير نت بعد أول مرة.')+'</span></div>'
+      +(BIP?'<button id="sinstgo" style="background:#6c4bd8;color:#fff;border:0;border-radius:12px;padding:9px 14px;font:inherit;font-size:14px;font-weight:700">تثبيت</button>':'')
+      +'<button id="sinstx" aria-label="إغلاق" style="background:transparent;border:0;color:#8b86a8;font-size:22px;line-height:1;padding:0 2px">&times;</button>';
+    document.getElementById('sinstx').onclick=function(){set('off');hide();};
+    var g=document.getElementById('sinstgo'); if(g) g.onclick=function(){ if(!BIP)return; BIP.prompt(); BIP.userChoice.then(function(){BIP=null;hide();}); };
+    if(seen()!=='on') set('on');
+  }
+  setTimeout(show,1500);
+})();
 </script>
 </body>
 </html>
