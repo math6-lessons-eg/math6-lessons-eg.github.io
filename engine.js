@@ -160,12 +160,12 @@ function quiz(boxId,Q,opt){
   const wrongHtml=missed.map(function(nn){var q=Q[nn-1]||{};var ans=Array.isArray(q.a)?q.a[0]:(q.a===true?'صح':q.a===false?'خطأ':(q.a==null?'':q.a));return '<li data-k="'+m6k(q.q,q.a)+'"><b>سؤال '+ar(nn)+'</b><div class="wq">'+isoMath(q.q||'')+'</div><div class="wa">الإجابة الصحيحة: '+isoMath(String(ans))+'</div><div class="we">'+isoMath(q.e||'')+'</div></li>';}).join('');
   try{m6save({t:new Date().toISOString(),lesson:(typeof LESSON!=='undefined'?LESSON:''),key:key||'',label:label||'',score:score,total:Q.length,missed:missed.slice(),secs:secs});}catch(e){}
   box.innerHTML=`<div class="say">${guide(score>=Q.length*0.6?'cheer':'happy')}<div class="bub">${hi?'برافو! شاطرة جدًا!':score>=Q.length*0.6?'حلو أوي! كرري مرة كمان وهتبقي ممتازة.':'مفيش مشكلة، ارجعي للملخص فوق وجربي تاني، هتتحسني.'}</div></div><div class="starsvg">${[1,2,3].map(i=>star(i<=n)).join('')}</div><p class="center big">جبتي ${ar(score)} من ${ar(Q.length)}</p><p class="center"><small>النسبة ${ar(Math.round(score/Q.length*100))}٪ · الوقت ${ar(secs)} ثانية</small></p>${wrongHtml?'<p class="center"><small>الأسئلة اللي محتاجة مراجعة:</small></p><ul class="wrongs">'+wrongHtml+'</ul>':'<p class="center"><small>كل الأسئلة صح. برافو!</small></p>'}<p class="center"><small>النتيجة اتحفظت في «نتائج سارة».</small></p><p class="center"><button id="again">ابدئي من جديد</button></p>`;
-  document.getElementById('again').onclick=()=>{qi=0;score=0;missed=[];t0=Date.now();show();};
+  const againBtn=box.querySelector('#again');if(againBtn)againBtn.onclick=()=>{qi=0;score=0;missed=[];t0=Date.now();show();};
  }
  function feedback(ok,q){
-  document.getElementById('fb').innerHTML=`<div class="fbrow">${guide(ok?'cheer':'sad')}<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح! برافو! كمّلي بنفس الحماس.':'مش مشكلة خالص، المحاولة نفسها خطوة. بصي على الشرح، والسؤال اللي بعده ليكي.'}</b><br>${isoMath(q.e)}</div></div><p class="center"><button class="alt" id="nx">${qi==Q.length-1?'شوفي نتيجتك':'السؤال اللي بعده'}</button></p>`;
-  document.getElementById('nx').onclick=()=>{qi++;done=0;show();};
-  try{setTimeout(function(){var b=document.getElementById('nx');if(b&&b.scrollIntoView)b.scrollIntoView({block:'center',behavior:'auto'});},60);}catch(e){}
+  const fbEl=box.querySelector('#fb');if(!fbEl)return;fbEl.innerHTML=`<div class="fbrow">${guide(ok?'cheer':'sad')}<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح! برافو! كمّلي بنفس الحماس.':'مش مشكلة خالص، المحاولة نفسها خطوة. بصي على الشرح، والسؤال اللي بعده ليكي.'}</b><br>${isoMath(q.e)}</div></div><p class="center"><button class="alt" id="nx">${qi==Q.length-1?'شوفي نتيجتك':'السؤال اللي بعده'}</button></p>`;
+  const nxBtn=box.querySelector('#nx');if(nxBtn)nxBtn.onclick=()=>{qi++;done=0;show();};
+  try{setTimeout(function(){var b=box.querySelector('#nx');if(b&&b.scrollIntoView)b.scrollIntoView({block:'center',behavior:'auto'});},60);}catch(e){}
  }
  function result(ok,q){if(done)return false;done=1;if(ok)score++;else missed.push(qi+1);try{if(qi<Q.length-1)evSend({event:'quiz',score:score,total:Q.length,missed:missed.join(','),seconds:Math.round((Date.now()-t0)/1000)});}catch(e){}feedback(ok,q);return true;}
  function show(){
@@ -182,15 +182,15 @@ function quiz(boxId,Q,opt){
    box.querySelectorAll('.tfb button').forEach(b=>b.onclick=()=>{if(done)return;const v=b.dataset.v=='1';const ok=v===q.a;box.querySelectorAll('.tfb button').forEach(x=>{if((x.dataset.v=='1')===q.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');result(ok,q);});
   }else if(t=='num'){
    box.innerHTML=head+`<div class="numrow"><input type="text" id="ans" inputmode="text" autocomplete="off" placeholder="${q.ph||'اكتبي الإجابة'}"><button id="go">تأكدي</button></div><div id="fb"></div>`;
-   const inp=document.getElementById('ans');
+   const inp=box.querySelector('#ans');
    const check=()=>{if(done||!inp.value.trim())return;const accept=[].concat(q.a).map(norm);const ok=accept.includes(norm(inp.value));inp.disabled=true;inp.style.borderColor=ok?'#1fa971':'#e5484d';result(ok,q);};
-   document.getElementById('go').onclick=check;inp.addEventListener('keydown',e=>{if(e.key==='Enter')check();});
+   box.querySelector('#go').onclick=check;inp.addEventListener('keydown',e=>{if(e.key==='Enter')check();});
   }else if(t=='order'){
    const pool=shuffle(q.items.map((x,i)=>({x,i})));let picked=[];
    box.innerHTML=head+`<p><small>${q.hint||'دوسي على الأعداد بالترتيب'}</small></p><div class="ordsel" id="osel"></div><div class="ordpool" id="opool"></div><p class="center"><button class="alt" id="oclr">امسحي وابدئي تاني</button></p><div id="fb"></div>`;
-   const sel=document.getElementById('osel'),pl=document.getElementById('opool');
-   const draw=()=>{sel.innerHTML=picked.map(p=>`<span>${isoMath(p.x)}</span>`).join('');pl.innerHTML='';pool.forEach(p=>{if(picked.includes(p))return;const b=document.createElement('button');b.innerHTML=isoMath(p.x);b.onclick=()=>{if(done)return;picked.push(p);draw();if(picked.length==pool.length){const ok=picked.every((p,k)=>p.i===k);sel.style.borderColor=ok?'#1fa971':'#e5484d';document.getElementById('oclr').style.display='none';result(ok,q);}};pl.appendChild(b);});};
-   document.getElementById('oclr').onclick=()=>{if(done)return;picked=[];draw();};
+   const sel=box.querySelector('#osel'),pl=box.querySelector('#opool');
+   const draw=()=>{sel.innerHTML=picked.map(p=>`<span>${isoMath(p.x)}</span>`).join('');pl.innerHTML='';pool.forEach(p=>{if(picked.includes(p))return;const b=document.createElement('button');b.innerHTML=isoMath(p.x);b.onclick=()=>{if(done)return;picked.push(p);draw();if(picked.length==pool.length){const ok=picked.every((p,k)=>p.i===k);sel.style.borderColor=ok?'#1fa971':'#e5484d';box.querySelector('#oclr').style.display='none';result(ok,q);}};pl.appendChild(b);});};
+   box.querySelector('#oclr').onclick=()=>{if(done)return;picked=[];draw();};
    draw();
   }
   try{if(qi>0)setTimeout(function(){var el=box.querySelector('.bub')||box;if(el&&el.scrollIntoView)el.scrollIntoView({block:'center',behavior:'auto'});},60);}catch(e){}
