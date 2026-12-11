@@ -145,6 +145,7 @@ function isoMath(v){return String(v).replace(/[0-9\u0660-\u0669xXyYtTpP\u00b2\u0
 function quiz(boxId,Q,opt){
  opt=opt||{};const key=opt.key,label=opt.label||'';
  const box=document.getElementById(boxId);
+ const P=boxId+'_';
  let qi=0,score=0,done=0,missed=[],t0=Date.now();
  const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
  const best=()=>{try{return +(localStorage.getItem(key)||0)}catch(e){return 0}};
@@ -159,13 +160,13 @@ function quiz(boxId,Q,opt){
   const secs=Math.round((Date.now()-t0)/1000);
   const wrongHtml=missed.map(function(nn){var q=Q[nn-1]||{};var ans=Array.isArray(q.a)?q.a[0]:(q.a===true?'صح':q.a===false?'خطأ':(q.a==null?'':q.a));return '<li data-k="'+m6k(q.q,q.a)+'"><b>سؤال '+ar(nn)+'</b><div class="wq">'+isoMath(q.q||'')+'</div><div class="wa">الإجابة الصحيحة: '+isoMath(String(ans))+'</div><div class="we">'+isoMath(q.e||'')+'</div></li>';}).join('');
   try{m6save({t:new Date().toISOString(),lesson:(typeof LESSON!=='undefined'?LESSON:''),key:key||'',label:label||'',score:score,total:Q.length,missed:missed.slice(),secs:secs});}catch(e){}
-  box.innerHTML=`<div class="say">${guide(score>=Q.length*0.6?'cheer':'happy')}<div class="bub">${hi?'برافو! شاطرة جدًا!':score>=Q.length*0.6?'حلو أوي! كرري مرة كمان وهتبقي ممتازة.':'مفيش مشكلة، ارجعي للملخص فوق وجربي تاني، هتتحسني.'}</div></div><div class="starsvg">${[1,2,3].map(i=>star(i<=n)).join('')}</div><p class="center big">جبتي ${ar(score)} من ${ar(Q.length)}</p><p class="center"><small>النسبة ${ar(Math.round(score/Q.length*100))}٪ · الوقت ${ar(secs)} ثانية</small></p>${wrongHtml?'<p class="center"><small>الأسئلة اللي محتاجة مراجعة:</small></p><ul class="wrongs">'+wrongHtml+'</ul>':'<p class="center"><small>كل الأسئلة صح. برافو!</small></p>'}<p class="center"><small>النتيجة اتحفظت في «نتائج سارة».</small></p><p class="center"><button id="again">ابدئي من جديد</button></p>`;
-  const againBtn=box.querySelector('#again');if(againBtn)againBtn.onclick=()=>{qi=0;score=0;missed=[];t0=Date.now();show();};
+  box.innerHTML=`<div class="say">${guide(score>=Q.length*0.6?'cheer':'happy')}<div class="bub">${hi?'برافو! شاطرة جدًا!':score>=Q.length*0.6?'حلو أوي! كرري مرة كمان وهتبقي ممتازة.':'مفيش مشكلة، ارجعي للملخص فوق وجربي تاني، هتتحسني.'}</div></div><div class="starsvg">${[1,2,3].map(i=>star(i<=n)).join('')}</div><p class="center big">جبتي ${ar(score)} من ${ar(Q.length)}</p><p class="center"><small>النسبة ${ar(Math.round(score/Q.length*100))}٪ · الوقت ${ar(secs)} ثانية</small></p>${wrongHtml?'<p class="center"><small>الأسئلة اللي محتاجة مراجعة:</small></p><ul class="wrongs">'+wrongHtml+'</ul>':'<p class="center"><small>كل الأسئلة صح. برافو!</small></p>'}<p class="center"><small>النتيجة اتحفظت في «نتائج سارة».</small></p><p class="center"><button id="${P}again">ابدئي من جديد</button></p>`;
+  const againBtn=box.querySelector('#'+P+'again');if(againBtn)againBtn.onclick=()=>{qi=0;score=0;missed=[];t0=Date.now();show();};
  }
  function feedback(ok,q){
-  const fbEl=box.querySelector('#fb');if(!fbEl)return;fbEl.innerHTML=`<div class="fbrow">${guide(ok?'cheer':'sad')}<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح! برافو! كمّلي بنفس الحماس.':'مش مشكلة خالص، المحاولة نفسها خطوة. بصي على الشرح، والسؤال اللي بعده ليكي.'}</b><br>${isoMath(q.e)}</div></div><p class="center"><button class="alt" id="nx">${qi==Q.length-1?'شوفي نتيجتك':'السؤال اللي بعده'}</button></p>`;
-  const nxBtn=box.querySelector('#nx');if(nxBtn)nxBtn.onclick=()=>{qi++;done=0;show();};
-  try{setTimeout(function(){var b=box.querySelector('#nx');if(b&&b.scrollIntoView)b.scrollIntoView({block:'center',behavior:'auto'});},60);}catch(e){}
+  const fbEl=box.querySelector('#'+P+'fb');if(!fbEl)return;fbEl.innerHTML=`<div class="fbrow">${guide(ok?'cheer':'sad')}<div class="fb ${ok?'ok':'no'}"><b>${ok?'صح! برافو! كمّلي بنفس الحماس.':'مش مشكلة خالص، المحاولة نفسها خطوة. بصي على الشرح، والسؤال اللي بعده ليكي.'}</b><br>${isoMath(q.e)}</div></div><p class="center"><button class="alt" id="${P}nx">${qi==Q.length-1?'شوفي نتيجتك':'السؤال اللي بعده'}</button></p>`;
+  const nxBtn=box.querySelector('#'+P+'nx');if(nxBtn)nxBtn.onclick=()=>{qi++;done=0;show();};
+  try{setTimeout(function(){var b=box.querySelector('#'+P+'nx');if(b&&b.scrollIntoView)b.scrollIntoView({block:'center',behavior:'auto'});},60);}catch(e){}
  }
  function result(ok,q){if(done)return false;done=1;if(ok)score++;else missed.push(qi+1);try{if(qi<Q.length-1)evSend({event:'quiz',score:score,total:Q.length,missed:missed.join(','),seconds:Math.round((Date.now()-t0)/1000)});}catch(e){}feedback(ok,q);return true;}
  function show(){
@@ -175,22 +176,22 @@ function quiz(boxId,Q,opt){
   const head=`<small>سؤال ${ar(qi+1)} من ${ar(Q.length)}${q.lv?' · المستوى: '+lvl(q):''}</small>${q.h?`<div class="hq">${isoMath(q.h)}</div>`:''}<div class="say">${guide('think')}<div class="bub big" style="font-size:21px">${isoMath(q.q)}</div></div>`;
   if(t=='mc'){
    const opts=shuffle([q.a,...q.w]);
-   box.innerHTML=head+`<div class="opts">${opts.map(o=>`<button>${isoMath(o)}</button>`).join('')}</div><div id="fb"></div>`;
+   box.innerHTML=head+`<div class="opts">${opts.map(o=>`<button>${isoMath(o)}</button>`).join('')}</div><div id="${P}fb"></div>`;
    box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(done)return;const ok=tx(b)===q.a;box.querySelectorAll('.opts button').forEach(x=>{if(tx(x)===q.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');result(ok,q);});
   }else if(t=='tf'){
-   box.innerHTML=head+`<div class="tfb"><button data-v="1">صح</button><button data-v="0">خطأ</button></div><div id="fb"></div>`;
+   box.innerHTML=head+`<div class="tfb"><button data-v="1">صح</button><button data-v="0">خطأ</button></div><div id="${P}fb"></div>`;
    box.querySelectorAll('.tfb button').forEach(b=>b.onclick=()=>{if(done)return;const v=b.dataset.v=='1';const ok=v===q.a;box.querySelectorAll('.tfb button').forEach(x=>{if((x.dataset.v=='1')===q.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');result(ok,q);});
   }else if(t=='num'){
-   box.innerHTML=head+`<div class="numrow"><input type="text" id="ans" inputmode="text" autocomplete="off" placeholder="${q.ph||'اكتبي الإجابة'}"><button id="go">تأكدي</button></div><div id="fb"></div>`;
-   const inp=box.querySelector('#ans');
+   box.innerHTML=head+`<div class="numrow"><input type="text" id="${P}ans" inputmode="text" autocomplete="off" placeholder="${q.ph||'اكتبي الإجابة'}"><button id="${P}go">تأكدي</button></div><div id="${P}fb"></div>`;
+   const inp=box.querySelector('#'+P+'ans');
    const check=()=>{if(done||!inp.value.trim())return;const accept=[].concat(q.a).map(norm);const ok=accept.includes(norm(inp.value));inp.disabled=true;inp.style.borderColor=ok?'#1fa971':'#e5484d';result(ok,q);};
-   box.querySelector('#go').onclick=check;inp.addEventListener('keydown',e=>{if(e.key==='Enter')check();});
+   box.querySelector('#'+P+'go').onclick=check;inp.addEventListener('keydown',e=>{if(e.key==='Enter')check();});
   }else if(t=='order'){
    const pool=shuffle(q.items.map((x,i)=>({x,i})));let picked=[];
-   box.innerHTML=head+`<p><small>${q.hint||'دوسي على الأعداد بالترتيب'}</small></p><div class="ordsel" id="osel"></div><div class="ordpool" id="opool"></div><p class="center"><button class="alt" id="oclr">امسحي وابدئي تاني</button></p><div id="fb"></div>`;
-   const sel=box.querySelector('#osel'),pl=box.querySelector('#opool');
-   const draw=()=>{sel.innerHTML=picked.map(p=>`<span>${isoMath(p.x)}</span>`).join('');pl.innerHTML='';pool.forEach(p=>{if(picked.includes(p))return;const b=document.createElement('button');b.innerHTML=isoMath(p.x);b.onclick=()=>{if(done)return;picked.push(p);draw();if(picked.length==pool.length){const ok=picked.every((p,k)=>p.i===k);sel.style.borderColor=ok?'#1fa971':'#e5484d';box.querySelector('#oclr').style.display='none';result(ok,q);}};pl.appendChild(b);});};
-   box.querySelector('#oclr').onclick=()=>{if(done)return;picked=[];draw();};
+   box.innerHTML=head+`<p><small>${q.hint||'دوسي على الأعداد بالترتيب'}</small></p><div class="ordsel" id="${P}osel"></div><div class="ordpool" id="${P}opool"></div><p class="center"><button class="alt" id="${P}oclr">امسحي وابدئي تاني</button></p><div id="${P}fb"></div>`;
+   const sel=box.querySelector('#'+P+'osel'),pl=box.querySelector('#'+P+'opool');
+   const draw=()=>{sel.innerHTML=picked.map(p=>`<span>${isoMath(p.x)}</span>`).join('');pl.innerHTML='';pool.forEach(p=>{if(picked.includes(p))return;const b=document.createElement('button');b.innerHTML=isoMath(p.x);b.onclick=()=>{if(done)return;picked.push(p);draw();if(picked.length==pool.length){const ok=picked.every((p,k)=>p.i===k);sel.style.borderColor=ok?'#1fa971':'#e5484d';box.querySelector('#'+P+'oclr').style.display='none';result(ok,q);}};pl.appendChild(b);});};
+   box.querySelector('#'+P+'oclr').onclick=()=>{if(done)return;picked=[];draw();};
    draw();
   }
   try{if(qi>0)setTimeout(function(){var el=box.querySelector('.bub')||box;if(el&&el.scrollIntoView)el.scrollIntoView({block:'center',behavior:'auto'});},60);}catch(e){}
@@ -212,7 +213,7 @@ if(document.readyState!='loading')start();else document.addEventListener('DOMCon
    var sw=new URL('../sw.js',src).href;
    navigator.serviceWorker.register(sw,{updateViaCache:'none'}).then(function(r){try{r.update();}catch(e){}}).catch(function(){});
    navigator.serviceWorker.addEventListener('message',function(ev){
-     try{if(ev&&ev.data&&ev.data.t==='sw-updated'&&!document.querySelector('#fb .fb')&&!document.querySelector('#fb2 .fb')){location.reload();}}catch(e){}
+     try{if(ev&&ev.data&&ev.data.t==='sw-updated'&&!document.querySelector('.fb')){location.reload();}}catch(e){}
    });
   }
  }catch(e){}
@@ -221,7 +222,7 @@ if(document.readyState!='loading')start();else document.addEventListener('DOMCon
   function chk(){
    fetch(vu+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
      if(!j||!j.v||j.v===B)return;
-     try{if(document.querySelector('#fb .fb'))return;}catch(e){}
+     try{if(document.querySelector('.fb'))return;}catch(e){}
      var k='upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
      var base=location.href.split('?')[0].split('#')[0];
      location.replace(base+'?v='+encodeURIComponent(j.v));
