@@ -184,7 +184,7 @@ function quiz(boxId,Q,opt){
   const trows=order.map(function(tt){return {t:tt,ok:stat[tt].ok,n:stat[tt].n};});
   const strong=trows.filter(function(x){return x.ok===x.n;});
   const weak=trows.filter(function(x){return x.ok<x.n;}).sort(function(a,b){return a.ok/a.n-b.ok/b.n;});
-  const trow=function(x){return `<li><b>${x.t}</b><span>${ar(x.ok)} من ${ar(x.n)}</span></li>`;};
+  const trow=function(x){return `<li><b>${x.t}</b><span>${ar(x.ok)} من ${ar(x.n)} · ${ar(Math.round(x.ok/x.n*100))}٪</span></li>`;};
   const tpHtml=trows.length
    ? ((strong.length?`<div class="tpbox ok"><h3>نقاط قوتك</h3><ul>${strong.map(trow).join('')}</ul></div>`:'')
      +(weak.length?`<div class="tpbox no"><h3>محتاجة تشتغلي عليها</h3><ul>${weak.map(trow).join('')}</ul></div>`:`<div class="tpbox ok"><h3>كله صح — مفيش نقطة ضعف!</h3></div>`))
