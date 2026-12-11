@@ -1,5 +1,12 @@
 const EV_URL='https://vcsbvmatfwladerlmqoe.supabase.co/rest/v1/lesson_events',SB_KEY='sb_publishable_ZWbTlSNWe2DoVcG0Ib4BMg_92JCssch';
 const LESSON=(function(){var m=location.pathname.match(/lesson(\d+)/);if(m)return parseInt(m[1],10);var r=location.pathname.match(/rev(\d+)/);if(r)return 100+parseInt(r[1],10);return 0;})();
+const M6TP={101:{m:['قابلية القسمة','قابلية القسمة','قابلية القسمة','قابلية القسمة','الأعداد الأولية','الأعداد الأولية','تحليل العدد لعوامله الأولية','الأعداد الأولية','ع.م.أ','م.م.أ','ع.م.أ','م.م.أ','ع.م.أ','م.م.أ','ع.م.أ','ع.م.أ','ع.م.أ','م.م.أ','ع.م.أ','م.م.أ'],n:['قابلية القسمة','الأعداد الأولية','تحليل العدد لعوامله الأولية','ع.م.أ','م.م.أ','ع.م.أ']},
+ 102:{m:['معنى العدد النسبي','معنى العدد النسبي','خط الأعداد','مقارنة الأعداد النسبية','مقارنة الأعداد النسبية','القيمة المطلقة','القيمة المطلقة','القيمة المطلقة','القيمة المطلقة','معنى العدد النسبي','الأعداد المتكافئة','أبسط صورة','ترتيب الأعداد النسبية','مقارنة الأعداد النسبية','القيمة المطلقة','خط الأعداد','خط الأعداد','معنى العدد النسبي','مقارنة الأعداد النسبية','مقارنة الأعداد النسبية'],n:['معنى العدد النسبي','القيمة المطلقة','مقارنة الأعداد النسبية','خط الأعداد','ترتيب الأعداد النسبية','مقارنة الأعداد النسبية']},
+ 103:{m:['المقادير الجبرية','المقادير الجبرية','حدود المقدار','المعاملات','المعاملات','الحدود المتشابهة','كتابة العبارات','كتابة العبارات','كتابة العبارات','التكافؤ','ترتيب العمليات','ترتيب العمليات','ترتيب العمليات','التعويض','التعويض','التعويض','التوزيع','التكافؤ','التكافؤ','التكافؤ'],n:['المقادير الجبرية','الحدود المتشابهة','التعويض','التوزيع','كتابة العبارات','التكافؤ']},
+ 104:{m:['معنى المعادلة','حل المعادلات','حل المعادلات','حل المعادلات','حل المعادلات','حل المعادلات','حل المعادلات','حل المعادلات','رموز المتباينات','رموز المتباينات','معنى المتباينة','تمثيل المتباينة على خط الأعداد','تمثيل المتباينة على خط الأعداد','المتباينات','المتباينات','الحدود المتشابهة','التحقق من الحل','حل المعادلات','حل المعادلات','مجموعة الحل'],n:['كتابة المعادلة','كتابة المعادلة','حل المعادلات','حل المعادلات','حل المعادلات','رموز المتباينات']},
+ 105:{m:['المتغير المستقل والتابع','المتغير المستقل والتابع','المتغير المستقل والتابع','القواعد والمعادلات','القواعد والمعادلات','القواعد والمعادلات','التعويض في المعادلة','المتغير المستقل والتابع','المتغير المستقل والتابع','التعويض في المعادلة','القواعد والمعادلات','القواعد والمعادلات','التعويض في المعادلة','القواعد والمعادلات','الرسم البياني','القواعد والمعادلات','التعويض في المعادلة','كتابة العبارات','استخراج القاعدة من جدول','الرسم البياني'],n:['القواعد والمعادلات','القواعد والمعادلات','القواعد والمعادلات','استخراج القاعدة من جدول','قراءة النقاط','التعويض في المعادلة']},
+ 106:{m:['السؤال الإحصائي','السؤال الإحصائي','أنواع البيانات','أنواع البيانات','التمثيل بالنقاط','المدرج التكراري','المدرج التكراري','التمثيل بالأعمدة','المدرج التكراري','التمثيل بالنقاط','المدرج التكراري','الوسيط','الوسيط','المخطط الصندوقي','ملخص الأعداد الخمسة','الربيعيات','الربيعيات','اختيار التمثيل المناسب','اختيار التمثيل المناسب','المدرج التكراري'],n:['الوسيط','المدى','المدرج التكراري','المخطط الصندوقي','التمثيل بالنقاط','المدرج التكراري']},
+ 107:{m:['المتوسط','المتوسط','المتوسط','المتوسط','الوسيط','المنوال','القيمة المتطرفة','المدى','الوسيط','التمثيل بالنقاط','المتوسط','الوسيط','المتوسط','المدى','المتوسط','القيمة المتطرفة','التشتت','اختيار المقياس المناسب','المدى','المدى'],n:['المتوسط','المنوال','الوسيط','المدى','المنوال','المتوسط']}};
 function evSend(o){if(!LESSON)return;o.student='ساره';o.lesson=LESSON;var q=[];try{q=JSON.parse(localStorage.getItem('m6_e')||'[]')}catch(e){}q.push(o);try{localStorage.setItem('m6_e',JSON.stringify(q.slice(-200)))}catch(e){}evFlush();}
 var _m6busy=0;
 function m6warn(msg,on){
@@ -141,6 +148,16 @@ function isoMath(v){return String(v).replace(/[0-9\u0660-\u0669xXyYtTpP\u00b2\u0
 .ordsel span{display:inline-block;background:#fff;border:3px solid #2b2350;border-radius:14px;padding:4px 12px;font-weight:800;text-align:center}
 .hq{background:#ffd23f;color:#2b2350;border-radius:10px;padding:2px 10px;font-weight:700;font-size:17px;display:inline-block;margin-bottom:4px}
 .minis{border:3px solid #6c4bd8}
+.scorecard{background:#fff;border:3px solid #2b2350;border-radius:22px;padding:14px;text-align:center;margin:14px 0;box-shadow:0 6px 0 #cfc3f7}
+.bigscore{font-size:36px;font-weight:900;color:#2b2350;line-height:1.2}
+.pct{font-size:22px;font-weight:800;color:#6c4bd8;margin-top:2px}
+.tpbox{border-radius:18px;padding:10px 14px;margin:12px 0;border:3px solid}
+.tpbox.ok{border-color:#1fa971;background:#effaf4}
+.tpbox.no{border-color:#e5484d;background:#fff2f2}
+.tpbox h3{margin:4px 0 8px;font-size:19px}
+.tpbox ul{list-style:none;padding:0;margin:0}
+.tpbox li{display:flex;justify-content:space-between;gap:10px;padding:6px 2px;border-bottom:1px dashed #d9d2ef;font-size:17px}
+.tpbox li:last-child{border-bottom:0}
 `;document.head.appendChild(st);})();
 function quiz(boxId,Q,opt){
  opt=opt||{};const key=opt.key,label=opt.label||'';
@@ -160,7 +177,23 @@ function quiz(boxId,Q,opt){
   const secs=Math.round((Date.now()-t0)/1000);
   const wrongHtml=missed.map(function(nn){var q=Q[nn-1]||{};var ans=Array.isArray(q.a)?q.a[0]:(q.a===true?'صح':q.a===false?'خطأ':(q.a==null?'':q.a));return '<li data-k="'+m6k(q.q,q.a)+'"><b>سؤال '+ar(nn)+'</b><div class="wq">'+isoMath(q.q||'')+'</div><div class="wa">الإجابة الصحيحة: '+isoMath(String(ans))+'</div><div class="we">'+isoMath(q.e||'')+'</div></li>';}).join('');
   try{m6save({t:new Date().toISOString(),lesson:(typeof LESSON!=='undefined'?LESSON:''),key:key||'',label:label||'',score:score,total:Q.length,missed:missed.slice(),secs:secs});}catch(e){}
-  box.innerHTML=`<div class="say">${guide(score>=Q.length*0.6?'cheer':'happy')}<div class="bub">${hi?'برافو! شاطرة جدًا!':score>=Q.length*0.6?'حلو أوي! كرري مرة كمان وهتبقي ممتازة.':'مفيش مشكلة، ارجعي للملخص فوق وجربي تاني، هتتحسني.'}</div></div><div class="starsvg">${[1,2,3].map(i=>star(i<=n)).join('')}</div><p class="center big">جبتي ${ar(score)} من ${ar(Q.length)}</p><p class="center"><small>النسبة ${ar(Math.round(score/Q.length*100))}٪ · الوقت ${ar(secs)} ثانية</small></p>${wrongHtml?'<p class="center"><small>الأسئلة اللي محتاجة مراجعة:</small></p><ul class="wrongs">'+wrongHtml+'</ul>':'<p class="center"><small>كل الأسئلة صح. برافو!</small></p>'}<p class="center"><small>النتيجة اتحفظت في «نتائج سارة».</small></p><p class="center"><button id="${P}again">ابدئي من جديد</button></p>`;
+  const pct=Math.round(score/Q.length*100);
+  const tps=(opt.tp||((typeof M6TP!=='undefined'&&M6TP[LESSON]&&M6TP[LESSON][opt.main?'m':'n'])||[]));
+  const stat={},order=[];
+  for(let ti=0;ti<Q.length;ti++){const tt=tps[ti];if(!tt)continue;if(!stat[tt]){stat[tt]={ok:0,n:0};order.push(tt);}stat[tt].n++;if(missed.indexOf(ti+1)<0)stat[tt].ok++;}
+  const trows=order.map(function(tt){return {t:tt,ok:stat[tt].ok,n:stat[tt].n};});
+  const strong=trows.filter(function(x){return x.ok===x.n;});
+  const weak=trows.filter(function(x){return x.ok<x.n;}).sort(function(a,b){return a.ok/a.n-b.ok/b.n;});
+  const trow=function(x){return `<li><b>${x.t}</b><span>${ar(x.ok)} من ${ar(x.n)}</span></li>`;};
+  const tpHtml=trows.length
+   ? ((strong.length?`<div class="tpbox ok"><h3>نقاط قوتك</h3><ul>${strong.map(trow).join('')}</ul></div>`:'')
+     +(weak.length?`<div class="tpbox no"><h3>محتاجة تشتغلي عليها</h3><ul>${weak.map(trow).join('')}</ul></div>`:`<div class="tpbox ok"><h3>كله صح — مفيش نقطة ضعف!</h3></div>`))
+   : '';
+  box.innerHTML=`<div class="scorecard"><div class="bigscore">${ar(score)} من ${ar(Q.length)}</div><div class="pct">${ar(pct)}٪</div><div class="starsvg">${[1,2,3].map(i=>star(i<=n)).join('')}</div><p class="center"><small>الوقت ${ar(secs)} ثانية · النتيجة اتحفظت في «نتائج سارة»</small></p></div>`
+   +`<div class="say">${guide(hi?'cheer':score>=Q.length*0.6?'happy':'sad')}<div class="bub">${hi?'برافو! شاطرة جدًا!':score>=Q.length*0.6?'حلو أوي! كرري مرة كمان وهتبقي ممتازة.':'مفيش مشكلة، ارجعي للملخص فوق وجربي تاني، هتتحسني.'}</div></div>`
+   +tpHtml
+   +(wrongHtml?'<p class="center"><small>الأسئلة اللي محتاجة مراجعة:</small></p><ul class="wrongs">'+wrongHtml+'</ul>':'<p class="center"><small>كل الأسئلة صح. برافو!</small></p>')
+   +`<p class="center"><button id="${P}again">ابدئي من جديد</button></p>`;
   const againBtn=box.querySelector('#'+P+'again');if(againBtn)againBtn.onclick=()=>{qi=0;score=0;missed=[];t0=Date.now();show();};
  }
  function feedback(ok,q){
